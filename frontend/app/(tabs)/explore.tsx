@@ -65,7 +65,7 @@ export default function ExploreTab() {
     setRefreshing(false);
   };
 
-  const categories = ['basics', 'tips', 'science', 'recipes', 'lifestyle'];
+  const categories = ['basics', 'tips', 'science', 'recipes', 'stories', 'lifestyle', 'future'];
 
   const renderArticleCard = (article: any, index: number) => (
     <Animated.View key={article.id} entering={FadeInDown.delay(100 + index * 50)}>
