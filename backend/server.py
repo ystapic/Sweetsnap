@@ -467,10 +467,44 @@ class FoodItemDetected(BaseModel):
     needs_confirmation: bool = False
     suggested_alternatives: List[str] = []
 
+class Meal(BaseModel):
+    """Complete meal record with full context."""
+    meal_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str = "default_user"
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+    photo_ref: Optional[str] = None
+    description: Optional[str] = None
+    foods: List[dict] = []
+    carbs_min: float = 0
+    carbs_max: float = 0
+    carbs_estimate: float = 0  # Best estimate
+    confidence: float = 0.8
+    tags: List[str] = []
+    is_evening: bool = False
+    is_empty_stomach: bool = False
+    context_flags: List[str] = []  # ["evening", "empty_stomach", "glp1"]
+
+class DoseRecommendation(BaseModel):
+    """Insulin recommendation with full explanation."""
+    rec_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    meal_id: str
+    insulin_min: float
+    insulin_max: float
+    explanation: str  # Human-readable "why"
+    context_flags: List[str] = []  # ["evening_adjustment", "empty_stomach", "low_confidence"]
+    icr_used: float = 0
+    isf_used: float = 0
+    carb_bolus: float = 0
+    correction_bolus: float = 0
+    safety_notes: List[str] = []
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
 class MealAnalysisRequest(BaseModel):
     image_base64: str
     text_description: Optional[str] = None
     current_glucose: Optional[float] = None
+    is_evening: bool = False
+    is_empty_stomach: bool = False
 
 class MealLogCreate(BaseModel):
     meal_analysis_id: str
@@ -479,6 +513,8 @@ class MealLogCreate(BaseModel):
     insulin_dose: float
     current_glucose: Optional[float] = None
     notes: Optional[str] = None
+    is_evening: bool = False
+    is_empty_stomach: bool = False
 
 class InsulinCalculationRequest(BaseModel):
     total_carbs: float
