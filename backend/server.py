@@ -532,6 +532,16 @@ Common carb references:
         
         if result["needs_user_input"]:
             result["user_prompt"] = "We identified some items but aren't 100% sure. Can you confirm?"
+            # Add quick pick options for low confidence results
+            result["quick_pick_options"] = [
+                {"name": "Fruit", "category": "fruit", "typical_carbs": "15-25g"},
+                {"name": "Vegetable", "category": "vegetable", "typical_carbs": "5-15g"},
+                {"name": "Grain/Bread", "category": "grain", "typical_carbs": "25-40g"},
+                {"name": "Protein", "category": "protein", "typical_carbs": "0-5g"},
+                {"name": "Mixed Meal", "category": "mixed_meal", "typical_carbs": "30-60g"},
+            ]
+        else:
+            result["quick_pick_options"] = []
         
         return result
         
