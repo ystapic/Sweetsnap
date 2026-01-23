@@ -213,7 +213,7 @@ Be conservative with estimates. For diabetes management, it's better to slightly
         
         user_message = UserMessage(
             text="Analyze this meal image. Identify all food items and estimate their carbohydrate content. Provide a range for uncertainty. Return ONLY valid JSON.",
-            image_contents=[image_content]
+            file_contents=[image_content]
         )
         
         response = await chat.send_message(user_message)
