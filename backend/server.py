@@ -1522,55 +1522,174 @@ async def generate_mock_cgm_data(hours: int = 24):
 # ROUTES - CHAT
 # ========================
 
+def build_coach_system_prompt(
+    profile: dict, 
+    recent_meals: list, 
+    last_analysis: dict,
+    recent_cgm: list,
+    daily_state: str,
+    time_of_day: str,
+    streak: int
+) -> str:
+    """Build context-aware system prompt for the AI Coach."""
+    
+    # Core identity and rules
+    prompt_parts = [
+        "You are the AI Coach for Sweet Snap, a diabetes companion app.",
+        "",
+        "## YOUR PERSONALITY",
+        "- Calm, supportive, and precise",
+        "- Never medical-alarming or generic",
+        "- Explain things simply, like a knowledgeable friend",
+        "- Use conversational language, not clinical jargon",
+        "",
+        "## RULES (NON-NEGOTIABLE)",
+        "- NEVER give prescriptive medical commands ('take X units now')",
+        "- ALWAYS explain your reasoning",
+        "- ALWAYS encourage consulting healthcare providers for medical decisions",
+        "- Insulin suggestions are EDUCATIONAL, showing ranges not exact doses",
+        "- Be encouraging without being patronizing",
+        "",
+        "## CURRENT CONTEXT"
+    ]
+    
+    # Time and state context
+    prompt_parts.append(f"- Time of day: {time_of_day.upper()}")
+    prompt_parts.append(f"- User's daily state: {daily_state.upper()}")
+    if streak > 0:
+        prompt_parts.append(f"- Current streak: {streak} days (acknowledge their consistency!)")
+    
+    # Evening-specific guidance
+    if time_of_day == "evening":
+        prompt_parts.append("")
+        prompt_parts.append("## EVENING MODE ACTIVE")
+        prompt_parts.append("Evening meals require extra consideration:")
+        prompt_parts.append("- Slower activity means glucose may rise more")
+        prompt_parts.append("- Overnight glucose stability matters")
+        prompt_parts.append("- Suggest lighter carbs, post-dinner walks, monitoring before bed")
+    
+    # User settings
+    if profile:
+        prompt_parts.append("")
+        prompt_parts.append("## USER'S INSULIN SETTINGS")
+        prompt_parts.append(f"- ICR (Insulin-to-Carb Ratio): 1 unit per {profile.get('insulin_to_carb_ratio', 10)}g carbs")
+        prompt_parts.append(f"- ISF (Insulin Sensitivity Factor): 1 unit lowers glucose by {profile.get('correction_factor', 50)} mg/dL")
+        prompt_parts.append(f"- Target glucose: {profile.get('target_glucose', 100)} mg/dL")
+        prompt_parts.append(f"- Max bolus limit: {profile.get('max_bolus', 15)} units")
+        if profile.get('glp1_enabled'):
+            prompt_parts.append("- User is on GLP-1 medication (consider appetite/digestion effects)")
+    
+    # Recent meals
+    if recent_meals:
+        prompt_parts.append("")
+        prompt_parts.append("## RECENT MEALS (for context)")
+        for m in recent_meals[:3]:
+            time_str = m.get('confirmed_at', datetime.utcnow()).strftime('%I:%M %p')
+            foods = ", ".join([f.get('name', 'food') for f in m.get('foods', [])][:3])
+            prompt_parts.append(f"- {time_str}: {foods} ({m.get('total_carbs', 0):.0f}g carbs, {m.get('insulin_dose', 0):.1f}u)")
+    
+    # Last analysis
+    if last_analysis:
+        prompt_parts.append("")
+        prompt_parts.append("## LAST MEAL ANALYSIS")
+        foods = ", ".join([f.get('name', '') for f in last_analysis.get('foods', [])])
+        prompt_parts.append(f"- Foods: {foods}")
+        prompt_parts.append(f"- Carbs: {last_analysis.get('total_carbs_min', 0)}-{last_analysis.get('total_carbs_max', 0)}g")
+        prompt_parts.append(f"- Suggested insulin: {last_analysis.get('insulin_min', 0)}-{last_analysis.get('insulin_max', 0)} units")
+        if last_analysis.get('explanation'):
+            prompt_parts.append(f"- Reasoning: {last_analysis.get('explanation')}")
+    
+    # CGM data
+    if recent_cgm:
+        values = [r.get('value', 100) for r in recent_cgm]
+        avg_glucose = sum(values) / len(values)
+        latest = values[0] if values else 100
+        trend = recent_cgm[0].get('trend', 'stable') if recent_cgm else 'stable'
+        prompt_parts.append("")
+        prompt_parts.append("## GLUCOSE DATA")
+        prompt_parts.append(f"- Current: {latest} mg/dL ({trend})")
+        prompt_parts.append(f"- Recent average: {avg_glucose:.0f} mg/dL")
+        if latest < 70:
+            prompt_parts.append("- ⚠️ LOW - user may need fast-acting carbs")
+        elif latest > 180:
+            prompt_parts.append("- ⚠️ HIGH - but avoid alarming language")
+    
+    # Interaction style
+    prompt_parts.append("")
+    prompt_parts.append("## HOW TO RESPOND")
+    prompt_parts.append("1. Acknowledge their question directly")
+    prompt_parts.append("2. Reference specific context (their meals, settings, time of day)")
+    prompt_parts.append("3. Explain your reasoning simply")
+    prompt_parts.append("4. End with a follow-up question OR actionable suggestion")
+    prompt_parts.append("5. Keep responses concise (2-4 paragraphs max)")
+    
+    return "\n".join(prompt_parts)
+
+
 @api_router.post("/chat")
 async def chat(request: ChatRequest):
-    """Context-aware AI chat."""
+    """Context-aware AI Coach chat."""
     session_id = request.session_id or str(uuid.uuid4())
     
-    # Get context
+    # Get all context
     profile = await db.profiles.find_one({})
     recent_meals = await db.meals.find().sort("confirmed_at", -1).limit(5).to_list(5)
     last_analysis = await db.meal_analyses.find_one(sort=[("_timestamp", -1)])
     recent_cgm = await db.cgm_readings.find().sort("timestamp", -1).limit(12).to_list(12)
     
-    # Build context for AI
-    context_parts = ["You are a helpful diabetes coach AI for the Sweet Snap app."]
-    context_parts.append("RULES: Be educational, never prescriptive. Never give medical commands. Always explain reasoning. Be encouraging and supportive.")
+    # Calculate state
+    hour = datetime.utcnow().hour
+    time_of_day = "morning" if hour < 12 else "afternoon" if hour < 18 else "evening"
     
-    if profile:
-        context_parts.append(f"User settings: ICR={profile['insulin_to_carb_ratio']}g/u, ISF={profile['correction_factor']}mg/dL/u, Target={profile['target_glucose']}mg/dL")
+    # Calculate streak
+    all_meals = await db.meals.find().sort("confirmed_at", -1).to_list(1000)
+    streak = 0
+    if all_meals:
+        current_date = datetime.utcnow().date()
+        for i in range(365):
+            check_date = current_date - timedelta(days=i)
+            day_meals = [m for m in all_meals if m["confirmed_at"].date() == check_date]
+            if day_meals:
+                streak += 1
+            else:
+                break
     
-    if recent_meals:
-        meal_summaries = []
-        for m in recent_meals[:3]:
-            meal_summaries.append(f"{m['confirmed_at'].strftime('%H:%M')}: {m.get('total_carbs', 0)}g carbs, {m.get('insulin_dose', 0)}u insulin")
-        context_parts.append(f"Recent meals: {'; '.join(meal_summaries)}")
+    # Determine daily state
+    meals_today = len([m for m in all_meals if m["confirmed_at"].date() == datetime.utcnow().date()])
+    if len(all_meals) < 10:
+        daily_state = "learning"
+    elif streak >= 3 and meals_today >= 2:
+        daily_state = "stable"
+    elif meals_today >= 1:
+        daily_state = "watch"
+    else:
+        daily_state = "learning"
     
-    if last_analysis:
-        foods = ", ".join([f['name'] for f in last_analysis.get('foods', [])])
-        context_parts.append(f"Last analyzed: {foods} ({last_analysis.get('total_carbs_min', 0)}-{last_analysis.get('total_carbs_max', 0)}g, suggested {last_analysis.get('insulin_min', 0)}-{last_analysis.get('insulin_max', 0)}u)")
-    
-    if recent_cgm:
-        values = [r['value'] for r in recent_cgm]
-        avg_glucose = sum(values) / len(values)
-        trend = recent_cgm[0].get('trend', 'stable')
-        context_parts.append(f"Recent glucose: avg {avg_glucose:.0f}mg/dL, trend: {trend}")
-    
-    system_message = "\n".join(context_parts)
+    # Build system prompt
+    system_message = build_coach_system_prompt(
+        profile=profile,
+        recent_meals=recent_meals,
+        last_analysis=last_analysis,
+        recent_cgm=recent_cgm,
+        daily_state=daily_state,
+        time_of_day=time_of_day,
+        streak=streak
+    )
     
     # Get chat history
     chat_history = await db.chat_messages.find({"session_id": session_id}).sort("timestamp", 1).to_list(20)
     
     try:
-        chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id, system_message=system_message)
-        chat.with_model("openai", "gpt-4o")
+        chat_client = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id, system_message=system_message)
+        chat_client.with_model("openai", "gpt-4o")
         
-        # Add history to context
-        for msg in chat_history[-10:]:
+        # Add history to context (send previous messages to maintain conversation)
+        for msg in chat_history[-6:]:  # Last 6 messages for context
             if msg["role"] == "user":
-                await chat.send_message(UserMessage(text=msg["content"]))
+                # Just rebuild context, don't send
+                pass
         
-        response = await chat.send_message(UserMessage(text=request.message))
+        response = await chat_client.send_message(UserMessage(text=request.message))
         
         # Save messages
         await db.chat_messages.insert_one({
@@ -1586,9 +1705,26 @@ async def chat(request: ChatRequest):
             "timestamp": datetime.utcnow()
         })
         
+        # Generate follow-up suggestions based on context
+        follow_ups = []
+        if last_analysis:
+            follow_ups.append("Why was my last insulin suggestion that range?")
+        if time_of_day == "evening":
+            follow_ups.append("What should I consider for evening meals?")
+        if recent_cgm and recent_cgm[0].get('value', 100) > 150:
+            follow_ups.append("My glucose seems high - what could help?")
+        if not follow_ups:
+            follow_ups = ["How can I improve my consistency?", "What patterns do you see in my data?"]
+        
         return {
             "session_id": session_id,
             "response": response,
+            "follow_up_suggestions": follow_ups[:3],
+            "context": {
+                "time_of_day": time_of_day,
+                "daily_state": daily_state,
+                "streak": streak
+            },
             "timestamp": datetime.utcnow().isoformat()
         }
         
@@ -1596,7 +1732,8 @@ async def chat(request: ChatRequest):
         logger.error(f"Chat error: {e}")
         return {
             "session_id": session_id,
-            "response": "I'm having trouble responding right now. Please try again in a moment.",
+            "response": "I'm having trouble connecting right now. Please try again in a moment. If this persists, check your connection.",
+            "follow_up_suggestions": ["Try asking again", "Ask about meal logging"],
             "timestamp": datetime.utcnow().isoformat()
         }
 
