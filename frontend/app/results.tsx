@@ -154,7 +154,7 @@ export default function ResultsScreen() {
           {/* Insulin Recommendation */}
           {profile && insulinCalc && !showQuickPick ? (
             <Animated.View entering={FadeInDown.delay(100)} style={styles.insulinCard}>
-              <Text style={styles.insulinLabel}>Suggested Insulin</Text>
+              <Text style={styles.insulinLabel}>Suggested Insulin Range</Text>
               <View style={styles.insulinValueContainer}>
                 <Text style={styles.insulinValue}>{insulinCalc.insulin_min.toFixed(1)} – {insulinCalc.insulin_max.toFixed(1)}</Text>
                 <Text style={styles.insulinUnit}>units</Text>
@@ -165,6 +165,51 @@ export default function ResultsScreen() {
                   <Text style={styles.safetyWarningText}>Safety cap applied</Text>
                 </View>
               )}
+              
+              {/* Why Explanation */}
+              {analysis.explanation && (
+                <View style={styles.explanationBox}>
+                  <Text style={styles.explanationTitle}>Why this range?</Text>
+                  <Text style={styles.explanationText}>{analysis.explanation}</Text>
+                </View>
+              )}
+              
+              {/* Context Flags */}
+              {analysis.context_flags && analysis.context_flags.length > 0 && (
+                <View style={styles.contextFlags}>
+                  {analysis.context_flags.includes('evening') && (
+                    <View style={styles.contextFlag}>
+                      <Ionicons name="moon" size={14} color="#9C88FF" />
+                      <Text style={styles.contextFlagText}>Evening meal</Text>
+                    </View>
+                  )}
+                  {analysis.context_flags.includes('empty_stomach') && (
+                    <View style={styles.contextFlag}>
+                      <Ionicons name="timer" size={14} color="#FF9800" />
+                      <Text style={styles.contextFlagText}>Empty stomach</Text>
+                    </View>
+                  )}
+                  {analysis.context_flags.includes('glp1') && (
+                    <View style={styles.contextFlag}>
+                      <Ionicons name="medical" size={14} color="#9C88FF" />
+                      <Text style={styles.contextFlagText}>GLP-1 active</Text>
+                    </View>
+                  )}
+                </View>
+              )}
+              
+              {/* Safety Notes */}
+              {analysis.safety_notes && analysis.safety_notes.length > 0 && (
+                <View style={styles.safetyNotes}>
+                  {analysis.safety_notes.map((note: string, i: number) => (
+                    <View key={i} style={styles.safetyNote}>
+                      <Ionicons name="information-circle" size={14} color="#888" />
+                      <Text style={styles.safetyNoteText}>{note}</Text>
+                    </View>
+                  ))}
+                </View>
+              )}
+              
               <View style={styles.confidenceContainer}>
                 <View style={[styles.confidenceBadge, { backgroundColor: `${getConfidenceColor(analysis.confidence_level)}20` }]}>
                   <View style={[styles.confidenceDot, { backgroundColor: getConfidenceColor(analysis.confidence_level) }]} />
@@ -173,6 +218,12 @@ export default function ResultsScreen() {
                   </Text>
                 </View>
               </View>
+              
+              {/* Ask Coach Link */}
+              <TouchableOpacity style={styles.askCoachLink} onPress={() => router.push('/(tabs)/chat')}>
+                <Ionicons name="chatbubbles-outline" size={16} color="#6C63FF" />
+                <Text style={styles.askCoachText}>Ask Coach about this meal</Text>
+              </TouchableOpacity>
             </Animated.View>
           ) : !showQuickPick && (
             <Animated.View entering={FadeInDown.delay(100)} style={styles.noProfileCard}>
