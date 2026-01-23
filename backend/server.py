@@ -382,6 +382,22 @@ def get_daily_status_message(meals_logged: int, carbs: float, hour: int) -> dict
 # MODELS
 # ========================
 
+class NotificationPrefs(BaseModel):
+    enabled: bool = True
+    evening_checkin: bool = True
+    streak_saver: bool = True
+    weekly_recap: bool = True
+    new_tutorial: bool = True
+    quiet_start: str = "22:00"  # 24h format
+    quiet_end: str = "07:00"
+
+class SharingPrefs(BaseModel):
+    partner_enabled: bool = False
+    partner_code: Optional[str] = None
+    partner_code_expires: Optional[datetime] = None
+    partner_nickname: Optional[str] = None
+    allow_insulin_visibility: bool = False  # Explicit toggle, default OFF
+
 class UserProfile(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     insulin_to_carb_ratio: float
@@ -391,6 +407,12 @@ class UserProfile(BaseModel):
     active_insulin_duration: float
     insulin_type: str
     cgm_connected: bool = False
+    # New Phase 1.3 fields
+    glp1_enabled: bool = False  # GLP-1/Ozempic support
+    locale: str = "en"
+    evening_mode_override: Optional[bool] = None  # None = auto, True/False = manual
+    notification_prefs: NotificationPrefs = Field(default_factory=NotificationPrefs)
+    sharing_prefs: SharingPrefs = Field(default_factory=SharingPrefs)
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
@@ -402,6 +424,35 @@ class UserProfileCreate(BaseModel):
     active_insulin_duration: float
     insulin_type: str
     cgm_connected: bool = False
+    glp1_enabled: bool = False
+    locale: str = "en"
+    evening_mode_override: Optional[bool] = None
+
+class Streak(BaseModel):
+    user_id: str
+    current: int = 0
+    longest: int = 0
+    last_logged: Optional[datetime] = None
+
+class Badge(BaseModel):
+    badge_id: str
+    user_id: str
+    badge_type: str  # "first_meal", "7_day_streak", "100_meals", etc.
+    name: str
+    description: str
+    icon: str
+    earned_at: datetime = Field(default_factory=datetime.utcnow)
+
+# Badge definitions
+BADGE_DEFINITIONS = {
+    "first_meal": {"name": "First Snap", "description": "Logged your first meal", "icon": "camera"},
+    "3_day_streak": {"name": "Getting Started", "description": "3 day logging streak", "icon": "flame"},
+    "7_day_streak": {"name": "Week Warrior", "description": "7 day logging streak", "icon": "trophy"},
+    "30_day_streak": {"name": "Monthly Master", "description": "30 day logging streak", "icon": "medal"},
+    "evening_expert": {"name": "Evening Expert", "description": "Logged 10 evening meals", "icon": "moon"},
+    "carb_counter": {"name": "Carb Counter", "description": "Logged 50 meals", "icon": "calculator"},
+    "insights_explorer": {"name": "Insights Explorer", "description": "Viewed insights 10 times", "icon": "stats-chart"},
+}
 
 class FoodItemDetected(BaseModel):
     name: str
