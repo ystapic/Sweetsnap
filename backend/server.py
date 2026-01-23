@@ -97,6 +97,47 @@ EDITORIAL_ARTICLES = [
         "read_time": 2,
         "tags": ["protein", "spikes", "tips"]
     },
+    # GLP-1 Articles
+    {
+        "id": "glp1-001",
+        "type": "article",
+        "title": "Eating on GLP-1s: Why Smaller Meals Matter",
+        "summary": "Understanding how GLP-1 medications change your eating patterns",
+        "content": "GLP-1 medications like Ozempic, Wegovy, and Mounjaro slow gastric emptying, meaning food stays in your stomach longer. This is why smaller, more frequent meals often work better than large ones. Listen to your body's new signals—fullness comes faster and lasts longer. Many people find success with 4-5 smaller meals rather than 3 large ones. The key is eating until satisfied, not stuffed.\n\nAlways consult your healthcare provider for personalized guidance.",
+        "category": "glp1",
+        "read_time": 3,
+        "tags": ["glp1", "ozempic", "eating", "portions"]
+    },
+    {
+        "id": "glp1-002",
+        "type": "article",
+        "title": "Managing Nausea & Low Appetite on GLP-1s",
+        "summary": "Practical strategies for the most common side effects",
+        "content": "Nausea is the most reported GLP-1 side effect, especially in the first weeks. Here's what helps:\n\n• Eat slowly and stop when slightly full\n• Avoid high-fat, greasy foods\n• Stay hydrated with small sips throughout the day\n• Ginger tea or peppermint can soothe the stomach\n• Eat bland foods when nausea peaks\n\nMost people find nausea decreases after 4-8 weeks as your body adjusts. If symptoms persist or worsen, talk to your doctor about adjusting your dose.\n\nThis is educational content only. Consult your healthcare provider.",
+        "category": "glp1",
+        "read_time": 4,
+        "tags": ["glp1", "nausea", "side-effects", "tips"]
+    },
+    {
+        "id": "glp1-003",
+        "type": "article",
+        "title": "Protein-First Strategies on GLP-1 Medications",
+        "summary": "Why prioritizing protein matters more than ever",
+        "content": "When your appetite decreases on GLP-1 medications, every bite counts. Prioritizing protein helps:\n\n• Preserve muscle mass during weight loss\n• Keep you fuller longer\n• Stabilize blood sugar\n• Support overall nutrition\n\nAim for 20-30g of protein per meal. Start meals with protein before carbs. Good sources: eggs, Greek yogurt, chicken, fish, tofu, cottage cheese.\n\nIf you're struggling to meet protein goals, consider a protein shake between meals. Always discuss major dietary changes with your healthcare team.",
+        "category": "glp1",
+        "read_time": 3,
+        "tags": ["glp1", "protein", "nutrition", "tips"]
+    },
+    {
+        "id": "glp1-004",
+        "type": "article",
+        "title": "GLP-1s + Insulin: What to Know",
+        "summary": "Educational overview of combination therapy considerations",
+        "content": "Some people use GLP-1 medications alongside insulin. If this applies to you, here's general awareness:\n\n• GLP-1s can reduce insulin requirements over time\n• Monitor glucose more frequently during transitions\n• Hypoglycemia risk may change\n• Meal timing and portions affect both medications\n\nThis combination requires careful medical supervision. Your insulin doses may need adjustment as GLP-1 effects stabilize. Never adjust insulin doses without guidance from your healthcare provider.\n\nEducational content only. Discuss your specific situation with your doctor.",
+        "category": "glp1",
+        "read_time": 4,
+        "tags": ["glp1", "insulin", "combination", "advanced"]
+    },
     {
         "id": "art-013",
         "type": "story",
