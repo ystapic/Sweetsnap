@@ -179,6 +179,36 @@ EDITORIAL_ARTICLES = [
         "tags": ["future", "technology", "research", "hope"]
     },
     {
+        "id": "art-021",
+        "type": "article",
+        "title": "The Mental Load of Diabetes",
+        "summary": "Acknowledging the emotional weight of daily management",
+        "content": "Diabetes burnout is real. The constant calculations, monitoring, and decision-making take a toll. It's okay to feel frustrated or exhausted. Take breaks when you can—simplify meals, rely on routines, and remember: you don't have to be perfect to be doing well.",
+        "category": "stories",
+        "read_time": 3,
+        "tags": ["mental-health", "burnout", "stories", "support"]
+    },
+    {
+        "id": "art-022",
+        "type": "tip",
+        "title": "The 15-15 Rule",
+        "summary": "How to treat low blood sugar effectively",
+        "content": "When your glucose drops below 70 mg/dL: eat 15 grams of fast-acting carbs (glucose tabs, juice, candy), wait 15 minutes, then recheck. If still low, repeat. Avoid over-treating—it's tempting but leads to rebounds.",
+        "category": "basics",
+        "read_time": 2,
+        "tags": ["low-blood-sugar", "basics", "hypoglycemia", "tips"]
+    },
+    {
+        "id": "art-023",
+        "type": "story",
+        "title": "Finding My Community",
+        "summary": "How connecting with others changed my diabetes journey",
+        "content": "For years, I felt alone with my diabetes. Then I found online communities—people who understood the 3am alarms, the frustration of unexplained highs, the small victories. You're not alone in this. Finding your people makes the journey lighter.",
+        "category": "stories",
+        "read_time": 3,
+        "tags": ["community", "stories", "support", "lived-experience"]
+    },
+    {
         "id": "art-003",
         "type": "article",
         "title": "Fat Delays Glucose Spikes",
