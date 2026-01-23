@@ -785,14 +785,27 @@ async def get_meal(meal_id: str):
 
 @api_router.get("/home/overview")
 async def get_home_overview():
-    """Get daily overview for home screen."""
-    today = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    """Get daily overview for home screen with evening-aware messaging."""
+    now = datetime.utcnow()
+    today = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    current_hour = now.hour
+    is_evening = current_hour >= 18
     
     # Today's meals
     today_meals = await db.meals.find({"confirmed_at": {"$gte": today}}).to_list(100)
     total_carbs_today = sum(m.get("total_carbs", 0) for m in today_meals)
     total_insulin_today = sum(m.get("insulin_dose", 0) for m in today_meals)
     meals_logged_today = len(today_meals)
+    
+    # Last meal info
+    last_meal = None
+    if today_meals:
+        latest = max(today_meals, key=lambda x: x.get("confirmed_at", datetime.min))
+        last_meal = {
+            "foods": latest.get("foods", [])[:2],  # First 2 foods
+            "carbs": latest.get("total_carbs", 0),
+            "time": latest.get("confirmed_at").strftime("%I:%M %p") if latest.get("confirmed_at") else None
+        }
     
     # Last insulin suggestion
     last_analysis = await db.meal_analyses.find_one(sort=[("_timestamp", -1)])
@@ -818,11 +831,23 @@ async def get_home_overview():
     profile = await db.profiles.find_one({})
     target_carbs = 180  # Default daily target
     
+    # Get contextual status message
+    status_info = get_daily_status_message(meals_logged_today, total_carbs_today, current_hour)
+    
+    # Select appropriate message
+    if is_evening:
+        encouraging_message = random.choice(EVENING_MESSAGES)
+    else:
+        encouraging_message = random.choice(ENCOURAGING_MESSAGES)
+    
     return {
         "date": today.isoformat(),
+        "current_hour": current_hour,
+        "is_evening": is_evening,
         "total_carbs_today": round(total_carbs_today, 1),
         "total_insulin_today": round(total_insulin_today, 1),
         "meals_logged_today": meals_logged_today,
+        "last_meal": last_meal,
         "last_insulin_suggestion": last_insulin,
         "cgm_trend": cgm_trend,
         "progress": {
@@ -830,8 +855,11 @@ async def get_home_overview():
             "meals_logged": min(100, int((meals_logged_today / 3) * 100)),
             "stability_score": 75  # Placeholder - would calculate from CGM data
         },
-        "encouraging_message": random.choice(ENCOURAGING_MESSAGES),
-        "cgm_connected": profile.get("cgm_connected", False) if profile else False
+        "status": status_info,
+        "encouraging_message": encouraging_message,
+        "cgm_connected": profile.get("cgm_connected", False) if profile else False,
+        # Evening-specific guidance
+        "evening_tip": "Evening meals can hit differently. Take it slow, and consider a post-dinner walk." if is_evening else None
     }
 
 
