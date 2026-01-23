@@ -294,6 +294,59 @@ ENCOURAGING_MESSAGES = [
     "Keep up the awesome work! 🚀"
 ]
 
+# Evening-specific messages (softer, calmer tone)
+EVENING_MESSAGES = [
+    "Winding down for the day — you've got this 🌙",
+    "Evening meals can be tricky. Take it slow.",
+    "Almost done for today. You're doing great.",
+    "Relax and trust your instincts tonight.",
+    "A calm evening starts with mindful choices.",
+    "Evening check-in: You're in control 💫",
+    "End the day knowing you're taking care of yourself.",
+]
+
+# Status messages based on day progress
+def get_daily_status_message(meals_logged: int, carbs: float, hour: int) -> dict:
+    """Get contextual status message based on time and progress."""
+    is_evening = hour >= 18
+    
+    if meals_logged == 0:
+        if is_evening:
+            return {
+                "status": "ready",
+                "message": "No meals logged yet — snap your dinner to get started",
+                "tone": "gentle"
+            }
+        return {
+            "status": "ready",
+            "message": "Ready when you are — snap your first meal",
+            "tone": "neutral"
+        }
+    elif meals_logged == 1:
+        if is_evening:
+            return {
+                "status": "on_track",
+                "message": "One meal down. How's the evening looking?",
+                "tone": "calm"
+            }
+        return {
+            "status": "on_track",
+            "message": "Good start! Keep logging to see patterns.",
+            "tone": "encouraging"
+        }
+    elif meals_logged >= 2:
+        if is_evening:
+            return {
+                "status": "stable",
+                "message": "Solid day of tracking. Evening meals hit differently — we've got you.",
+                "tone": "reassuring"
+            }
+        return {
+            "status": "stable",
+            "message": "Great consistency today! You're building valuable data.",
+            "tone": "encouraging"
+        }
+
 
 # ========================
 # MODELS
