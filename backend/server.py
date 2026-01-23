@@ -1049,6 +1049,19 @@ async def get_home_overview():
     total_insulin_today = sum(m.get("insulin_dose", 0) for m in today_meals)
     meals_logged_today = len(today_meals)
     
+    # Calculate streak
+    all_meals = await db.meals.find().sort("confirmed_at", -1).to_list(1000)
+    streak_days = 0
+    if all_meals:
+        current_date = now.date()
+        for i in range(365):
+            check_date = current_date - timedelta(days=i)
+            day_meals = [m for m in all_meals if m["confirmed_at"].date() == check_date]
+            if day_meals:
+                streak_days += 1
+            else:
+                break
+    
     # Last meal info
     last_meal = None
     if today_meals:
@@ -1066,7 +1079,8 @@ async def get_home_overview():
         last_insulin = {
             "min": last_analysis.get("insulin_min", 0),
             "max": last_analysis.get("insulin_max", 0),
-            "timestamp": last_analysis.get("timestamp")
+            "timestamp": last_analysis.get("timestamp"),
+            "explanation": last_analysis.get("explanation")
         }
     
     # CGM data
@@ -1076,7 +1090,8 @@ async def get_home_overview():
         cgm_trend = {
             "value": latest_cgm.get("value"),
             "trend": latest_cgm.get("trend", "stable"),
-            "timestamp": latest_cgm.get("timestamp").isoformat() if latest_cgm.get("timestamp") else None
+            "timestamp": latest_cgm.get("timestamp").isoformat() if latest_cgm.get("timestamp") else None,
+            "source": latest_cgm.get("source", "unknown")
         }
     
     # Progress metrics
@@ -1092,6 +1107,16 @@ async def get_home_overview():
     else:
         encouraging_message = random.choice(ENCOURAGING_MESSAGES)
     
+    # GLP-1 status
+    glp1_enabled = profile.get("glp1_enabled", False) if profile else False
+    
+    # Quick actions
+    quick_actions = [
+        {"id": "snap_meal", "title": "Snap Meal", "icon": "camera", "route": "/camera"},
+        {"id": "log_manual", "title": "Log Without Photo", "icon": "create", "route": "/manual-log"},
+        {"id": "ask_coach", "title": "Ask Coach", "icon": "chatbubbles", "route": "/(tabs)/chat"},
+    ]
+    
     return {
         "date": today.isoformat(),
         "current_hour": current_hour,
@@ -1099,6 +1124,7 @@ async def get_home_overview():
         "total_carbs_today": round(total_carbs_today, 1),
         "total_insulin_today": round(total_insulin_today, 1),
         "meals_logged_today": meals_logged_today,
+        "streak_days": streak_days,
         "last_meal": last_meal,
         "last_insulin_suggestion": last_insulin,
         "cgm_trend": cgm_trend,
@@ -1110,8 +1136,11 @@ async def get_home_overview():
         "status": status_info,
         "encouraging_message": encouraging_message,
         "cgm_connected": profile.get("cgm_connected", False) if profile else False,
+        "glp1_enabled": glp1_enabled,
+        "quick_actions": quick_actions,
         # Evening-specific guidance
-        "evening_tip": "Evening meals can hit differently. Take it slow, and consider a post-dinner walk." if is_evening else None
+        "evening_tip": "Evening meals can hit differently. Take it slow, and consider a post-dinner walk." if is_evening else None,
+        "evening_mode_active": is_evening or (profile.get("evening_mode_override") if profile else False)
     }
 
 
