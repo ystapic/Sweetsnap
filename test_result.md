@@ -101,3 +101,145 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: Build Sweet Snap - an iOS app that takes meal photos, estimates carbs, and recommends insulin dose ranges
+
+backend:
+  - task: "Profile API (create/get user insulin settings)"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Profile endpoints working - tested with curl"
+
+  - task: "Example Meal API (deterministic demo results)"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Returns fixed spaghetti meal with insulin calc"
+
+  - task: "Analyze Meal API (GPT-4o image analysis)"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Needs testing with real image"
+
+  - task: "Insulin Calculation Logic"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Carb bolus + correction bolus + safety caps working"
+
+  - task: "Meal Log API (save/get history)"
+    implemented: true
+    working: "NA"
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Needs testing"
+
+frontend:
+  - task: "Onboarding flow with disclaimer"
+    implemented: true
+    working: true
+    file: "app/onboarding.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "7-step onboarding with insulin settings"
+
+  - task: "Home screen with camera CTA"
+    implemented: true
+    working: true
+    file: "app/home.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Big camera button and example meal button visible"
+
+  - task: "Results screen with insulin range"
+    implemented: true
+    working: true
+    file: "app/results.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Shows insulin range 7.5-9.5u for example meal"
+
+  - task: "Camera screen"
+    implemented: true
+    working: "NA"
+    file: "app/camera.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Camera requires device testing"
+
+  - task: "Real-time insulin recalculation"
+    implemented: true
+    working: "NA"
+    file: "app/results.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Portion and glucose adjusters implemented"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Analyze Meal API with real image"
+    - "Real-time insulin recalculation"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "MVP implementation complete. Core flow working: onboarding -> home -> example meal -> results with insulin range. Need to test image analysis API with real image."
