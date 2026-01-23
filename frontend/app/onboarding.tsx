@@ -59,7 +59,7 @@ export default function OnboardingScreen() {
       // Save profile and complete onboarding
       await saveProfile(profile);
       await setOnboarded(true);
-      router.replace('/home');
+      router.replace('/(tabs)/home');
     }
   };
 
