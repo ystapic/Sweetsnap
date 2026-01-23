@@ -98,6 +98,87 @@ EDITORIAL_ARTICLES = [
         "tags": ["protein", "spikes", "tips"]
     },
     {
+        "id": "art-013",
+        "type": "story",
+        "title": "My First Year with Diabetes",
+        "summary": "One person's journey through diagnosis and finding balance",
+        "content": "When I was diagnosed, I felt overwhelmed. The numbers, the calculations, the constant awareness—it was a lot. But here's what I learned: it gets easier. Not because diabetes gets simpler, but because you get better at living with it. Start small. Celebrate small wins. And remember: every day you manage this condition is a victory.",
+        "category": "stories",
+        "read_time": 4,
+        "tags": ["stories", "lived-experience", "encouragement"]
+    },
+    {
+        "id": "art-014",
+        "type": "article",
+        "title": "Evening Meals: Special Considerations",
+        "summary": "Why dinner requires extra attention and how to handle it",
+        "content": "Evening meals can be tricky for blood sugar management. Activity levels are lower, and you're closer to sleep. A high-carb dinner might mean overnight highs. Consider lighter carbs at dinner, take a short walk after eating, and monitor more closely. Evening meals hit differently—and that's okay to acknowledge.",
+        "category": "tips",
+        "read_time": 3,
+        "tags": ["evening", "dinner", "timing", "tips"]
+    },
+    {
+        "id": "art-015",
+        "type": "article",
+        "title": "When Your Partner Has Diabetes",
+        "summary": "How to be supportive without being overbearing",
+        "content": "Supporting someone with diabetes means understanding without controlling. Don't police their food choices. Do learn about low blood sugar symptoms. Ask how you can help—and accept their answer. The best support is often just being present, learning the basics, and trusting them to manage their own body.",
+        "category": "family",
+        "read_time": 4,
+        "tags": ["family", "partners", "support"]
+    },
+    {
+        "id": "art-016",
+        "type": "article",
+        "title": "The Science of Post-Meal Walks",
+        "summary": "How 10 minutes of movement can transform your glucose response",
+        "content": "Research shows that a 10-15 minute walk after meals can reduce glucose spikes by 30% or more. Your muscles use glucose for fuel during movement, reducing the load on insulin. Even light activity helps. The key is timing—start within 60-90 minutes of eating for maximum benefit.",
+        "category": "science",
+        "read_time": 3,
+        "tags": ["exercise", "science", "walking", "tips"]
+    },
+    {
+        "id": "art-017",
+        "type": "story",
+        "title": "Traveling with Diabetes",
+        "summary": "Real tips from someone who's been there",
+        "content": "I've traveled to 15 countries since my diagnosis. My advice: always pack double supplies, keep insulin in carry-on (never checked bags), carry fast-acting glucose everywhere, and don't stress about time zones—adjust gradually. Most importantly: don't let diabetes stop you from exploring the world.",
+        "category": "stories",
+        "read_time": 4,
+        "tags": ["travel", "stories", "lived-experience"]
+    },
+    {
+        "id": "art-018",
+        "type": "article",
+        "title": "Understanding Insulin Sensitivity",
+        "summary": "Why the same dose doesn't always work the same way",
+        "content": "Insulin sensitivity varies based on time of day, stress, sleep, exercise, and even the weather. Morning insulin resistance is common (dawn phenomenon). Exercise increases sensitivity for hours afterward. Illness decreases it. Understanding these patterns helps you anticipate rather than just react.",
+        "category": "advanced",
+        "read_time": 5,
+        "tags": ["insulin", "sensitivity", "advanced", "patterns"]
+    },
+    {
+        "id": "art-019",
+        "type": "recipe",
+        "title": "Evening Snack That Won't Spike",
+        "summary": "A bedtime snack designed for stable overnight glucose",
+        "content": "Greek yogurt (100g, ~6g carbs) with a handful of almonds (1g carb) and a sprinkle of cinnamon. Total: ~8g carbs. The protein and fat slow digestion, the carbs are low, and cinnamon may help insulin sensitivity. Perfect before bed.",
+        "category": "recipes",
+        "read_time": 2,
+        "tags": ["recipe", "evening", "snack", "low-carb"],
+        "carbs": 8
+    },
+    {
+        "id": "art-020",
+        "type": "article",
+        "title": "Diabetes 2.0: What's Coming",
+        "summary": "Exciting developments in diabetes technology and treatment",
+        "content": "The future is bright. Smart insulin that activates only when glucose is high is in trials. AI-powered closed-loop systems are improving rapidly. Stem cell treatments show promise. Simpler CGMs without fingersticks are here. While we wait for a cure, management tools keep getting better every year.",
+        "category": "future",
+        "read_time": 4,
+        "tags": ["future", "technology", "research", "hope"]
+    },
+    {
         "id": "art-003",
         "type": "article",
         "title": "Fat Delays Glucose Spikes",
