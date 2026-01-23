@@ -8,10 +8,11 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta
 import base64
 import json
 import re
+import random
 
 # Import emergent integrations
 from emergentintegrations.llm.chat import LlmChat, UserMessage, ImageContent
@@ -27,8 +28,8 @@ db = client[os.environ['DB_NAME']]
 # LLM API Key
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
 
-# Create the main app without a prefix
-app = FastAPI(title="Sweet Snap API")
+# Create the main app
+app = FastAPI(title="Sweet Snap API v2")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
@@ -46,113 +47,171 @@ logger = logging.getLogger(__name__)
 # ========================
 
 FOOD_CATEGORIES = {
-    "fruit": {
-        "description": "Fresh or dried fruits",
-        "typical_carbs_per_100g": 12,
-        "examples": ["apple", "banana", "orange", "grape", "strawberry", "mango"]
-    },
-    "vegetable": {
-        "description": "Fresh or cooked vegetables",
-        "typical_carbs_per_100g": 5,
-        "examples": ["carrot", "broccoli", "spinach", "tomato", "potato", "corn"]
-    },
-    "grain": {
-        "description": "Bread, rice, pasta, cereals",
-        "typical_carbs_per_100g": 25,
-        "examples": ["bread", "rice", "pasta", "oatmeal", "cereal", "tortilla"]
-    },
-    "protein": {
-        "description": "Meat, fish, eggs, tofu",
-        "typical_carbs_per_100g": 0,
-        "examples": ["chicken", "beef", "fish", "egg", "tofu", "shrimp"]
-    },
-    "dairy": {
-        "description": "Milk, cheese, yogurt",
-        "typical_carbs_per_100g": 5,
-        "examples": ["milk", "cheese", "yogurt", "ice cream", "butter"]
-    },
-    "mixed_meal": {
-        "description": "Combined dishes with multiple ingredients",
-        "typical_carbs_per_100g": 15,
-        "examples": ["pizza", "sandwich", "burrito", "stir fry", "soup", "salad"]
-    },
-    "packaged_food": {
-        "description": "Pre-packaged or processed foods",
-        "typical_carbs_per_100g": 20,
-        "examples": ["chips", "crackers", "granola bar", "candy", "cookies"]
-    },
-    "dessert": {
-        "description": "Sweet treats and desserts",
-        "typical_carbs_per_100g": 35,
-        "examples": ["cake", "cookie", "brownie", "pie", "ice cream", "donut"]
-    },
-    "beverage": {
-        "description": "Drinks (non-water)",
-        "typical_carbs_per_100g": 10,
-        "examples": ["juice", "soda", "smoothie", "milk", "beer", "wine"]
-    },
-    "unknown": {
-        "description": "Unidentified food item",
-        "typical_carbs_per_100g": 15,
-        "examples": []
-    }
+    "fruit": {"description": "Fresh or dried fruits", "typical_carbs_per_100g": 12, "examples": ["apple", "banana", "orange"]},
+    "vegetable": {"description": "Fresh or cooked vegetables", "typical_carbs_per_100g": 5, "examples": ["carrot", "broccoli", "potato"]},
+    "grain": {"description": "Bread, rice, pasta, cereals", "typical_carbs_per_100g": 25, "examples": ["bread", "rice", "pasta"]},
+    "protein": {"description": "Meat, fish, eggs, tofu", "typical_carbs_per_100g": 0, "examples": ["chicken", "beef", "fish"]},
+    "dairy": {"description": "Milk, cheese, yogurt", "typical_carbs_per_100g": 5, "examples": ["milk", "cheese", "yogurt"]},
+    "mixed_meal": {"description": "Combined dishes", "typical_carbs_per_100g": 15, "examples": ["pizza", "sandwich", "burrito"]},
+    "packaged_food": {"description": "Pre-packaged foods", "typical_carbs_per_100g": 20, "examples": ["chips", "crackers"]},
+    "dessert": {"description": "Sweet treats", "typical_carbs_per_100g": 35, "examples": ["cake", "cookie", "ice cream"]},
+    "beverage": {"description": "Drinks", "typical_carbs_per_100g": 10, "examples": ["juice", "soda", "smoothie"]},
+    "unknown": {"description": "Unidentified food", "typical_carbs_per_100g": 15, "examples": []}
 }
 
-# Common foods database with pre-defined carb values
 COMMON_FOODS_DB = {
-    # Fruits
-    "apple": {"category": "fruit", "description": "A whole fresh apple, typically eaten raw", "carbs_per_100g": 14, "serving_sizes": {"small": 150, "medium": 180, "large": 220}},
-    "banana": {"category": "fruit", "description": "A fresh banana, rich in potassium", "carbs_per_100g": 23, "serving_sizes": {"small": 80, "medium": 120, "large": 150}},
-    "orange": {"category": "fruit", "description": "A fresh orange, high in vitamin C", "carbs_per_100g": 12, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
-    "grapes": {"category": "fruit", "description": "Fresh grapes, eaten as snack", "carbs_per_100g": 17, "serving_sizes": {"small": 50, "medium": 100, "large": 150}},
-    "strawberries": {"category": "fruit", "description": "Fresh strawberries", "carbs_per_100g": 8, "serving_sizes": {"small": 75, "medium": 150, "large": 225}},
-    "mango": {"category": "fruit", "description": "Fresh mango, tropical fruit", "carbs_per_100g": 15, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
-    "watermelon": {"category": "fruit", "description": "Fresh watermelon slices", "carbs_per_100g": 8, "serving_sizes": {"small": 150, "medium": 250, "large": 400}},
-    "pear": {"category": "fruit", "description": "A fresh pear", "carbs_per_100g": 15, "serving_sizes": {"small": 140, "medium": 180, "large": 220}},
-    "peach": {"category": "fruit", "description": "A fresh peach", "carbs_per_100g": 10, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
-    
-    # Vegetables
-    "potato": {"category": "vegetable", "description": "Cooked potato (baked, boiled, or mashed)", "carbs_per_100g": 17, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
-    "sweet_potato": {"category": "vegetable", "description": "Cooked sweet potato", "carbs_per_100g": 20, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
-    "corn": {"category": "vegetable", "description": "Cooked corn kernels or on the cob", "carbs_per_100g": 19, "serving_sizes": {"small": 80, "medium": 120, "large": 160}},
-    "carrot": {"category": "vegetable", "description": "Fresh or cooked carrots", "carbs_per_100g": 10, "serving_sizes": {"small": 50, "medium": 80, "large": 120}},
-    "broccoli": {"category": "vegetable", "description": "Fresh or cooked broccoli", "carbs_per_100g": 7, "serving_sizes": {"small": 80, "medium": 150, "large": 200}},
-    
-    # Grains
-    "rice": {"category": "grain", "description": "Cooked white or brown rice", "carbs_per_100g": 28, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
-    "pasta": {"category": "grain", "description": "Cooked pasta (spaghetti, penne, etc.)", "carbs_per_100g": 25, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
+    "apple": {"category": "fruit", "description": "A whole fresh apple", "carbs_per_100g": 14, "serving_sizes": {"small": 150, "medium": 180, "large": 220}},
+    "banana": {"category": "fruit", "description": "A fresh banana", "carbs_per_100g": 23, "serving_sizes": {"small": 80, "medium": 120, "large": 150}},
+    "orange": {"category": "fruit", "description": "A fresh orange", "carbs_per_100g": 12, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
+    "rice": {"category": "grain", "description": "Cooked rice", "carbs_per_100g": 28, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
+    "pasta": {"category": "grain", "description": "Cooked pasta", "carbs_per_100g": 25, "serving_sizes": {"small": 100, "medium": 150, "large": 200}},
     "bread": {"category": "grain", "description": "Bread slice", "carbs_per_100g": 49, "serving_sizes": {"small": 25, "medium": 35, "large": 50}},
-    "oatmeal": {"category": "grain", "description": "Cooked oatmeal", "carbs_per_100g": 12, "serving_sizes": {"small": 150, "medium": 250, "large": 350}},
-    "tortilla": {"category": "grain", "description": "Flour or corn tortilla", "carbs_per_100g": 45, "serving_sizes": {"small": 30, "medium": 45, "large": 60}},
-    
-    # Proteins (low carb)
-    "chicken": {"category": "protein", "description": "Cooked chicken breast or thigh", "carbs_per_100g": 0, "serving_sizes": {"small": 85, "medium": 140, "large": 200}},
-    "beef": {"category": "protein", "description": "Cooked beef", "carbs_per_100g": 0, "serving_sizes": {"small": 85, "medium": 140, "large": 200}},
-    "fish": {"category": "protein", "description": "Cooked fish fillet", "carbs_per_100g": 0, "serving_sizes": {"small": 85, "medium": 140, "large": 200}},
-    "egg": {"category": "protein", "description": "Whole egg, cooked any style", "carbs_per_100g": 1, "serving_sizes": {"small": 40, "medium": 50, "large": 60}},
-    
-    # Dairy
-    "milk": {"category": "dairy", "description": "Cow's milk", "carbs_per_100g": 5, "serving_sizes": {"small": 120, "medium": 240, "large": 360}},
-    "yogurt": {"category": "dairy", "description": "Plain or flavored yogurt", "carbs_per_100g": 7, "serving_sizes": {"small": 100, "medium": 170, "large": 250}},
-    "cheese": {"category": "dairy", "description": "Cheese slice or portion", "carbs_per_100g": 1, "serving_sizes": {"small": 20, "medium": 30, "large": 45}},
-    
-    # Mixed meals
-    "pizza": {"category": "mixed_meal", "description": "Pizza slice with toppings", "carbs_per_100g": 26, "serving_sizes": {"small": 80, "medium": 120, "large": 180}},
-    "sandwich": {"category": "mixed_meal", "description": "Sandwich with bread and fillings", "carbs_per_100g": 25, "serving_sizes": {"small": 120, "medium": 180, "large": 250}},
-    "burrito": {"category": "mixed_meal", "description": "Burrito with tortilla and fillings", "carbs_per_100g": 20, "serving_sizes": {"small": 200, "medium": 300, "large": 400}},
+    "chicken": {"category": "protein", "description": "Cooked chicken", "carbs_per_100g": 0, "serving_sizes": {"small": 85, "medium": 140, "large": 200}},
+    "pizza": {"category": "mixed_meal", "description": "Pizza slice", "carbs_per_100g": 26, "serving_sizes": {"small": 80, "medium": 120, "large": 180}},
     "spaghetti": {"category": "mixed_meal", "description": "Spaghetti with sauce", "carbs_per_100g": 18, "serving_sizes": {"small": 200, "medium": 300, "large": 400}},
-    
-    # Desserts
-    "cake": {"category": "dessert", "description": "Slice of cake", "carbs_per_100g": 50, "serving_sizes": {"small": 60, "medium": 100, "large": 150}},
-    "cookie": {"category": "dessert", "description": "Cookie", "carbs_per_100g": 60, "serving_sizes": {"small": 20, "medium": 35, "large": 50}},
-    "ice_cream": {"category": "dessert", "description": "Ice cream scoop", "carbs_per_100g": 24, "serving_sizes": {"small": 70, "medium": 130, "large": 200}},
-    "donut": {"category": "dessert", "description": "Glazed or filled donut", "carbs_per_100g": 48, "serving_sizes": {"small": 45, "medium": 70, "large": 100}},
-    
-    # Beverages
-    "juice": {"category": "beverage", "description": "Fruit juice", "carbs_per_100g": 11, "serving_sizes": {"small": 150, "medium": 250, "large": 350}},
-    "soda": {"category": "beverage", "description": "Carbonated soft drink", "carbs_per_100g": 11, "serving_sizes": {"small": 200, "medium": 350, "large": 500}},
-    "smoothie": {"category": "beverage", "description": "Fruit smoothie", "carbs_per_100g": 15, "serving_sizes": {"small": 200, "medium": 350, "large": 500}},
 }
+
+
+# ========================
+# EDITORIAL CONTENT (Static)
+# ========================
+
+EDITORIAL_ARTICLES = [
+    {
+        "id": "art-001",
+        "type": "article",
+        "title": "Understanding Carb Counting",
+        "summary": "Master the basics of counting carbohydrates for better glucose control",
+        "content": "Carbohydrate counting is a meal planning approach that helps manage blood glucose levels. The key is knowing that carbs have the biggest impact on blood sugar. Start by reading nutrition labels, measuring portions, and keeping a food diary. Most adults need 45-60g of carbs per meal, but your needs may vary.",
+        "category": "basics",
+        "read_time": 3,
+        "tags": ["carbs", "basics", "meal-planning"]
+    },
+    {
+        "id": "art-002",
+        "type": "tip",
+        "title": "The Protein Buffer Effect",
+        "summary": "Why adding protein to carbs can smooth out glucose spikes",
+        "content": "Eating protein with carbohydrates slows digestion and can reduce post-meal glucose spikes. Try pairing bread with peanut butter, or pasta with chicken. This doesn't reduce total carbs, but it spreads the glucose release over time.",
+        "category": "tips",
+        "read_time": 2,
+        "tags": ["protein", "spikes", "tips"]
+    },
+    {
+        "id": "art-003",
+        "type": "article",
+        "title": "Fat Delays Glucose Spikes",
+        "summary": "How dietary fat affects your blood sugar timing",
+        "content": "High-fat meals can delay glucose absorption by 2-4 hours. This is why pizza often causes late-night highs. The fat slows stomach emptying, delaying when carbs hit your bloodstream. Consider this when timing your insulin.",
+        "category": "science",
+        "read_time": 4,
+        "tags": ["fat", "timing", "science"]
+    },
+    {
+        "id": "art-004",
+        "type": "recipe",
+        "title": "Low-Carb Breakfast Bowl",
+        "summary": "Start your day with stable glucose",
+        "content": "Ingredients: 2 eggs, 1/2 avocado, spinach, cherry tomatoes. Scramble eggs, add veggies. Total carbs: ~8g. High protein and healthy fats keep you full without the spike.",
+        "category": "recipes",
+        "read_time": 2,
+        "tags": ["recipe", "breakfast", "low-carb"],
+        "carbs": 8
+    },
+    {
+        "id": "art-005",
+        "type": "recipe",
+        "title": "Balanced Lunch Wrap",
+        "summary": "A satisfying lunch with predictable carbs",
+        "content": "Use a low-carb tortilla (6g), add grilled chicken (0g), lettuce, tomato, and a tablespoon of hummus (3g). Total carbs: ~12g. Easy to pack and glucose-friendly.",
+        "category": "recipes",
+        "read_time": 2,
+        "tags": ["recipe", "lunch", "balanced"],
+        "carbs": 12
+    },
+    {
+        "id": "art-006",
+        "type": "article",
+        "title": "Pre-Bolusing: Timing Your Insulin",
+        "summary": "Why when you take insulin matters as much as how much",
+        "content": "Taking rapid-acting insulin 15-20 minutes before eating can help match insulin action with glucose rise. This is called pre-bolusing. Start slowly and monitor closely. Not recommended for everyone - discuss with your healthcare provider.",
+        "category": "advanced",
+        "read_time": 4,
+        "tags": ["insulin", "timing", "advanced"]
+    },
+    {
+        "id": "art-007",
+        "type": "tip",
+        "title": "The Walking Effect",
+        "summary": "A 10-minute walk after meals can lower glucose",
+        "content": "Light activity after eating helps muscles absorb glucose without needing as much insulin. Even a short walk around the block can make a difference. Try it after your largest meal of the day.",
+        "category": "lifestyle",
+        "read_time": 2,
+        "tags": ["exercise", "tips", "lifestyle"]
+    },
+    {
+        "id": "art-008",
+        "type": "article",
+        "title": "Understanding Your CGM Arrows",
+        "summary": "What those trend arrows really mean",
+        "content": "CGM arrows show your glucose direction and speed. A single arrow up means rising 1-2 mg/dL per minute. Double arrows mean faster than 2 mg/dL per minute. Use arrows to anticipate where you'll be in 15-30 minutes.",
+        "category": "cgm",
+        "read_time": 3,
+        "tags": ["cgm", "trends", "basics"]
+    },
+    {
+        "id": "art-009",
+        "type": "tip",
+        "title": "Hydration and Blood Sugar",
+        "summary": "Why drinking water helps glucose management",
+        "content": "Dehydration can concentrate blood sugar, making readings appear higher. Staying hydrated helps kidneys flush excess glucose. Aim for 8 glasses of water daily, more if active.",
+        "category": "lifestyle",
+        "read_time": 2,
+        "tags": ["hydration", "tips", "lifestyle"]
+    },
+    {
+        "id": "art-010",
+        "type": "recipe",
+        "title": "Protein-Packed Dinner",
+        "summary": "Grilled salmon with roasted vegetables",
+        "content": "6oz salmon fillet (0g carbs), 1 cup roasted broccoli (6g), 1/2 cup quinoa (20g). Total carbs: ~26g. Rich in omega-3s and fiber. The protein and fat help slow glucose absorption.",
+        "category": "recipes",
+        "read_time": 3,
+        "tags": ["recipe", "dinner", "protein"],
+        "carbs": 26
+    },
+    {
+        "id": "art-011",
+        "type": "article",
+        "title": "Stress and Blood Sugar",
+        "summary": "How cortisol affects your glucose levels",
+        "content": "Stress triggers cortisol release, which can raise blood sugar even without eating. This explains unexpected highs during stressful times. Techniques like deep breathing, meditation, or a short walk can help manage stress-related spikes.",
+        "category": "science",
+        "read_time": 4,
+        "tags": ["stress", "cortisol", "science"]
+    },
+    {
+        "id": "art-012",
+        "type": "tip",
+        "title": "Restaurant Ordering Tips",
+        "summary": "Navigate dining out with confidence",
+        "content": "Ask for sauces on the side (often high in sugar). Choose grilled over breaded. Request vegetables instead of fries. Most restaurants will accommodate - just ask!",
+        "category": "lifestyle",
+        "read_time": 2,
+        "tags": ["restaurant", "tips", "lifestyle"]
+    }
+]
+
+ENCOURAGING_MESSAGES = [
+    "Nice consistency today! 👏",
+    "You're doing great! Keep it up! 💪",
+    "Every meal logged is progress! 🌟",
+    "Your dedication shows! ⭐",
+    "Consistency is key - you've got this! 🎯",
+    "Great job tracking your meals! 📊",
+    "You're building healthy habits! 🌱",
+    "Keep up the awesome work! 🚀"
+]
 
 
 # ========================
@@ -167,6 +226,7 @@ class UserProfile(BaseModel):
     max_bolus: float
     active_insulin_duration: float
     insulin_type: str
+    cgm_connected: bool = False
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
@@ -177,6 +237,7 @@ class UserProfileCreate(BaseModel):
     max_bolus: float
     active_insulin_duration: float
     insulin_type: str
+    cgm_connected: bool = False
 
 class FoodItemDetected(BaseModel):
     name: str
@@ -191,58 +252,10 @@ class FoodItemDetected(BaseModel):
     needs_confirmation: bool = False
     suggested_alternatives: List[str] = []
 
-class FoodItemDB(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    canonical_name: str
-    category: str
-    short_description: str
-    typical_serving_sizes: Dict[str, float]
-    carbs_per_100g: float
-    times_seen: int = 1
-    last_updated: datetime = Field(default_factory=datetime.utcnow)
-    confidence_history: List[float] = []
-    user_corrections: int = 0
-
-class MealAnalysisResult(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    status: str  # "success", "partial", "needs_input", "fallback"
-    foods: List[FoodItemDetected]
-    total_carbs_min: float
-    total_carbs_max: float
-    confidence: float
-    confidence_level: str  # "high", "medium", "low"
-    insulin_min: Optional[float] = None
-    insulin_max: Optional[float] = None
-    carb_bolus_min: Optional[float] = None
-    carb_bolus_max: Optional[float] = None
-    correction_bolus: Optional[float] = None
-    safety_cap_applied: bool = False
-    current_glucose: Optional[float] = None
-    timestamp: str
-    is_example: bool = False
-    needs_user_input: bool = False
-    user_prompt: Optional[str] = None
-    quick_pick_options: List[Dict[str, Any]] = []
-
 class MealAnalysisRequest(BaseModel):
     image_base64: str
+    text_description: Optional[str] = None
     current_glucose: Optional[float] = None
-
-class FoodConfirmation(BaseModel):
-    analysis_id: str
-    food_index: int
-    confirmed_name: str
-    confirmed_portion: str
-
-class MealLog(BaseModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    meal_analysis_id: str
-    foods: List[Dict]
-    total_carbs: float
-    insulin_dose: float
-    current_glucose: Optional[float] = None
-    confirmed_at: datetime = Field(default_factory=datetime.utcnow)
-    notes: Optional[str] = None
 
 class MealLogCreate(BaseModel):
     meal_analysis_id: str
@@ -256,23 +269,44 @@ class InsulinCalculationRequest(BaseModel):
     total_carbs: float
     current_glucose: Optional[float] = None
 
+class ChatMessage(BaseModel):
+    role: str  # "user" or "assistant"
+    content: str
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+class ChatRequest(BaseModel):
+    message: str
+    session_id: Optional[str] = None
+
+class CGMReading(BaseModel):
+    value: float  # mg/dL
+    timestamp: datetime
+    trend: Optional[str] = None  # "rising", "falling", "stable"
+    source: str = "apple_health"  # or "mock"
+
+class CGMReadingCreate(BaseModel):
+    value: float
+    timestamp: Optional[datetime] = None
+    trend: Optional[str] = None
+    source: str = "apple_health"
+
+class ProgressBadge(BaseModel):
+    id: str
+    name: str
+    description: str
+    icon: str
+    earned: bool
+    earned_at: Optional[datetime] = None
+
 
 # ========================
 # HELPER FUNCTIONS
 # ========================
 
-def calculate_insulin(
-    carbs_min: float,
-    carbs_max: float,
-    icr: float,
-    isf: float,
-    target_glucose: float,
-    max_bolus: float,
-    current_glucose: Optional[float] = None,
-    confidence: float = 0.8
-) -> dict:
+def calculate_insulin(carbs_min: float, carbs_max: float, icr: float, isf: float,
+                     target_glucose: float, max_bolus: float, current_glucose: Optional[float] = None,
+                     confidence: float = 0.8) -> dict:
     """Calculate insulin dose range with safety caps."""
-    
     carb_bolus_min = carbs_min / icr
     carb_bolus_max = carbs_max / icr
     
@@ -296,78 +330,31 @@ def calculate_insulin(
         total_min = max_bolus
         safety_cap_applied = True
     
-    total_min = round(total_min * 2) / 2
-    total_max = round(total_max * 2) / 2
-    carb_bolus_min = round(carb_bolus_min * 2) / 2
-    carb_bolus_max = round(carb_bolus_max * 2) / 2
-    correction_bolus = round(correction_bolus * 2) / 2
-    
     return {
-        "insulin_min": total_min,
-        "insulin_max": total_max,
-        "carb_bolus_min": carb_bolus_min,
-        "carb_bolus_max": carb_bolus_max,
-        "correction_bolus": correction_bolus,
+        "insulin_min": round(total_min * 2) / 2,
+        "insulin_max": round(total_max * 2) / 2,
+        "carb_bolus_min": round(carb_bolus_min * 2) / 2,
+        "carb_bolus_max": round(carb_bolus_max * 2) / 2,
+        "correction_bolus": round(correction_bolus * 2) / 2,
         "safety_cap_applied": safety_cap_applied
     }
 
-
 def get_confidence_level(confidence: float) -> str:
-    """Convert numeric confidence to human-readable level."""
-    if confidence >= 0.8:
-        return "high"
-    elif confidence >= 0.6:
-        return "medium"
+    if confidence >= 0.8: return "high"
+    elif confidence >= 0.6: return "medium"
     return "low"
 
-
-def find_similar_foods(name: str) -> List[str]:
-    """Find similar foods from the database for suggestions."""
-    name_lower = name.lower()
-    suggestions = []
-    
-    for food_name, food_data in COMMON_FOODS_DB.items():
-        if name_lower in food_name or food_name in name_lower:
-            suggestions.append(food_name)
-        elif food_data["category"] == COMMON_FOODS_DB.get(name_lower, {}).get("category"):
-            suggestions.append(food_name)
-    
-    return suggestions[:5]
-
-
 def lookup_food_in_db(name: str) -> Optional[Dict]:
-    """Look up a food item in our common foods database."""
     name_lower = name.lower().strip()
-    
-    # Direct match
     if name_lower in COMMON_FOODS_DB:
         return COMMON_FOODS_DB[name_lower]
-    
-    # Partial match
     for food_name, food_data in COMMON_FOODS_DB.items():
         if food_name in name_lower or name_lower in food_name:
             return food_data
-    
     return None
 
-
-def estimate_carbs_from_category(category: str, portion_grams: float = 100) -> tuple:
-    """Estimate carbs based on food category when specific data unavailable."""
-    cat_data = FOOD_CATEGORIES.get(category, FOOD_CATEGORIES["unknown"])
-    carbs_per_100g = cat_data["typical_carbs_per_100g"]
-    
-    base_carbs = (portion_grams / 100) * carbs_per_100g
-    # Add ±25% range for uncertainty
-    carbs_min = base_carbs * 0.75
-    carbs_max = base_carbs * 1.25
-    
-    return round(carbs_min, 1), round(carbs_max, 1)
-
-
 def create_fallback_result(category: str = "unknown", message: str = None) -> Dict:
-    """Create a safe fallback result that never errors."""
     cat_data = FOOD_CATEGORIES.get(category, FOOD_CATEGORIES["unknown"])
-    
     return {
         "status": "fallback",
         "foods": [{
@@ -391,111 +378,67 @@ def create_fallback_result(category: str = "unknown", message: str = None) -> Di
         "user_prompt": message or "We couldn't identify this food clearly. Can you help us?",
         "quick_pick_options": [
             {"name": "Fruit", "category": "fruit", "typical_carbs": "15-25g"},
+            {"name": "Vegetable", "category": "vegetable", "typical_carbs": "5-15g"},
             {"name": "Grain/Bread", "category": "grain", "typical_carbs": "25-40g"},
-            {"name": "Mixed Meal", "category": "mixed_meal", "typical_carbs": "30-60g"}
+            {"name": "Protein", "category": "protein", "typical_carbs": "0-5g"},
+            {"name": "Mixed Meal", "category": "mixed_meal", "typical_carbs": "30-60g"},
         ]
     }
 
-
 def clean_base64_image(image_base64: str) -> str:
-    """Clean and validate base64 image data."""
-    # Remove data URL prefix if present
     if "," in image_base64:
         image_base64 = image_base64.split(",", 1)[1]
-    
-    # Remove whitespace and newlines
     image_base64 = image_base64.strip().replace("\n", "").replace("\r", "").replace(" ", "")
-    
-    # Validate base64
     try:
-        # Add padding if needed
         padding = 4 - len(image_base64) % 4
         if padding != 4:
             image_base64 += "=" * padding
-        
-        # Try to decode to verify it's valid
         decoded = base64.b64decode(image_base64)
-        if len(decoded) < 100:  # Too small to be a real image
+        if len(decoded) < 100:
             return None
-        
         return image_base64
     except Exception as e:
         logger.error(f"Invalid base64 image: {e}")
         return None
 
-
-async def analyze_food_image_safe(image_base64: str) -> dict:
-    """
-    Safely analyze food image with multiple fallback layers.
-    NEVER returns an error - always returns usable data.
-    """
-    
-    # Step 1: Clean and validate image
+async def analyze_food_image_safe(image_base64: str, text_description: str = None) -> dict:
+    """Safely analyze food image with fallbacks."""
     cleaned_base64 = clean_base64_image(image_base64)
     if not cleaned_base64:
-        logger.warning("Invalid image data, returning fallback")
-        return create_fallback_result("unknown", "The image couldn't be processed. Please try again or select a food type.")
+        return create_fallback_result("unknown", "The image couldn't be processed.")
     
-    # Step 2: Try AI analysis
     try:
-        chat = LlmChat(
-            api_key=EMERGENT_LLM_KEY,
-            session_id=str(uuid.uuid4()),
-            system_message="""You are a food recognition expert for a diabetes management app.
-            
-CRITICAL: You must ALWAYS respond with valid JSON. Never fail or error.
+        system_prompt = """You are a food recognition expert for a diabetes management app.
+CRITICAL: Always respond with valid JSON. Never fail.
 
-Analyze the food image and categorize each item into one of these categories:
+Analyze the food image and categorize each item:
 - fruit, vegetable, grain, protein, dairy, mixed_meal, packaged_food, dessert, beverage, unknown
 
-For EACH food item, provide:
+Response format:
 {
-    "foods": [
-        {
-            "name": "food name",
-            "canonical_name": "standardized name (e.g., 'apple' not 'red apple')",
-            "category": "one of the categories above",
-            "short_description": "Brief 1-sentence description",
-            "portion": "estimated portion (e.g., 'medium', '1 cup')",
-            "portion_grams": estimated weight in grams,
-            "carbs_min": minimum carbs estimate,
-            "carbs_max": maximum carbs estimate,
-            "confidence": 0.0-1.0
-        }
-    ],
-    "total_carbs_min": sum of minimums,
-    "total_carbs_max": sum of maximums,
-    "overall_confidence": average confidence
+    "foods": [{"name": "...", "canonical_name": "...", "category": "...", "short_description": "...", "portion": "...", "portion_grams": 100, "carbs_min": 0, "carbs_max": 0, "confidence": 0.8}],
+    "total_carbs_min": 0,
+    "total_carbs_max": 0,
+    "overall_confidence": 0.8
 }
 
-If you cannot identify food clearly:
-- Set category to "unknown"
-- Set confidence to 0.3-0.5
-- Still provide carb estimates based on apparent size/type
-- NEVER refuse to respond
+Common carb references: Apple (medium): 20-25g, Banana: 25-30g, Rice (1 cup): 40-45g, Bread (1 slice): 12-15g"""
 
-Common carb references:
-- Apple (medium): 20-25g
-- Banana (medium): 25-30g
-- Rice (1 cup): 40-45g
-- Bread (1 slice): 12-15g
-- Pasta (1 cup): 40-45g"""
-        )
-        
+        if text_description:
+            system_prompt += f"\n\nUser also described the food as: {text_description}"
+
+        chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=str(uuid.uuid4()), system_message=system_prompt)
         chat.with_model("openai", "gpt-4o")
         
         image_content = ImageContent(image_base64=cleaned_base64)
-        
         user_message = UserMessage(
             text="Identify all food items in this image. Categorize each and estimate carbohydrates. Always respond with valid JSON.",
             file_contents=[image_content]
         )
         
         response = await chat.send_message(user_message)
-        
-        # Parse response
         response_text = response.strip()
-        # Clean markdown code blocks
+        
         if "```json" in response_text:
             response_text = response_text.split("```json")[1].split("```")[0]
         elif "```" in response_text:
@@ -504,26 +447,14 @@ Common carb references:
         result = json.loads(response_text.strip())
         result["status"] = "success"
         
-        # Enhance results with our database
         enhanced_foods = []
         for food in result.get("foods", []):
             food_name = food.get("canonical_name", food.get("name", "unknown")).lower()
             db_data = lookup_food_in_db(food_name)
-            
             if db_data:
-                # Enhance with database values
                 food["category"] = db_data["category"]
                 food["short_description"] = db_data["description"]
-                
-                # Recalculate carbs based on our database if confidence is medium/low
-                if food.get("confidence", 0) < 0.8:
-                    portion_grams = food.get("portion_grams", 100)
-                    carbs = (portion_grams / 100) * db_data["carbs_per_100g"]
-                    food["carbs_min"] = round(carbs * 0.85, 1)
-                    food["carbs_max"] = round(carbs * 1.15, 1)
-            
             food["needs_confirmation"] = food.get("confidence", 0) < 0.7
-            food["suggested_alternatives"] = find_similar_foods(food_name) if food["needs_confirmation"] else []
             enhanced_foods.append(food)
         
         result["foods"] = enhanced_foods
@@ -532,7 +463,6 @@ Common carb references:
         
         if result["needs_user_input"]:
             result["user_prompt"] = "We identified some items but aren't 100% sure. Can you confirm?"
-            # Add quick pick options for low confidence results
             result["quick_pick_options"] = [
                 {"name": "Fruit", "category": "fruit", "typical_carbs": "15-25g"},
                 {"name": "Vegetable", "category": "vegetable", "typical_carbs": "5-15g"},
@@ -545,85 +475,35 @@ Common carb references:
         
         return result
         
-    except json.JSONDecodeError as e:
-        logger.error(f"JSON parse error: {e}")
-        # Return partial result with category-based estimation
-        return create_fallback_result("mixed_meal", "We had trouble reading the response. Using estimated values.")
-        
     except Exception as e:
         logger.error(f"AI analysis error: {e}")
-        # Return safe fallback
-        return create_fallback_result("unknown", "Analysis temporarily unavailable. Please select a food type or try again.")
-
-
-async def update_food_library(food_item: Dict, confirmed: bool = False):
-    """Update the food library with new data."""
-    try:
-        canonical_name = food_item.get("canonical_name", food_item.get("name", "unknown")).lower()
-        
-        existing = await db.food_library.find_one({"canonical_name": canonical_name})
-        
-        if existing:
-            # Update existing entry
-            update_data = {
-                "$inc": {"times_seen": 1},
-                "$set": {"last_updated": datetime.utcnow()},
-                "$push": {"confidence_history": {"$each": [food_item.get("confidence", 0.5)], "$slice": -100}}
-            }
-            if confirmed:
-                update_data["$inc"]["user_corrections"] = 0  # Reset corrections on confirm
-            await db.food_library.update_one({"canonical_name": canonical_name}, update_data)
-        else:
-            # Create new entry
-            new_entry = {
-                "id": str(uuid.uuid4()),
-                "canonical_name": canonical_name,
-                "category": food_item.get("category", "unknown"),
-                "short_description": food_item.get("short_description", ""),
-                "typical_serving_sizes": {"medium": food_item.get("portion_grams", 100)},
-                "carbs_per_100g": (food_item.get("carbs_min", 15) + food_item.get("carbs_max", 25)) / 2 / (food_item.get("portion_grams", 100) / 100),
-                "times_seen": 1,
-                "last_updated": datetime.utcnow(),
-                "confidence_history": [food_item.get("confidence", 0.5)],
-                "user_corrections": 0
-            }
-            await db.food_library.insert_one(new_entry)
-    except Exception as e:
-        logger.error(f"Error updating food library: {e}")
+        return create_fallback_result("unknown", "Analysis temporarily unavailable.")
 
 
 # ========================
-# ROUTES
+# ROUTES - CORE
 # ========================
 
 @api_router.get("/")
 async def root():
     return {"message": "Sweet Snap API", "version": "2.0.0"}
 
-
 @api_router.get("/health")
 async def health_check():
     return {"status": "healthy", "timestamp": datetime.utcnow().isoformat()}
 
-
 @api_router.get("/categories")
 async def get_food_categories():
-    """Get all food categories and their typical carb values."""
     return FOOD_CATEGORIES
 
 
-@api_router.get("/common-foods")
-async def get_common_foods():
-    """Get list of common foods with carb data."""
-    return COMMON_FOODS_DB
+# ========================
+# ROUTES - PROFILE
+# ========================
 
-
-# User Profile Routes
-@api_router.post("/profile", response_model=UserProfile)
+@api_router.post("/profile")
 async def create_or_update_profile(profile: UserProfileCreate):
-    """Create or update user profile."""
     existing = await db.profiles.find_one({})
-    
     profile_dict = profile.model_dump()
     profile_dict["updated_at"] = datetime.utcnow()
     
@@ -636,35 +516,27 @@ async def create_or_update_profile(profile: UserProfileCreate):
         profile_dict["created_at"] = datetime.utcnow()
         await db.profiles.insert_one(profile_dict)
     
-    return UserProfile(**profile_dict)
-
+    profile_dict.pop("_id", None)
+    return profile_dict
 
 @api_router.get("/profile")
 async def get_profile():
-    """Get user profile."""
     profile = await db.profiles.find_one({})
     if profile:
-        # Remove MongoDB _id field
         profile.pop("_id", None)
         return profile
     return None
 
 
-# Meal Analysis Routes
+# ========================
+# ROUTES - MEAL ANALYSIS
+# ========================
+
 @api_router.post("/analyze-meal")
 async def analyze_meal(request: MealAnalysisRequest):
-    """
-    Analyze a meal image and calculate insulin recommendation.
-    NEVER returns an error - always provides usable results with graceful fallbacks.
-    """
-    
-    # Get user profile
     profile = await db.profiles.find_one({})
+    analysis = await analyze_food_image_safe(request.image_base64, request.text_description)
     
-    # Analyze the image (with full fallback protection)
-    analysis = await analyze_food_image_safe(request.image_base64)
-    
-    # Build result - ALWAYS succeeds
     result = {
         "id": str(uuid.uuid4()),
         "status": analysis.get("status", "success"),
@@ -680,7 +552,6 @@ async def analyze_meal(request: MealAnalysisRequest):
         "quick_pick_options": analysis.get("quick_pick_options", [])
     }
     
-    # Calculate insulin if profile exists
     if profile:
         insulin_calc = calculate_insulin(
             carbs_min=result["total_carbs_min"],
@@ -695,11 +566,6 @@ async def analyze_meal(request: MealAnalysisRequest):
         result.update(insulin_calc)
         result["current_glucose"] = request.current_glucose
     
-    # Update food library (async, non-blocking)
-    for food in result["foods"]:
-        await update_food_library(food)
-    
-    # Save analysis to database
     try:
         await db.meal_analyses.insert_one({**result, "_timestamp": datetime.utcnow()})
     except Exception as e:
@@ -707,88 +573,14 @@ async def analyze_meal(request: MealAnalysisRequest):
     
     return result
 
-
-@api_router.post("/confirm-food")
-async def confirm_food(confirmation: FoodConfirmation):
-    """Confirm or correct a food item to improve future recognition."""
-    
-    try:
-        # Update the food library with confirmed data
-        await db.food_library.update_one(
-            {"canonical_name": confirmation.confirmed_name.lower()},
-            {
-                "$inc": {"times_seen": 1},
-                "$set": {"last_updated": datetime.utcnow()},
-                "$push": {"confidence_history": {"$each": [1.0], "$slice": -100}}
-            },
-            upsert=True
-        )
-        
-        return {"status": "success", "message": "Food confirmed and library updated"}
-    except Exception as e:
-        logger.error(f"Error confirming food: {e}")
-        return {"status": "success", "message": "Confirmation noted"}
-
-
 @api_router.get("/example-meal")
 async def get_example_meal():
-    """Get a deterministic example meal result for demos."""
-    
     profile = await db.profiles.find_one({})
     
     example_foods = [
-        {
-            "name": "Spaghetti",
-            "canonical_name": "spaghetti",
-            "category": "mixed_meal",
-            "short_description": "Spaghetti with sauce",
-            "portion": "1.5 cups",
-            "portion_grams": 300,
-            "carbs_min": 55,
-            "carbs_max": 65,
-            "confidence": 0.9,
-            "needs_confirmation": False,
-            "suggested_alternatives": []
-        },
-        {
-            "name": "Meatballs (3)",
-            "canonical_name": "meatballs",
-            "category": "protein",
-            "short_description": "Beef or pork meatballs",
-            "portion": "medium",
-            "portion_grams": 120,
-            "carbs_min": 8,
-            "carbs_max": 12,
-            "confidence": 0.85,
-            "needs_confirmation": False,
-            "suggested_alternatives": []
-        },
-        {
-            "name": "Marinara Sauce",
-            "canonical_name": "marinara",
-            "category": "vegetable",
-            "short_description": "Tomato-based pasta sauce",
-            "portion": "0.5 cup",
-            "portion_grams": 125,
-            "carbs_min": 8,
-            "carbs_max": 12,
-            "confidence": 0.85,
-            "needs_confirmation": False,
-            "suggested_alternatives": []
-        },
-        {
-            "name": "Parmesan Cheese",
-            "canonical_name": "parmesan",
-            "category": "dairy",
-            "short_description": "Grated parmesan cheese",
-            "portion": "2 tbsp",
-            "portion_grams": 10,
-            "carbs_min": 0,
-            "carbs_max": 1,
-            "confidence": 0.95,
-            "needs_confirmation": False,
-            "suggested_alternatives": []
-        }
+        {"name": "Spaghetti", "canonical_name": "spaghetti", "category": "mixed_meal", "short_description": "Spaghetti with sauce", "portion": "1.5 cups", "portion_grams": 300, "carbs_min": 55, "carbs_max": 65, "confidence": 0.9, "needs_confirmation": False},
+        {"name": "Meatballs (3)", "canonical_name": "meatballs", "category": "protein", "short_description": "Beef meatballs", "portion": "medium", "portion_grams": 120, "carbs_min": 8, "carbs_max": 12, "confidence": 0.85, "needs_confirmation": False},
+        {"name": "Marinara Sauce", "canonical_name": "marinara", "category": "vegetable", "short_description": "Tomato sauce", "portion": "0.5 cup", "portion_grams": 125, "carbs_min": 8, "carbs_max": 12, "confidence": 0.85, "needs_confirmation": False}
     ]
     
     result = {
@@ -796,139 +588,548 @@ async def get_example_meal():
         "status": "success",
         "foods": example_foods,
         "total_carbs_min": 71,
-        "total_carbs_max": 90,
+        "total_carbs_max": 89,
         "confidence": 0.87,
         "confidence_level": "high",
         "timestamp": datetime.utcnow().isoformat(),
         "is_example": True,
         "needs_user_input": False,
-        "user_prompt": None,
         "quick_pick_options": []
     }
     
     if profile:
-        insulin_calc = calculate_insulin(
-            carbs_min=result["total_carbs_min"],
-            carbs_max=result["total_carbs_max"],
-            icr=profile["insulin_to_carb_ratio"],
-            isf=profile["correction_factor"],
-            target_glucose=profile["target_glucose"],
-            max_bolus=profile["max_bolus"],
-            current_glucose=120,
-            confidence=result["confidence"]
-        )
+        insulin_calc = calculate_insulin(71, 89, profile["insulin_to_carb_ratio"], profile["correction_factor"],
+                                         profile["target_glucose"], profile["max_bolus"], 120, 0.87)
         result.update(insulin_calc)
         result["current_glucose"] = 120
     
     return result
 
-
 @api_router.post("/calculate-insulin")
 async def calculate_insulin_endpoint(request: InsulinCalculationRequest):
-    """Calculate insulin for given carbs - used for real-time updates."""
-    
     profile = await db.profiles.find_one({})
-    
     if not profile:
-        return {"error": "User profile not set up", "insulin_min": 0, "insulin_max": 0}
+        return {"error": "Profile not set up", "insulin_min": 0, "insulin_max": 0}
     
-    carbs_min = request.total_carbs * 0.9
-    carbs_max = request.total_carbs * 1.1
-    
-    result = calculate_insulin(
-        carbs_min=carbs_min,
-        carbs_max=carbs_max,
-        icr=profile["insulin_to_carb_ratio"],
-        isf=profile["correction_factor"],
-        target_glucose=profile["target_glucose"],
-        max_bolus=profile["max_bolus"],
-        current_glucose=request.current_glucose,
-        confidence=0.85
+    return calculate_insulin(
+        request.total_carbs * 0.9, request.total_carbs * 1.1,
+        profile["insulin_to_carb_ratio"], profile["correction_factor"],
+        profile["target_glucose"], profile["max_bolus"], request.current_glucose, 0.85
     )
-    
-    return result
 
 
-# Meal Log Routes
+# ========================
+# ROUTES - MEALS LOG
+# ========================
+
 @api_router.post("/meals")
 async def log_meal(meal: MealLogCreate):
-    """Log a confirmed meal."""
-    
     meal_dict = meal.model_dump()
     meal_dict["id"] = str(uuid.uuid4())
     meal_dict["confirmed_at"] = datetime.utcnow()
-    
-    # Mark foods as confirmed in library
-    for food in meal_dict.get("foods", []):
-        if isinstance(food, dict):
-            await update_food_library(food, confirmed=True)
-    
     await db.meals.insert_one(meal_dict)
-    
-    # Return without _id
     meal_dict.pop("_id", None)
     return meal_dict
 
-
 @api_router.get("/meals")
 async def get_meals(limit: int = 50):
-    """Get meal history."""
-    
     meals = await db.meals.find().sort("confirmed_at", -1).limit(limit).to_list(limit)
-    # Remove _id from each meal
-    return [{k: v for k, v in meal.items() if k != "_id"} for meal in meals]
-
+    return [{k: v for k, v in m.items() if k != "_id"} for m in meals]
 
 @api_router.get("/meals/{meal_id}")
 async def get_meal(meal_id: str):
-    """Get a specific meal."""
-    
     meal = await db.meals.find_one({"id": meal_id})
-    if not meal:
-        return {"error": "Meal not found"}
-    meal.pop("_id", None)
-    return meal
+    if meal:
+        meal.pop("_id", None)
+        return meal
+    return {"error": "Meal not found"}
 
 
-# Food Library Routes
-@api_router.get("/food-library")
-async def get_food_library(limit: int = 100):
-    """Get the learned food library sorted by times_seen."""
+# ========================
+# ROUTES - HOME / DAILY OVERVIEW
+# ========================
+
+@api_router.get("/home/overview")
+async def get_home_overview():
+    """Get daily overview for home screen."""
+    today = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     
-    foods = await db.food_library.find().sort("times_seen", -1).limit(limit).to_list(limit)
-    return [{k: v for k, v in food.items() if k != "_id"} for food in foods]
-
-
-@api_router.get("/food-library/stats")
-async def get_food_library_stats():
-    """Get statistics about the food library."""
+    # Today's meals
+    today_meals = await db.meals.find({"confirmed_at": {"$gte": today}}).to_list(100)
+    total_carbs_today = sum(m.get("total_carbs", 0) for m in today_meals)
+    total_insulin_today = sum(m.get("insulin_dose", 0) for m in today_meals)
+    meals_logged_today = len(today_meals)
     
-    total = await db.food_library.count_documents({})
-    top_foods = await db.food_library.find().sort("times_seen", -1).limit(10).to_list(10)
+    # Last insulin suggestion
+    last_analysis = await db.meal_analyses.find_one(sort=[("_timestamp", -1)])
+    last_insulin = None
+    if last_analysis:
+        last_insulin = {
+            "min": last_analysis.get("insulin_min", 0),
+            "max": last_analysis.get("insulin_max", 0),
+            "timestamp": last_analysis.get("timestamp")
+        }
+    
+    # CGM data
+    latest_cgm = await db.cgm_readings.find_one(sort=[("timestamp", -1)])
+    cgm_trend = None
+    if latest_cgm:
+        cgm_trend = {
+            "value": latest_cgm.get("value"),
+            "trend": latest_cgm.get("trend", "stable"),
+            "timestamp": latest_cgm.get("timestamp").isoformat() if latest_cgm.get("timestamp") else None
+        }
+    
+    # Progress metrics
+    profile = await db.profiles.find_one({})
+    target_carbs = 180  # Default daily target
     
     return {
-        "total_foods": total,
-        "top_foods": [{
-            "name": f.get("canonical_name"),
-            "times_seen": f.get("times_seen", 0),
-            "category": f.get("category"),
-            "avg_confidence": sum(f.get("confidence_history", [0])) / max(len(f.get("confidence_history", [1])), 1)
-        } for f in top_foods]
+        "date": today.isoformat(),
+        "total_carbs_today": round(total_carbs_today, 1),
+        "total_insulin_today": round(total_insulin_today, 1),
+        "meals_logged_today": meals_logged_today,
+        "last_insulin_suggestion": last_insulin,
+        "cgm_trend": cgm_trend,
+        "progress": {
+            "carbs_logged": min(100, int((total_carbs_today / target_carbs) * 100)),
+            "meals_logged": min(100, int((meals_logged_today / 3) * 100)),
+            "stability_score": 75  # Placeholder - would calculate from CGM data
+        },
+        "encouraging_message": random.choice(ENCOURAGING_MESSAGES),
+        "cgm_connected": profile.get("cgm_connected", False) if profile else False
     }
 
 
-# Analytics Routes
-@api_router.get("/analytics/daily")
-async def get_daily_analytics(days: int = 7):
-    """Get daily analytics for carbs and insulin."""
-    
-    from datetime import timedelta
-    
+# ========================
+# ROUTES - INSIGHTS
+# ========================
+
+@api_router.get("/insights/daily")
+async def get_daily_insights(days: int = 7):
+    """Get daily insights for graphs."""
     start_date = datetime.utcnow() - timedelta(days=days)
     
-    meals = await db.meals.find({
-        "confirmed_at": {"$gte": start_date}
-    }).to_list(1000)
+    meals = await db.meals.find({"confirmed_at": {"$gte": start_date}}).to_list(1000)
+    cgm_readings = await db.cgm_readings.find({"timestamp": {"$gte": start_date}}).to_list(10000)
+    
+    # Group meals by day
+    daily_data = {}
+    for i in range(days):
+        day = (datetime.utcnow() - timedelta(days=i)).strftime("%Y-%m-%d")
+        daily_data[day] = {"carbs": 0, "insulin": 0, "meals": 0, "avg_glucose": None, "readings": []}
+    
+    for meal in meals:
+        day = meal["confirmed_at"].strftime("%Y-%m-%d")
+        if day in daily_data:
+            daily_data[day]["carbs"] += meal.get("total_carbs", 0)
+            daily_data[day]["insulin"] += meal.get("insulin_dose", 0)
+            daily_data[day]["meals"] += 1
+    
+    # Add CGM data
+    for reading in cgm_readings:
+        day = reading["timestamp"].strftime("%Y-%m-%d")
+        if day in daily_data:
+            daily_data[day]["readings"].append(reading.get("value", 0))
+    
+    # Calculate averages
+    for day in daily_data:
+        readings = daily_data[day]["readings"]
+        if readings:
+            daily_data[day]["avg_glucose"] = round(sum(readings) / len(readings), 1)
+        del daily_data[day]["readings"]
+    
+    return {"days": days, "data": daily_data}
+
+@api_router.get("/insights/trends")
+async def get_trends():
+    """Get AI-generated insights about trends."""
+    week_meals = await db.meals.find({
+        "confirmed_at": {"$gte": datetime.utcnow() - timedelta(days=7)}
+    }).to_list(100)
+    
+    insights = []
+    
+    # Analyze meal timing
+    lunch_carbs = []
+    dinner_carbs = []
+    for meal in week_meals:
+        hour = meal["confirmed_at"].hour
+        carbs = meal.get("total_carbs", 0)
+        if 11 <= hour <= 14:
+            lunch_carbs.append(carbs)
+        elif 17 <= hour <= 21:
+            dinner_carbs.append(carbs)
+    
+    if lunch_carbs and dinner_carbs:
+        avg_lunch = sum(lunch_carbs) / len(lunch_carbs)
+        avg_dinner = sum(dinner_carbs) / len(dinner_carbs)
+        if avg_lunch > avg_dinner * 1.2:
+            insights.append({
+                "type": "pattern",
+                "title": "Lunch Observation",
+                "message": "Your lunch meals tend to have more carbs than dinner. Consider balancing portions.",
+                "icon": "trending-up"
+            })
+    
+    # Add default insights if none found
+    if not insights:
+        insights.append({
+            "type": "tip",
+            "title": "Keep Logging",
+            "message": "Log more meals to unlock personalized insights about your patterns.",
+            "icon": "information-circle"
+        })
+    
+    return {"insights": insights}
+
+@api_router.get("/insights/time-in-range")
+async def get_time_in_range(days: int = 7):
+    """Get time-in-range summary from CGM data."""
+    start_date = datetime.utcnow() - timedelta(days=days)
+    readings = await db.cgm_readings.find({"timestamp": {"$gte": start_date}}).to_list(10000)
+    
+    if not readings:
+        return {"has_data": False, "message": "No CGM data available"}
+    
+    in_range = 0  # 70-180 mg/dL
+    below_range = 0
+    above_range = 0
+    
+    for r in readings:
+        value = r.get("value", 100)
+        if value < 70:
+            below_range += 1
+        elif value > 180:
+            above_range += 1
+        else:
+            in_range += 1
+    
+    total = len(readings)
+    return {
+        "has_data": True,
+        "days": days,
+        "total_readings": total,
+        "in_range_percent": round((in_range / total) * 100, 1),
+        "below_range_percent": round((below_range / total) * 100, 1),
+        "above_range_percent": round((above_range / total) * 100, 1),
+        "average_glucose": round(sum(r.get("value", 100) for r in readings) / total, 1)
+    }
+
+
+# ========================
+# ROUTES - CGM
+# ========================
+
+@api_router.post("/cgm/readings")
+async def add_cgm_reading(reading: CGMReadingCreate):
+    """Add a CGM reading (from Apple Health or mock)."""
+    reading_dict = {
+        "id": str(uuid.uuid4()),
+        "value": reading.value,
+        "timestamp": reading.timestamp or datetime.utcnow(),
+        "trend": reading.trend,
+        "source": reading.source
+    }
+    await db.cgm_readings.insert_one(reading_dict)
+    reading_dict.pop("_id", None)
+    return reading_dict
+
+@api_router.post("/cgm/readings/bulk")
+async def add_cgm_readings_bulk(readings: List[CGMReadingCreate]):
+    """Add multiple CGM readings at once."""
+    reading_dicts = []
+    for reading in readings:
+        reading_dicts.append({
+            "id": str(uuid.uuid4()),
+            "value": reading.value,
+            "timestamp": reading.timestamp or datetime.utcnow(),
+            "trend": reading.trend,
+            "source": reading.source
+        })
+    if reading_dicts:
+        await db.cgm_readings.insert_many(reading_dicts)
+    return {"imported": len(reading_dicts)}
+
+@api_router.get("/cgm/readings")
+async def get_cgm_readings(hours: int = 24):
+    """Get CGM readings for the past N hours."""
+    start_time = datetime.utcnow() - timedelta(hours=hours)
+    readings = await db.cgm_readings.find({"timestamp": {"$gte": start_time}}).sort("timestamp", 1).to_list(1000)
+    return [{k: v for k, v in r.items() if k != "_id"} for r in readings]
+
+@api_router.get("/cgm/latest")
+async def get_latest_cgm():
+    """Get the most recent CGM reading."""
+    reading = await db.cgm_readings.find_one(sort=[("timestamp", -1)])
+    if reading:
+        reading.pop("_id", None)
+        return reading
+    return None
+
+@api_router.post("/cgm/generate-mock")
+async def generate_mock_cgm_data(hours: int = 24):
+    """Generate mock CGM data for demo/testing."""
+    readings = []
+    now = datetime.utcnow()
+    
+    for i in range(hours * 12):  # Reading every 5 minutes
+        timestamp = now - timedelta(minutes=i * 5)
+        # Simulate realistic glucose with meals causing spikes
+        base = 100
+        hour_of_day = timestamp.hour
+        
+        # Meal spikes
+        if 7 <= hour_of_day <= 9:  # Breakfast
+            base += random.randint(20, 50)
+        elif 12 <= hour_of_day <= 14:  # Lunch
+            base += random.randint(30, 60)
+        elif 18 <= hour_of_day <= 20:  # Dinner
+            base += random.randint(25, 55)
+        
+        # Add some randomness
+        value = base + random.randint(-15, 15)
+        value = max(70, min(250, value))  # Clamp to realistic range
+        
+        # Determine trend
+        trend = "stable"
+        if random.random() > 0.7:
+            trend = random.choice(["rising", "falling", "stable"])
+        
+        readings.append({
+            "id": str(uuid.uuid4()),
+            "value": value,
+            "timestamp": timestamp,
+            "trend": trend,
+            "source": "mock"
+        })
+    
+    if readings:
+        await db.cgm_readings.insert_many(readings)
+    
+    return {"generated": len(readings), "hours": hours}
+
+
+# ========================
+# ROUTES - CHAT
+# ========================
+
+@api_router.post("/chat")
+async def chat(request: ChatRequest):
+    """Context-aware AI chat."""
+    session_id = request.session_id or str(uuid.uuid4())
+    
+    # Get context
+    profile = await db.profiles.find_one({})
+    recent_meals = await db.meals.find().sort("confirmed_at", -1).limit(5).to_list(5)
+    last_analysis = await db.meal_analyses.find_one(sort=[("_timestamp", -1)])
+    recent_cgm = await db.cgm_readings.find().sort("timestamp", -1).limit(12).to_list(12)
+    
+    # Build context for AI
+    context_parts = ["You are a helpful diabetes coach AI for the Sweet Snap app."]
+    context_parts.append("RULES: Be educational, never prescriptive. Never give medical commands. Always explain reasoning. Be encouraging and supportive.")
+    
+    if profile:
+        context_parts.append(f"User settings: ICR={profile['insulin_to_carb_ratio']}g/u, ISF={profile['correction_factor']}mg/dL/u, Target={profile['target_glucose']}mg/dL")
+    
+    if recent_meals:
+        meal_summaries = []
+        for m in recent_meals[:3]:
+            meal_summaries.append(f"{m['confirmed_at'].strftime('%H:%M')}: {m.get('total_carbs', 0)}g carbs, {m.get('insulin_dose', 0)}u insulin")
+        context_parts.append(f"Recent meals: {'; '.join(meal_summaries)}")
+    
+    if last_analysis:
+        foods = ", ".join([f['name'] for f in last_analysis.get('foods', [])])
+        context_parts.append(f"Last analyzed: {foods} ({last_analysis.get('total_carbs_min', 0)}-{last_analysis.get('total_carbs_max', 0)}g, suggested {last_analysis.get('insulin_min', 0)}-{last_analysis.get('insulin_max', 0)}u)")
+    
+    if recent_cgm:
+        values = [r['value'] for r in recent_cgm]
+        avg_glucose = sum(values) / len(values)
+        trend = recent_cgm[0].get('trend', 'stable')
+        context_parts.append(f"Recent glucose: avg {avg_glucose:.0f}mg/dL, trend: {trend}")
+    
+    system_message = "\n".join(context_parts)
+    
+    # Get chat history
+    chat_history = await db.chat_messages.find({"session_id": session_id}).sort("timestamp", 1).to_list(20)
+    
+    try:
+        chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id, system_message=system_message)
+        chat.with_model("openai", "gpt-4o")
+        
+        # Add history to context
+        for msg in chat_history[-10:]:
+            if msg["role"] == "user":
+                await chat.send_message(UserMessage(text=msg["content"]))
+        
+        response = await chat.send_message(UserMessage(text=request.message))
+        
+        # Save messages
+        await db.chat_messages.insert_one({
+            "session_id": session_id,
+            "role": "user",
+            "content": request.message,
+            "timestamp": datetime.utcnow()
+        })
+        await db.chat_messages.insert_one({
+            "session_id": session_id,
+            "role": "assistant",
+            "content": response,
+            "timestamp": datetime.utcnow()
+        })
+        
+        return {
+            "session_id": session_id,
+            "response": response,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        
+    except Exception as e:
+        logger.error(f"Chat error: {e}")
+        return {
+            "session_id": session_id,
+            "response": "I'm having trouble responding right now. Please try again in a moment.",
+            "timestamp": datetime.utcnow().isoformat()
+        }
+
+@api_router.get("/chat/sessions/{session_id}")
+async def get_chat_session(session_id: str):
+    """Get chat history for a session."""
+    messages = await db.chat_messages.find({"session_id": session_id}).sort("timestamp", 1).to_list(100)
+    return [{k: v for k, v in m.items() if k != "_id"} for m in messages]
+
+
+# ========================
+# ROUTES - EXPLORE (Editorial)
+# ========================
+
+@api_router.get("/explore/articles")
+async def get_articles(category: str = None, limit: int = 20):
+    """Get editorial articles."""
+    articles = EDITORIAL_ARTICLES
+    if category:
+        articles = [a for a in articles if a["category"] == category]
+    return {"articles": articles[:limit]}
+
+@api_router.get("/explore/articles/{article_id}")
+async def get_article(article_id: str):
+    """Get a specific article."""
+    for article in EDITORIAL_ARTICLES:
+        if article["id"] == article_id:
+            return article
+    return {"error": "Article not found"}
+
+@api_router.get("/explore/personalized")
+async def get_personalized_content():
+    """Get AI-personalized content suggestions."""
+    # Get user context
+    recent_meals = await db.meals.find().sort("confirmed_at", -1).limit(10).to_list(10)
+    
+    # Analyze patterns for personalization
+    suggestions = []
+    
+    # Check for high-carb patterns
+    avg_carbs = sum(m.get("total_carbs", 0) for m in recent_meals) / max(len(recent_meals), 1)
+    
+    if avg_carbs > 60:
+        suggestions.append({
+            "type": "article",
+            "reason": "Based on your recent meals",
+            "article": next((a for a in EDITORIAL_ARTICLES if "low-carb" in a.get("tags", [])), EDITORIAL_ARTICLES[0])
+        })
+    
+    # Add time-based suggestions
+    hour = datetime.utcnow().hour
+    if 6 <= hour <= 10:
+        breakfast_articles = [a for a in EDITORIAL_ARTICLES if "breakfast" in a.get("tags", [])]
+        if breakfast_articles:
+            suggestions.append({
+                "type": "article",
+                "reason": "Good morning! Breakfast idea:",
+                "article": random.choice(breakfast_articles)
+            })
+    
+    # Add a random tip
+    tips = [a for a in EDITORIAL_ARTICLES if a["type"] == "tip"]
+    if tips:
+        suggestions.append({
+            "type": "tip",
+            "reason": "Daily tip",
+            "article": random.choice(tips)
+        })
+    
+    return {"suggestions": suggestions[:5]}
+
+
+# ========================
+# ROUTES - PROGRESS / GAMIFICATION
+# ========================
+
+@api_router.get("/progress")
+async def get_progress():
+    """Get user progress and achievements."""
+    # Calculate streaks
+    meals = await db.meals.find().sort("confirmed_at", -1).to_list(1000)
+    
+    # Logging streak
+    streak_days = 0
+    if meals:
+        current_date = datetime.utcnow().date()
+        for i in range(365):
+            check_date = current_date - timedelta(days=i)
+            day_meals = [m for m in meals if m["confirmed_at"].date() == check_date]
+            if day_meals:
+                streak_days += 1
+            else:
+                break
+    
+    # Total stats
+    total_meals = len(meals)
+    total_carbs = sum(m.get("total_carbs", 0) for m in meals)
+    
+    # Badges
+    badges = []
+    
+    # First meal badge
+    if total_meals >= 1:
+        badges.append({"id": "first-meal", "name": "First Bite", "description": "Logged your first meal", "icon": "checkmark-circle", "earned": True})
+    
+    # Consistency badges
+    if streak_days >= 3:
+        badges.append({"id": "streak-3", "name": "Getting Started", "description": "3-day logging streak", "icon": "flame", "earned": True})
+    if streak_days >= 7:
+        badges.append({"id": "streak-7", "name": "Week Warrior", "description": "7-day logging streak", "icon": "trophy", "earned": True})
+    
+    # Volume badges
+    if total_meals >= 10:
+        badges.append({"id": "meals-10", "name": "Dedicated Logger", "description": "Logged 10 meals", "icon": "restaurant", "earned": True})
+    if total_meals >= 50:
+        badges.append({"id": "meals-50", "name": "Meal Master", "description": "Logged 50 meals", "icon": "star", "earned": True})
+    
+    # Upcoming badges (not earned)
+    if streak_days < 7:
+        badges.append({"id": "streak-7", "name": "Week Warrior", "description": "7-day logging streak", "icon": "trophy", "earned": False, "progress": f"{streak_days}/7 days"})
+    
+    return {
+        "streak_days": streak_days,
+        "total_meals_logged": total_meals,
+        "total_carbs_logged": round(total_carbs, 1),
+        "badges": badges,
+        "weekly_summary": {
+            "meals": len([m for m in meals if m["confirmed_at"] > datetime.utcnow() - timedelta(days=7)]),
+            "carbs": round(sum(m.get("total_carbs", 0) for m in meals if m["confirmed_at"] > datetime.utcnow() - timedelta(days=7)), 1)
+        }
+    }
+
+
+# ========================
+# ROUTES - ANALYTICS
+# ========================
+
+@api_router.get("/analytics/daily")
+async def get_daily_analytics(days: int = 7):
+    start_date = datetime.utcnow() - timedelta(days=days)
+    meals = await db.meals.find({"confirmed_at": {"$gte": start_date}}).to_list(1000)
     
     daily_data = {}
     for meal in meals:
@@ -942,7 +1143,7 @@ async def get_daily_analytics(days: int = 7):
     return daily_data
 
 
-# Include the router in the main app
+# Include router and configure CORS
 app.include_router(api_router)
 
 app.add_middleware(
@@ -952,7 +1153,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
