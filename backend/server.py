@@ -1557,6 +1557,220 @@ async def get_daily_analytics(days: int = 7):
     return daily_data
 
 
+# ========================
+# ROUTES - MOCK CGM DATA
+# ========================
+
+@api_router.post("/cgm/generate-mock")
+async def generate_mock_cgm(hours: int = 24):
+    """Generate mock CGM data for demo/testing."""
+    mock_data = generate_mock_cgm_data(hours=hours, include_meal_spikes=True)
+    
+    # Store in database
+    for reading in mock_data:
+        reading_doc = {
+            "user_id": "default_user",
+            "value": reading["value"],
+            "timestamp": datetime.fromisoformat(reading["timestamp"]),
+            "trend": reading["trend"],
+            "source": "mock"
+        }
+        await db.cgm_readings.insert_one(reading_doc)
+    
+    return {
+        "status": "success",
+        "readings_generated": len(mock_data),
+        "hours": hours,
+        "message": f"Generated {len(mock_data)} mock CGM readings for the last {hours} hours."
+    }
+
+@api_router.get("/cgm/readings")
+async def get_cgm_readings(hours: int = 24):
+    """Get CGM readings for the last N hours."""
+    start_time = datetime.utcnow() - timedelta(hours=hours)
+    readings = await db.cgm_readings.find({
+        "timestamp": {"$gte": start_time}
+    }).sort("timestamp", 1).to_list(1000)
+    
+    # If no readings, generate mock data
+    if not readings:
+        mock_data = generate_mock_cgm_data(hours=hours)
+        return {
+            "source": "mock",
+            "readings": mock_data,
+            "message": "No CGM data found. Showing simulated data."
+        }
+    
+    return {
+        "source": readings[0].get("source", "unknown") if readings else "none",
+        "readings": [{k: v for k, v in r.items() if k != "_id"} for r in readings]
+    }
+
+
+# ========================
+# ROUTES - PARTNER MODE
+# ========================
+
+@api_router.post("/partner/generate-code")
+async def generate_partner_invite_code(nickname: Optional[str] = None):
+    """Generate a 6-digit invite code for partner access."""
+    profile = await db.profiles.find_one({})
+    if not profile:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    
+    code = generate_partner_code()
+    expires = datetime.utcnow() + timedelta(days=7)
+    
+    # Update profile with sharing prefs
+    await db.profiles.update_one(
+        {"id": profile["id"]},
+        {"$set": {
+            "sharing_prefs.partner_enabled": True,
+            "sharing_prefs.partner_code": code,
+            "sharing_prefs.partner_code_expires": expires,
+            "sharing_prefs.partner_nickname": nickname
+        }}
+    )
+    
+    return {
+        "code": code,
+        "expires": expires.isoformat(),
+        "expires_in_days": 7,
+        "nickname": nickname
+    }
+
+@api_router.post("/partner/revoke-code")
+async def revoke_partner_code():
+    """Revoke the current partner invite code."""
+    profile = await db.profiles.find_one({})
+    if not profile:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    
+    await db.profiles.update_one(
+        {"id": profile["id"]},
+        {"$set": {
+            "sharing_prefs.partner_enabled": False,
+            "sharing_prefs.partner_code": None,
+            "sharing_prefs.partner_code_expires": None
+        }}
+    )
+    
+    return {"status": "success", "message": "Partner code revoked"}
+
+@api_router.post("/partner/validate-code")
+async def validate_partner_code(code: str):
+    """Validate a partner invite code."""
+    profile = await db.profiles.find_one({
+        "sharing_prefs.partner_code": code
+    })
+    
+    if not profile:
+        return {"valid": False, "error": "Invalid code"}
+    
+    expires = profile.get("sharing_prefs", {}).get("partner_code_expires")
+    if expires and expires < datetime.utcnow():
+        return {"valid": False, "error": "Code expired"}
+    
+    return {
+        "valid": True,
+        "nickname": profile.get("sharing_prefs", {}).get("partner_nickname"),
+        "allow_insulin": profile.get("sharing_prefs", {}).get("allow_insulin_visibility", False)
+    }
+
+@api_router.get("/partner/view/{code}")
+async def get_partner_view(code: str):
+    """Get read-only partner view data."""
+    profile = await db.profiles.find_one({
+        "sharing_prefs.partner_code": code
+    })
+    
+    if not profile:
+        raise HTTPException(status_code=404, detail="Invalid partner code")
+    
+    expires = profile.get("sharing_prefs", {}).get("partner_code_expires")
+    if expires and expires < datetime.utcnow():
+        raise HTTPException(status_code=401, detail="Partner code expired")
+    
+    allow_insulin = profile.get("sharing_prefs", {}).get("allow_insulin_visibility", False)
+    
+    # Get progress data (safe to share)
+    meals = await db.meals.find().sort("confirmed_at", -1).to_list(1000)
+    
+    # Calculate streak
+    streak_days = 0
+    if meals:
+        current_date = datetime.utcnow().date()
+        for i in range(365):
+            check_date = current_date - timedelta(days=i)
+            day_meals = [m for m in meals if m["confirmed_at"].date() == check_date]
+            if day_meals:
+                streak_days += 1
+            else:
+                break
+    
+    # Weekly summary
+    week_meals = [m for m in meals if m["confirmed_at"] > datetime.utcnow() - timedelta(days=7)]
+    
+    response = {
+        "nickname": profile.get("sharing_prefs", {}).get("partner_nickname", "User"),
+        "streak_days": streak_days,
+        "total_meals_logged": len(meals),
+        "days_tracking": len(set(m["confirmed_at"].date() for m in meals)),
+        "weekly_meals": len(week_meals),
+        "last_active": meals[0]["confirmed_at"].isoformat() if meals else None,
+        "badges_earned": sum(1 for _ in [1] if len(meals) >= 1) + sum(1 for _ in [1] if streak_days >= 3),
+        # Only show insulin if explicitly allowed
+        "show_insulin": allow_insulin,
+    }
+    
+    if allow_insulin:
+        response["weekly_insulin"] = round(sum(m.get("insulin_dose", 0) for m in week_meals), 1)
+    
+    return response
+
+@api_router.post("/partner/toggle-insulin-visibility")
+async def toggle_insulin_visibility(allow: bool):
+    """Toggle whether partners can see insulin data."""
+    profile = await db.profiles.find_one({})
+    if not profile:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    
+    await db.profiles.update_one(
+        {"id": profile["id"]},
+        {"$set": {"sharing_prefs.allow_insulin_visibility": allow}}
+    )
+    
+    return {"status": "success", "allow_insulin_visibility": allow}
+
+
+# ========================
+# ROUTES - NOTIFICATION PREFS
+# ========================
+
+@api_router.get("/notifications/settings")
+async def get_notification_settings():
+    """Get notification preferences."""
+    profile = await db.profiles.find_one({})
+    if not profile:
+        return NotificationPrefs().model_dump()
+    
+    return profile.get("notification_prefs", NotificationPrefs().model_dump())
+
+@api_router.post("/notifications/settings")
+async def update_notification_settings(prefs: NotificationPrefs):
+    """Update notification preferences."""
+    profile = await db.profiles.find_one({})
+    if not profile:
+        raise HTTPException(status_code=404, detail="Profile not found")
+    
+    await db.profiles.update_one(
+        {"id": profile["id"]},
+        {"$set": {"notification_prefs": prefs.model_dump()}}
+    )
+    
+    return {"status": "success", "prefs": prefs.model_dump()}
+
+
 # Include router and configure CORS
 app.include_router(api_router)
 
