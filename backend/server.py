@@ -590,6 +590,103 @@ def calculate_insulin(carbs_min: float, carbs_max: float, icr: float, isf: float
         "safety_cap_applied": safety_cap_applied
     }
 
+def generate_mock_cgm_data(hours: int = 24, include_meal_spikes: bool = True) -> List[Dict]:
+    """Generate realistic mock CGM data with typical patterns."""
+    readings = []
+    now = datetime.utcnow()
+    
+    # Base glucose level
+    base_glucose = 100
+    
+    for i in range(hours * 4):  # Reading every 15 minutes
+        timestamp = now - timedelta(minutes=15 * (hours * 4 - i))
+        hour = timestamp.hour
+        
+        # Circadian rhythm: dawn phenomenon (slightly higher 4-8 AM)
+        if 4 <= hour < 8:
+            base = base_glucose + random.randint(5, 20)
+        elif 12 <= hour < 14:  # Post-lunch typical spike
+            base = base_glucose + random.randint(10, 40)
+        elif 18 <= hour < 21:  # Post-dinner typical spike
+            base = base_glucose + random.randint(15, 50)
+        elif 0 <= hour < 4:  # Night - more stable
+            base = base_glucose + random.randint(-10, 10)
+        else:
+            base = base_glucose + random.randint(-15, 25)
+        
+        # Add some variability
+        noise = random.gauss(0, 8)
+        value = base + noise
+        
+        # Occasional spikes (post-meal simulation)
+        if include_meal_spikes and random.random() < 0.05:
+            value += random.randint(40, 80)  # Post-meal spike to 140-220
+        
+        # Rare mild lows
+        if random.random() < 0.02:
+            value = random.randint(60, 72)  # Mild low
+        
+        # Keep in realistic range
+        value = max(55, min(280, int(value)))
+        
+        # Determine trend
+        if i > 0 and readings:
+            diff = value - readings[-1]["value"]
+            if diff > 10:
+                trend = "rising"
+            elif diff < -10:
+                trend = "falling"
+            else:
+                trend = "stable"
+        else:
+            trend = "stable"
+        
+        readings.append({
+            "value": value,
+            "timestamp": timestamp.isoformat(),
+            "trend": trend,
+            "source": "mock"
+        })
+    
+    return readings
+
+def generate_partner_code() -> str:
+    """Generate a 6-digit invite code."""
+    return ''.join(random.choices('0123456789', k=6))
+
+def build_insulin_explanation(
+    carbs: float, 
+    insulin_min: float, 
+    insulin_max: float,
+    icr: float, 
+    isf: float,
+    context_flags: List[str],
+    glp1_enabled: bool = False
+) -> str:
+    """Build human-readable explanation for insulin recommendation."""
+    explanation_parts = []
+    
+    # Base calculation
+    explanation_parts.append(f"Based on ~{carbs:.0f}g carbs with your ICR of 1:{icr:.0f}")
+    
+    # Context adjustments
+    if "evening" in context_flags:
+        explanation_parts.append("Evening meals may absorb differently - monitor closely")
+    if "empty_stomach" in context_flags:
+        explanation_parts.append("Empty stomach = faster absorption - consider timing")
+    if "low_confidence" in context_flags:
+        explanation_parts.append("We're less certain about this meal - wider range provided")
+    if glp1_enabled:
+        explanation_parts.append("GLP-1 medication may affect appetite and digestion")
+    
+    # Range explanation
+    if insulin_max > insulin_min:
+        explanation_parts.append(f"Range: {insulin_min:.1f} – {insulin_max:.1f} units")
+    else:
+        explanation_parts.append(f"Suggested: {insulin_min:.1f} units")
+    
+    return ". ".join(explanation_parts) + "."
+
 def get_confidence_level(confidence: float) -> str:
     if confidence >= 0.8: return "high"
     elif confidence >= 0.6: return "medium"
