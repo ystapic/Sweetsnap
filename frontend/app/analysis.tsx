@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Dimensions,
   Image,
+  TouchableOpacity,
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,7 +19,6 @@ import Animated, {
   withRepeat,
   withSequence,
   withTiming,
-  withDelay,
 } from 'react-native-reanimated';
 import axios from 'axios';
 
@@ -26,9 +26,9 @@ const { width } = Dimensions.get('window');
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
 
 const ANALYSIS_STEPS = [
-  { icon: 'search', text: 'Identifying foods...', color: '#6C63FF' },
-  { icon: 'resize', text: 'Estimating portions...', color: '#4CAF50' },
-  { icon: 'calculator', text: 'Calculating carbs...', color: '#FF9800' },
+  { icon: 'eye', text: 'Recognizing food...', color: '#6C63FF' },
+  { icon: 'pricetag', text: 'Categorizing items...', color: '#4CAF50' },
+  { icon: 'calculator', text: 'Estimating carbs...', color: '#FF9800' },
   { icon: 'medical', text: 'Calculating insulin...', color: '#E91E63' },
 ];
 
@@ -36,12 +36,11 @@ export default function AnalysisScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ imageBase64?: string; isExample?: string }>();
   const [currentStep, setCurrentStep] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<'analyzing' | 'refining' | 'done'>('analyzing');
   const pulseScale = useSharedValue(1);
   const hasStarted = useRef(false);
 
   useEffect(() => {
-    // Start pulse animation
     pulseScale.value = withRepeat(
       withSequence(
         withTiming(1.1, { duration: 500 }),
@@ -63,29 +62,36 @@ export default function AnalysisScreen() {
       for (let i = 0; i < ANALYSIS_STEPS.length; i++) {
         setCurrentStep(i);
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        await new Promise((resolve) => setTimeout(resolve, 400));
       }
 
       let result;
 
       if (params.isExample === 'true') {
-        // Use example meal endpoint
         const response = await axios.get(`${API_URL}/api/example-meal`);
         result = response.data;
       } else if (params.imageBase64) {
-        // Analyze the captured image
-        const response = await axios.post(`${API_URL}/api/analyze-meal`, {
-          image_base64: params.imageBase64,
-          current_glucose: null,
-        });
-        result = response.data;
+        try {
+          const response = await axios.post(`${API_URL}/api/analyze-meal`, {
+            image_base64: params.imageBase64,
+            current_glucose: null,
+          }, {
+            timeout: 30000, // 30 second timeout
+          });
+          result = response.data;
+        } catch (apiError: any) {
+          console.log('API error, using fallback:', apiError.message);
+          // Create a fallback result - NEVER show error to user
+          result = createFallbackResult();
+        }
       } else {
-        throw new Error('No image provided');
+        // No image - use fallback
+        result = createFallbackResult();
       }
 
+      // Always navigate to results - never show error screen
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
-      // Navigate to results
       router.replace({
         pathname: '/results',
         params: {
@@ -96,26 +102,58 @@ export default function AnalysisScreen() {
       });
     } catch (err: any) {
       console.error('Analysis error:', err);
-      setError(err.message || 'Failed to analyze meal');
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      // Even on complete failure, navigate with fallback data
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+      
+      router.replace({
+        pathname: '/results',
+        params: {
+          analysisData: JSON.stringify(createFallbackResult()),
+          imageBase64: params.imageBase64 || '',
+          isExample: 'false',
+        },
+      });
     }
+  };
+
+  const createFallbackResult = () => {
+    return {
+      id: `fallback-${Date.now()}`,
+      status: 'needs_input',
+      foods: [{
+        name: 'Unidentified food',
+        canonical_name: 'unknown',
+        category: 'unknown',
+        short_description: 'Help us identify this food',
+        portion: '1 serving',
+        portion_grams: 100,
+        carbs_min: 15,
+        carbs_max: 45,
+        confidence: 0.3,
+        needs_confirmation: true,
+        suggested_alternatives: []
+      }],
+      total_carbs_min: 15,
+      total_carbs_max: 45,
+      confidence: 0.3,
+      confidence_level: 'low',
+      timestamp: new Date().toISOString(),
+      is_example: false,
+      needs_user_input: true,
+      user_prompt: "We couldn't identify this food clearly. Can you help us?",
+      quick_pick_options: [
+        { name: 'Fruit', category: 'fruit', typical_carbs: '15-25g' },
+        { name: 'Grain/Bread', category: 'grain', typical_carbs: '25-40g' },
+        { name: 'Mixed Meal', category: 'mixed_meal', typical_carbs: '30-60g' },
+        { name: 'Protein', category: 'protein', typical_carbs: '0-5g' },
+        { name: 'Vegetable', category: 'vegetable', typical_carbs: '5-15g' },
+      ]
+    };
   };
 
   const animatedPulseStyle = useAnimatedStyle(() => ({
     transform: [{ scale: pulseScale.value }],
   }));
-
-  if (error) {
-    return (
-      <SafeAreaView style={styles.container}>
-        <View style={styles.errorContainer}>
-          <Ionicons name="alert-circle" size={80} color="#F44336" />
-          <Text style={styles.errorTitle}>Analysis Failed</Text>
-          <Text style={styles.errorText}>{error}</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -138,6 +176,11 @@ export default function AnalysisScreen() {
           {ANALYSIS_STEPS[currentStep].text}
         </Animated.Text>
 
+        {/* Status indicator */}
+        {status === 'refining' && (
+          <Text style={styles.refiningText}>Refining estimate...</Text>
+        )}
+
         {/* Progress dots */}
         <View style={styles.progressContainer}>
           {ANALYSIS_STEPS.map((_, index) => (
@@ -152,7 +195,7 @@ export default function AnalysisScreen() {
           ))}
         </View>
 
-        {/* Image preview (if not example) */}
+        {/* Image preview */}
         {params.imageBase64 && (
           <Animated.View entering={FadeIn.delay(200)} style={styles.imagePreview}>
             <Image
@@ -199,6 +242,11 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#FFF',
     textAlign: 'center',
+    marginBottom: 16,
+  },
+  refiningText: {
+    fontSize: 14,
+    color: '#888',
     marginBottom: 24,
   },
   progressContainer: {
@@ -240,23 +288,5 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontSize: 16,
     fontWeight: '500',
-  },
-  errorContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 40,
-  },
-  errorTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#FFF',
-    marginTop: 24,
-    marginBottom: 12,
-  },
-  errorText: {
-    fontSize: 16,
-    color: '#888',
-    textAlign: 'center',
   },
 });
