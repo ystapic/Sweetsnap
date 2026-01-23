@@ -1,22 +1,32 @@
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "Sweet Snap",
+    "slug": "sweet-snap",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "frontend",
-    "userInterfaceStyle": "automatic",
+    "scheme": "sweetsnap",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.sweetsnap.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take photos of meals to estimate carbs",
+        "NSPhotoLibraryUsageDescription": "Select meal photos from your gallery"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#000"
+        "backgroundColor": "#0A0A0A"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ],
+      "package": "com.sweetsnap.app"
     },
     "web": {
       "bundler": "metro",
@@ -31,7 +41,19 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#000"
+          "backgroundColor": "#0A0A0A"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Take photos of meals to estimate carbs"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Select meal photos from your gallery"
         }
       ]
     ],
