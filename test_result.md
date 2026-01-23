@@ -158,15 +158,18 @@ backend:
 
   - task: "Meal Log API (save/get history)"
     implemented: true
-    working: "NA"
+    working: true
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Needs testing"
+      - working: true
+        agent: "testing"
+        comment: "Both POST /api/meals and GET /api/meals working correctly. Successfully logs meals with all required fields and retrieves meal history."
 
 frontend:
   - task: "Onboarding flow with disclaimer"
