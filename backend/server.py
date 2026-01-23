@@ -354,6 +354,130 @@ EDITORIAL_ARTICLES = [
     }
 ]
 
+# Tutorials - Short step-by-step micro guides
+TUTORIALS = [
+    {
+        "id": "tut-001",
+        "title": "How to Snap Your First Meal",
+        "summary": "Get started with meal capture in 30 seconds",
+        "steps": [
+            "Tap the camera icon in the center of the tab bar",
+            "Point your camera at your plate — include all foods",
+            "Add a description if you want better accuracy",
+            "Review the carb estimate and insulin range",
+            "Adjust portions if needed, then confirm"
+        ],
+        "duration": "30 sec",
+        "icon": "camera",
+        "category": "basics"
+    },
+    {
+        "id": "tut-002",
+        "title": "Understanding Insulin Ranges",
+        "summary": "Why we show a range, not a single number",
+        "steps": [
+            "Sweet Snap shows insulin as a RANGE (e.g., 4-6 units)",
+            "The range accounts for estimation uncertainty",
+            "Lower end: if portions are smaller or you're more active",
+            "Higher end: if portions are larger or eating on empty stomach",
+            "Always start conservative and adjust based on your experience"
+        ],
+        "duration": "1 min",
+        "icon": "medical",
+        "category": "basics"
+    },
+    {
+        "id": "tut-003",
+        "title": "Evening Meals: What Changes",
+        "summary": "Why dinner needs extra attention",
+        "steps": [
+            "Evening mode activates automatically after 6 PM",
+            "Your body is less active, so glucose may rise more",
+            "Consider slightly lower carb portions at dinner",
+            "A gentle walk after dinner can help significantly",
+            "Monitor glucose before bed to catch late spikes"
+        ],
+        "duration": "1 min",
+        "icon": "moon",
+        "category": "tips"
+    },
+    {
+        "id": "tut-004",
+        "title": "The Protein Buffer Effect",
+        "summary": "Use protein to smooth glucose spikes",
+        "steps": [
+            "Protein slows down carbohydrate digestion",
+            "Eating protein BEFORE carbs can reduce spike intensity",
+            "Good protein sources: eggs, chicken, fish, Greek yogurt",
+            "Aim for 20-30g protein per meal",
+            "This doesn't reduce total carbs, but spreads the glucose release"
+        ],
+        "duration": "1 min",
+        "icon": "nutrition",
+        "category": "tips"
+    },
+    {
+        "id": "tut-005",
+        "title": "Reading Your CGM Overlay",
+        "summary": "How to interpret glucose graphs with meals",
+        "steps": [
+            "Go to Insights tab to see your glucose chart",
+            "Meal markers show when you logged food",
+            "Look for spikes 1-2 hours after eating",
+            "Ideal: return to baseline within 3 hours",
+            "Use patterns to adjust portions and timing"
+        ],
+        "duration": "1 min",
+        "icon": "pulse",
+        "category": "advanced"
+    },
+    {
+        "id": "tut-006",
+        "title": "Talking to Your Doctor About ICR",
+        "summary": "Prepare for your next appointment",
+        "steps": [
+            "ICR = Insulin-to-Carb Ratio (grams per unit)",
+            "Bring 2 weeks of meal and insulin data to your appointment",
+            "Note any patterns: 'I spike more at breakfast'",
+            "Ask: 'Should I adjust my ratio for different meals?'",
+            "Review together and make gradual adjustments"
+        ],
+        "duration": "2 min",
+        "icon": "people",
+        "category": "advanced"
+    },
+    {
+        "id": "tut-007",
+        "title": "GLP-1 Basics: Smaller Meals",
+        "summary": "Adjusting eating habits on GLP-1 medications",
+        "steps": [
+            "GLP-1s slow stomach emptying — you feel full faster",
+            "Try 4-5 smaller meals instead of 3 large ones",
+            "Eat slowly and stop when satisfied, not stuffed",
+            "Prioritize protein in each meal",
+            "Consult your healthcare provider for personalized guidance"
+        ],
+        "duration": "1 min",
+        "icon": "nutrition",
+        "category": "glp1"
+    },
+    {
+        "id": "tut-008",
+        "title": "Setting Up Partner Mode",
+        "summary": "Share progress with someone who cares",
+        "steps": [
+            "Go to Settings > Partner Mode",
+            "Generate a 6-digit invite code",
+            "Share the code with your partner or family member",
+            "They'll see your progress (not insulin by default)",
+            "You control what's shared — toggle in settings anytime"
+        ],
+        "duration": "1 min",
+        "icon": "people",
+        "category": "features"
+    }
+]
+
 ENCOURAGING_MESSAGES = [
     "Nice consistency today! 👏",
     "You're doing great! Keep it up! 💪",
