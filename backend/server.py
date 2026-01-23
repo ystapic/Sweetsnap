@@ -1627,6 +1627,33 @@ async def get_article(article_id: str):
             return article
     return {"error": "Article not found"}
 
+@api_router.get("/explore/tutorials")
+async def get_tutorials(category: str = None):
+    """Get short tutorials/micro-guides."""
+    tutorials = TUTORIALS
+    if category:
+        tutorials = [t for t in tutorials if t["category"] == category]
+    return {"tutorials": tutorials}
+
+@api_router.get("/explore/tutorials/{tutorial_id}")
+async def get_tutorial(tutorial_id: str):
+    """Get a specific tutorial."""
+    for tutorial in TUTORIALS:
+        if tutorial["id"] == tutorial_id:
+            return tutorial
+    return {"error": "Tutorial not found"}
+
+@api_router.get("/explore/glp1")
+async def get_glp1_content():
+    """Get GLP-1 specific articles and tutorials."""
+    articles = [a for a in EDITORIAL_ARTICLES if a.get("category") == "glp1" or "glp1" in a.get("tags", [])]
+    tutorials = [t for t in TUTORIALS if t.get("category") == "glp1" or "glp1" in t.get("id", "")]
+    return {
+        "articles": articles,
+        "tutorials": tutorials,
+        "disclaimer": "This content is educational only. Always consult your healthcare provider for medical advice."
+    }
+
 @api_router.get("/explore/personalized")
 async def get_personalized_content():
     """Get AI-personalized content suggestions."""
