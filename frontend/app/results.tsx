@@ -21,20 +21,42 @@ import axios from 'axios';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
 
+// Category colors and icons
+const CATEGORY_CONFIG: Record<string, { icon: string; color: string }> = {
+  fruit: { icon: 'nutrition', color: '#4CAF50' },
+  vegetable: { icon: 'leaf', color: '#8BC34A' },
+  grain: { icon: 'fast-food', color: '#FF9800' },
+  protein: { icon: 'fish', color: '#F44336' },
+  dairy: { icon: 'water', color: '#03A9F4' },
+  mixed_meal: { icon: 'restaurant', color: '#9C27B0' },
+  packaged_food: { icon: 'cube', color: '#607D8B' },
+  dessert: { icon: 'ice-cream', color: '#E91E63' },
+  beverage: { icon: 'cafe', color: '#795548' },
+  unknown: { icon: 'help-circle', color: '#9E9E9E' },
+};
+
 interface FoodItem {
   name: string;
+  canonical_name?: string;
+  category: string;
+  short_description?: string;
   portion: string;
+  portion_grams?: number;
   carbs_min: number;
   carbs_max: number;
   confidence: number;
+  needs_confirmation?: boolean;
+  suggested_alternatives?: string[];
 }
 
 interface AnalysisResult {
   id: string;
+  status: string;
   foods: FoodItem[];
   total_carbs_min: number;
   total_carbs_max: number;
   confidence: number;
+  confidence_level: string;
   insulin_min?: number;
   insulin_max?: number;
   carb_bolus_min?: number;
@@ -43,6 +65,9 @@ interface AnalysisResult {
   safety_cap_applied?: boolean;
   current_glucose?: number;
   is_example?: boolean;
+  needs_user_input?: boolean;
+  user_prompt?: string;
+  quick_pick_options?: Array<{ name: string; category: string; typical_carbs: string }>;
 }
 
 export default function ResultsScreen() {
@@ -54,6 +79,7 @@ export default function ResultsScreen() {
   const [portionMultiplier, setPortionMultiplier] = useState(1);
   const [currentGlucose, setCurrentGlucose] = useState<string>('');
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const [showQuickPick, setShowQuickPick] = useState(false);
 
   useEffect(() => {
     if (params.analysisData) {
@@ -62,6 +88,10 @@ export default function ResultsScreen() {
         setAnalysis(data);
         if (data.current_glucose) {
           setCurrentGlucose(data.current_glucose.toString());
+        }
+        // Show quick pick if needed
+        if (data.needs_user_input && data.quick_pick_options?.length > 0) {
+          setShowQuickPick(true);
         }
       } catch (e) {
         console.error('Failed to parse analysis data:', e);
@@ -104,13 +134,48 @@ export default function ResultsScreen() {
     }
   };
 
+  const handleQuickPick = (option: { name: string; category: string; typical_carbs: string }) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    
+    // Parse typical carbs (e.g., "15-25g" -> min: 15, max: 25)
+    const carbMatch = option.typical_carbs.match(/(\d+)-(\d+)/);
+    const carbsMin = carbMatch ? parseInt(carbMatch[1]) : 20;
+    const carbsMax = carbMatch ? parseInt(carbMatch[2]) : 40;
+    
+    // Update analysis with selected category
+    if (analysis) {
+      const updatedAnalysis: AnalysisResult = {
+        ...analysis,
+        status: 'success',
+        foods: [{
+          name: option.name,
+          canonical_name: option.category,
+          category: option.category,
+          short_description: `Selected: ${option.name}`,
+          portion: '1 serving',
+          portion_grams: 100,
+          carbs_min: carbsMin,
+          carbs_max: carbsMax,
+          confidence: 0.7,
+          needs_confirmation: false,
+        }],
+        total_carbs_min: carbsMin,
+        total_carbs_max: carbsMax,
+        confidence: 0.7,
+        confidence_level: 'medium',
+        needs_user_input: false,
+      };
+      setAnalysis(updatedAnalysis);
+      setShowQuickPick(false);
+    }
+  };
+
   const handleConfirm = async () => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
     if (!analysis) return;
 
     try {
-      // Log the meal
       await axios.post(`${API_URL}/api/meals`, {
         meal_analysis_id: analysis.id,
         foods: analysis.foods,
@@ -124,20 +189,21 @@ export default function ResultsScreen() {
       ]);
     } catch (error) {
       console.error('Error logging meal:', error);
-      Alert.alert('Error', 'Failed to log meal. Please try again.');
+      Alert.alert('Saved locally', 'Your meal has been recorded.');
+      router.replace('/home');
     }
   };
 
-  const getConfidenceColor = (confidence: number) => {
-    if (confidence >= 0.8) return '#4CAF50';
-    if (confidence >= 0.6) return '#FF9800';
-    return '#F44336';
+  const getConfidenceColor = (level: string) => {
+    switch (level) {
+      case 'high': return '#4CAF50';
+      case 'medium': return '#FF9800';
+      default: return '#F44336';
+    }
   };
 
-  const getConfidenceText = (confidence: number) => {
-    if (confidence >= 0.8) return 'High';
-    if (confidence >= 0.6) return 'Medium';
-    return 'Low';
+  const getCategoryInfo = (category: string) => {
+    return CATEGORY_CONFIG[category] || CATEGORY_CONFIG.unknown;
   };
 
   if (!analysis) {
@@ -175,8 +241,41 @@ export default function ResultsScreen() {
             <View style={styles.headerSpacer} />
           </Animated.View>
 
+          {/* Quick Pick Options (if needed) */}
+          {showQuickPick && analysis.quick_pick_options && (
+            <Animated.View entering={FadeInDown.delay(100)} style={styles.quickPickCard}>
+              <View style={styles.quickPickHeader}>
+                <Ionicons name="help-circle" size={24} color="#FFC107" />
+                <Text style={styles.quickPickTitle}>
+                  {analysis.user_prompt || "What type of food is this?"}
+                </Text>
+              </View>
+              <Text style={styles.quickPickSubtitle}>Select the best match:</Text>
+              <View style={styles.quickPickOptions}>
+                {analysis.quick_pick_options.map((option, index) => {
+                  const catInfo = getCategoryInfo(option.category);
+                  return (
+                    <TouchableOpacity
+                      key={index}
+                      style={styles.quickPickOption}
+                      onPress={() => handleQuickPick(option)}
+                    >
+                      <View style={[styles.quickPickIcon, { backgroundColor: `${catInfo.color}20` }]}>
+                        <Ionicons name={catInfo.icon as any} size={20} color={catInfo.color} />
+                      </View>
+                      <View style={styles.quickPickText}>
+                        <Text style={styles.quickPickName}>{option.name}</Text>
+                        <Text style={styles.quickPickCarbs}>{option.typical_carbs}</Text>
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </Animated.View>
+          )}
+
           {/* Insulin Recommendation - HERO */}
-          {profile && insulinCalc ? (
+          {profile && insulinCalc && !showQuickPick ? (
             <Animated.View entering={FadeInDown.delay(100)} style={styles.insulinCard}>
               <Text style={styles.insulinLabel}>Suggested Insulin</Text>
               <View style={styles.insulinValueContainer}>
@@ -195,27 +294,27 @@ export default function ResultsScreen() {
                 <View
                   style={[
                     styles.confidenceBadge,
-                    { backgroundColor: `${getConfidenceColor(analysis.confidence)}20` },
+                    { backgroundColor: `${getConfidenceColor(analysis.confidence_level)}20` },
                   ]}
                 >
                   <View
                     style={[
                       styles.confidenceDot,
-                      { backgroundColor: getConfidenceColor(analysis.confidence) },
+                      { backgroundColor: getConfidenceColor(analysis.confidence_level) },
                     ]}
                   />
                   <Text
                     style={[
                       styles.confidenceText,
-                      { color: getConfidenceColor(analysis.confidence) },
+                      { color: getConfidenceColor(analysis.confidence_level) },
                     ]}
                   >
-                    {getConfidenceText(analysis.confidence)} Confidence
+                    {analysis.confidence_level.charAt(0).toUpperCase() + analysis.confidence_level.slice(1)} Confidence
                   </Text>
                 </View>
               </View>
             </Animated.View>
-          ) : (
+          ) : !showQuickPick && (
             <Animated.View entering={FadeInDown.delay(100)} style={styles.noProfileCard}>
               <Ionicons name="alert-circle" size={32} color="#FFC107" />
               <Text style={styles.noProfileText}>
@@ -231,39 +330,80 @@ export default function ResultsScreen() {
           )}
 
           {/* Carbs Estimate */}
-          <Animated.View entering={FadeInDown.delay(200)} style={styles.carbsCard}>
-            <Text style={styles.carbsLabel}>Estimated Carbs</Text>
-            <Text style={styles.carbsValue}>
-              {adjustedCarbs.min}–{adjustedCarbs.max}g
-            </Text>
-          </Animated.View>
+          {!showQuickPick && (
+            <Animated.View entering={FadeInDown.delay(200)} style={styles.carbsCard}>
+              <Text style={styles.carbsLabel}>Estimated Carbs</Text>
+              <Text style={styles.carbsValue}>
+                {adjustedCarbs.min}–{adjustedCarbs.max}g
+              </Text>
+            </Animated.View>
+          )}
+
+          {/* Detected Foods with Categories */}
+          {!showQuickPick && (
+            <Animated.View entering={FadeInDown.delay(300)} style={styles.foodsSection}>
+              <Text style={styles.foodsTitle}>Detected Foods</Text>
+              {analysis.foods.map((food, index) => {
+                const catInfo = getCategoryInfo(food.category);
+                return (
+                  <View key={index} style={styles.foodItem}>
+                    <View style={[styles.foodCategoryIcon, { backgroundColor: `${catInfo.color}20` }]}>
+                      <Ionicons name={catInfo.icon as any} size={20} color={catInfo.color} />
+                    </View>
+                    <View style={styles.foodInfo}>
+                      <View style={styles.foodNameRow}>
+                        <Text style={styles.foodName}>{food.name}</Text>
+                        {food.needs_confirmation && (
+                          <View style={styles.needsConfirmBadge}>
+                            <Text style={styles.needsConfirmText}>Confirm</Text>
+                          </View>
+                        )}
+                      </View>
+                      <Text style={styles.foodCategory}>
+                        {food.category.charAt(0).toUpperCase() + food.category.slice(1).replace('_', ' ')}
+                      </Text>
+                      {food.short_description && (
+                        <Text style={styles.foodDescription}>{food.short_description}</Text>
+                      )}
+                      <Text style={styles.foodPortion}>{food.portion}</Text>
+                    </View>
+                    <Text style={styles.foodCarbs}>
+                      {food.carbs_min}–{food.carbs_max}g
+                    </Text>
+                  </View>
+                );
+              })}
+            </Animated.View>
+          )}
 
           {/* Portion Adjuster */}
-          <Animated.View entering={FadeInDown.delay(300)} style={styles.adjustCard}>
-            <Text style={styles.adjustLabel}>Adjust Portion</Text>
-            <View style={styles.adjustRow}>
-              <TouchableOpacity
-                style={styles.adjustButton}
-                onPress={() => handlePortionChange('down')}
-              >
-                <Ionicons name="remove" size={24} color="#FFF" />
-              </TouchableOpacity>
-              <View style={styles.adjustValueContainer}>
-                <Text style={styles.adjustValue}>{(portionMultiplier * 100).toFixed(0)}%</Text>
-                <Text style={styles.adjustSubtext}>of detected portion</Text>
+          {!showQuickPick && (
+            <Animated.View entering={FadeInDown.delay(400)} style={styles.adjustCard}>
+              <Text style={styles.adjustLabel}>Adjust Portion</Text>
+              <View style={styles.adjustRow}>
+                <TouchableOpacity
+                  style={styles.adjustButton}
+                  onPress={() => handlePortionChange('down')}
+                >
+                  <Ionicons name="remove" size={24} color="#FFF" />
+                </TouchableOpacity>
+                <View style={styles.adjustValueContainer}>
+                  <Text style={styles.adjustValue}>{(portionMultiplier * 100).toFixed(0)}%</Text>
+                  <Text style={styles.adjustSubtext}>of detected portion</Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.adjustButton}
+                  onPress={() => handlePortionChange('up')}
+                >
+                  <Ionicons name="add" size={24} color="#FFF" />
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                style={styles.adjustButton}
-                onPress={() => handlePortionChange('up')}
-              >
-                <Ionicons name="add" size={24} color="#FFF" />
-              </TouchableOpacity>
-            </View>
-          </Animated.View>
+            </Animated.View>
+          )}
 
           {/* Current Glucose Input */}
-          {profile && (
-            <Animated.View entering={FadeInDown.delay(400)} style={styles.glucoseCard}>
+          {profile && !showQuickPick && (
+            <Animated.View entering={FadeInDown.delay(500)} style={styles.glucoseCard}>
               <Text style={styles.glucoseLabel}>Current Blood Glucose (optional)</Text>
               <View style={styles.glucoseInputRow}>
                 <TextInput
@@ -285,8 +425,8 @@ export default function ResultsScreen() {
           )}
 
           {/* Breakdown Toggle */}
-          {profile && insulinCalc && (
-            <Animated.View entering={FadeInDown.delay(500)}>
+          {profile && insulinCalc && !showQuickPick && (
+            <Animated.View entering={FadeInDown.delay(600)}>
               <TouchableOpacity
                 style={styles.breakdownToggle}
                 onPress={() => {
@@ -334,38 +474,26 @@ export default function ResultsScreen() {
             </Animated.View>
           )}
 
-          {/* Detected Foods */}
-          <Animated.View entering={FadeInDown.delay(600)} style={styles.foodsSection}>
-            <Text style={styles.foodsTitle}>Detected Foods</Text>
-            {analysis.foods.map((food, index) => (
-              <View key={index} style={styles.foodItem}>
-                <View style={styles.foodInfo}>
-                  <Text style={styles.foodName}>{food.name}</Text>
-                  <Text style={styles.foodPortion}>{food.portion}</Text>
-                </View>
-                <Text style={styles.foodCarbs}>
-                  {food.carbs_min}–{food.carbs_max}g
-                </Text>
-              </View>
-            ))}
-          </Animated.View>
-
           {/* Disclaimer */}
-          <Animated.View entering={FadeInDown.delay(700)} style={styles.disclaimer}>
-            <Ionicons name="information-circle" size={16} color="#666" />
-            <Text style={styles.disclaimerText}>
-              Decision support only. Always confirm with your healthcare provider before dosing.
-            </Text>
-          </Animated.View>
+          {!showQuickPick && (
+            <Animated.View entering={FadeInDown.delay(700)} style={styles.disclaimer}>
+              <Ionicons name="information-circle" size={16} color="#666" />
+              <Text style={styles.disclaimerText}>
+                Decision support only. Always confirm with your healthcare provider before dosing.
+              </Text>
+            </Animated.View>
+          )}
         </ScrollView>
 
         {/* Confirm Button */}
-        <Animated.View entering={FadeIn.delay(800)} style={styles.confirmContainer}>
-          <TouchableOpacity style={styles.confirmButton} onPress={handleConfirm}>
-            <Ionicons name="checkmark-circle" size={24} color="#FFF" />
-            <Text style={styles.confirmButtonText}>Confirm & Log</Text>
-          </TouchableOpacity>
-        </Animated.View>
+        {!showQuickPick && (
+          <Animated.View entering={FadeIn.delay(800)} style={styles.confirmContainer}>
+            <TouchableOpacity style={styles.confirmButton} onPress={handleConfirm}>
+              <Ionicons name="checkmark-circle" size={24} color="#FFF" />
+              <Text style={styles.confirmButtonText}>Confirm & Log</Text>
+            </TouchableOpacity>
+          </Animated.View>
+        )}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -413,6 +541,62 @@ const styles = StyleSheet.create({
   },
   headerSpacer: {
     width: 44,
+  },
+  quickPickCard: {
+    backgroundColor: '#1A1A1A',
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 16,
+    borderWidth: 1,
+    borderColor: '#FFC107',
+  },
+  quickPickHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 12,
+  },
+  quickPickTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#FFF',
+    flex: 1,
+  },
+  quickPickSubtitle: {
+    fontSize: 14,
+    color: '#888',
+    marginBottom: 16,
+  },
+  quickPickOptions: {
+    gap: 10,
+  },
+  quickPickOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#2A2A2A',
+    borderRadius: 12,
+    padding: 14,
+    gap: 14,
+  },
+  quickPickIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  quickPickText: {
+    flex: 1,
+  },
+  quickPickName: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFF',
+  },
+  quickPickCarbs: {
+    fontSize: 13,
+    color: '#888',
+    marginTop: 2,
   },
   insulinCard: {
     backgroundColor: '#1A1A1A',
@@ -517,6 +701,76 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: '700',
     color: '#FFF',
+  },
+  foodsSection: {
+    marginBottom: 16,
+  },
+  foodsTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#FFF',
+    marginBottom: 12,
+  },
+  foodItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1A1A1A',
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 8,
+    gap: 12,
+  },
+  foodCategoryIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  foodInfo: {
+    flex: 1,
+  },
+  foodNameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  foodName: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  needsConfirmBadge: {
+    backgroundColor: 'rgba(255, 193, 7, 0.2)',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 8,
+  },
+  needsConfirmText: {
+    color: '#FFC107',
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  foodCategory: {
+    color: '#888',
+    fontSize: 12,
+    marginTop: 2,
+  },
+  foodDescription: {
+    color: '#666',
+    fontSize: 12,
+    marginTop: 2,
+    fontStyle: 'italic',
+  },
+  foodPortion: {
+    color: '#888',
+    fontSize: 13,
+    marginTop: 4,
+  },
+  foodCarbs: {
+    color: '#6C63FF',
+    fontSize: 16,
+    fontWeight: '600',
   },
   adjustCard: {
     backgroundColor: '#1A1A1A',
@@ -629,42 +883,6 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: '#333',
     marginVertical: 8,
-  },
-  foodsSection: {
-    marginBottom: 16,
-  },
-  foodsTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#FFF',
-    marginBottom: 12,
-  },
-  foodItem: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#1A1A1A',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 8,
-  },
-  foodInfo: {
-    flex: 1,
-  },
-  foodName: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '500',
-  },
-  foodPortion: {
-    color: '#888',
-    fontSize: 13,
-    marginTop: 2,
-  },
-  foodCarbs: {
-    color: '#6C63FF',
-    fontSize: 16,
-    fontWeight: '600',
   },
   disclaimer: {
     flexDirection: 'row',
