@@ -17,6 +17,9 @@ const CATEGORY_ICONS: Record<string, string> = {
   advanced: 'trending-up',
   lifestyle: 'heart',
   cgm: 'pulse',
+  stories: 'book',
+  family: 'people',
+  future: 'rocket',
 };
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -27,6 +30,9 @@ const CATEGORY_COLORS: Record<string, string> = {
   advanced: '#9C27B0',
   lifestyle: '#F44336',
   cgm: '#00BCD4',
+  stories: '#6C63FF',
+  family: '#FF5722',
+  future: '#00BCD4',
 };
 
 export default function ExploreTab() {
