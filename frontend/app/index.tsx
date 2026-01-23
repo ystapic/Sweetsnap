@@ -1,16 +1,40 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+import React, { useEffect } from 'react';
+import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useUser } from '../src/context/UserContext';
+import { LinearGradient } from 'expo-linear-gradient';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+export default function SplashScreen() {
+  const router = useRouter();
+  const { isLoading, isOnboarded, profile } = useUser();
 
-export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
+  useEffect(() => {
+    if (!isLoading) {
+      const timer = setTimeout(() => {
+        if (!isOnboarded || !profile) {
+          router.replace('/onboarding');
+        } else {
+          router.replace('/home');
+        }
+      }, 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [isLoading, isOnboarded, profile]);
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
+      <LinearGradient
+        colors={['#0A0A0A', '#1A1A2E', '#0A0A0A']}
+        style={styles.gradient}
+      >
+        <Animated.View entering={FadeIn.duration(800)} style={styles.content}>
+          <Text style={styles.title}>Sweet</Text>
+          <Text style={styles.titleAccent}>Snap</Text>
+          <Text style={styles.subtitle}>Smart Insulin Guidance</Text>
+        </Animated.View>
+        <ActivityIndicator size="large" color="#6C63FF" style={styles.loader} />
+      </LinearGradient>
     </View>
   );
 }
@@ -18,13 +42,38 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#0A0A0A',
   },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
+  gradient: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  content: {
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 56,
+    fontWeight: '800',
+    color: '#FFFFFF',
+    letterSpacing: -2,
+  },
+  titleAccent: {
+    fontSize: 56,
+    fontWeight: '800',
+    color: '#6C63FF',
+    letterSpacing: -2,
+    marginTop: -10,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#888',
+    marginTop: 16,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
+  },
+  loader: {
+    position: 'absolute',
+    bottom: 100,
   },
 });
