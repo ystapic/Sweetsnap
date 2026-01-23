@@ -885,6 +885,15 @@ async def analyze_meal(request: MealAnalysisRequest):
     profile = await db.profiles.find_one({})
     analysis = await analyze_food_image_safe(request.image_base64, request.text_description)
     
+    # Build context flags
+    context_flags = []
+    if request.is_evening:
+        context_flags.append("evening")
+    if request.is_empty_stomach:
+        context_flags.append("empty_stomach")
+    if analysis.get("overall_confidence", 0.5) < 0.6:
+        context_flags.append("low_confidence")
+    
     result = {
         "id": str(uuid.uuid4()),
         "status": analysis.get("status", "success"),
@@ -897,10 +906,17 @@ async def analyze_meal(request: MealAnalysisRequest):
         "is_example": False,
         "needs_user_input": analysis.get("needs_user_input", False),
         "user_prompt": analysis.get("user_prompt"),
-        "quick_pick_options": analysis.get("quick_pick_options", [])
+        "quick_pick_options": analysis.get("quick_pick_options", []),
+        "is_evening": request.is_evening,
+        "is_empty_stomach": request.is_empty_stomach,
+        "context_flags": context_flags,
     }
     
     if profile:
+        glp1_enabled = profile.get("glp1_enabled", False)
+        if glp1_enabled:
+            context_flags.append("glp1")
+        
         insulin_calc = calculate_insulin(
             carbs_min=result["total_carbs_min"],
             carbs_max=result["total_carbs_max"],
@@ -913,6 +929,28 @@ async def analyze_meal(request: MealAnalysisRequest):
         )
         result.update(insulin_calc)
         result["current_glucose"] = request.current_glucose
+        
+        # Build human-readable explanation
+        avg_carbs = (result["total_carbs_min"] + result["total_carbs_max"]) / 2
+        result["explanation"] = build_insulin_explanation(
+            carbs=avg_carbs,
+            insulin_min=result.get("insulin_min", 0),
+            insulin_max=result.get("insulin_max", 0),
+            icr=profile["insulin_to_carb_ratio"],
+            isf=profile["correction_factor"],
+            context_flags=context_flags,
+            glp1_enabled=glp1_enabled
+        )
+        
+        # Safety notes
+        safety_notes = ["Always confirm with your healthcare provider before dosing."]
+        if request.is_evening:
+            safety_notes.append("Evening meals may affect overnight glucose - monitor before bed.")
+        if request.is_empty_stomach:
+            safety_notes.append("Empty stomach = faster absorption. Consider timing your dose.")
+        if glp1_enabled:
+            safety_notes.append("GLP-1 medication may affect your appetite and digestion speed.")
+        result["safety_notes"] = safety_notes
     
     try:
         await db.meal_analyses.insert_one({**result, "_timestamp": datetime.utcnow()})
