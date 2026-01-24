@@ -268,6 +268,25 @@ const styles = StyleSheet.create({
   toggleHint: { color: '#666', fontSize: 12, marginTop: 2 },
   mockButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: '#1A1A1A', borderRadius: 12, padding: 14 },
   mockButtonText: { color: '#6C63FF', fontSize: 14, fontWeight: '500' },
+  
+  // Integrations Hub
+  integrationRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#1A1A1A', borderRadius: 12, padding: 14, gap: 12, marginBottom: 8, borderWidth: 2, borderColor: 'transparent' },
+  integrationRowActive: { borderColor: '#4CAF50', backgroundColor: 'rgba(76, 175, 80, 0.08)' },
+  integrationIcon: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center' },
+  integrationInfo: { flex: 1 },
+  integrationLabel: { color: '#FFF', fontSize: 15, fontWeight: '500' },
+  integrationHint: { color: '#666', fontSize: 12, marginTop: 2 },
+  comingSoonBadge: { backgroundColor: 'rgba(156, 136, 255, 0.2)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  comingSoonText: { color: '#9C88FF', fontSize: 10, fontWeight: '700', letterSpacing: 1 },
+  demoDataButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: 'rgba(108, 99, 255, 0.1)', borderRadius: 12, padding: 12, marginTop: 8 },
+  demoDataText: { color: '#6C63FF', fontSize: 13, fontWeight: '600' },
+  
+  // Notifications
+  notificationRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#1A1A1A', borderRadius: 12, padding: 16, marginBottom: 8 },
+  notificationInfo: { flex: 1 },
+  notificationTime: { backgroundColor: '#2A2A2A', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
+  notificationTimeText: { color: '#FFF', fontSize: 14, fontWeight: '600' },
+  notificationNote: { fontSize: 12, color: '#666', marginTop: 8, fontStyle: 'italic' },
   resetButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: 'rgba(244, 67, 54, 0.1)', padding: 16, borderRadius: 12 },
   resetButtonText: { color: '#F44336', fontWeight: '600' },
   appInfo: { alignItems: 'center', marginTop: 20 },
