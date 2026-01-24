@@ -1,11 +1,11 @@
 {
   "summary": {
-    "passed": 25,
-    "failed": 1,
+    "passed": 26,
+    "failed": 0,
     "skipped": 0,
     "expected_missing": 5,
-    "duration": 8.721865892410278,
-    "success_rate": 96.15384615384616
+    "duration": 7.127647161483765,
+    "success_rate": 100.0
   },
   "results": [
     {
@@ -13,7 +13,7 @@
       "method": "GET",
       "status": "PASS",
       "details": "Root endpoint working",
-      "timestamp": "2026-01-24T14:25:29.850504",
+      "timestamp": "2026-01-24T14:25:56.083129",
       "response_data": {
         "message": "Sweet Snap API",
         "version": "2.0.0"
@@ -24,10 +24,10 @@
       "method": "GET",
       "status": "PASS",
       "details": "Health check working",
-      "timestamp": "2026-01-24T14:25:29.893789",
+      "timestamp": "2026-01-24T14:25:56.122341",
       "response_data": {
         "status": "healthy",
-        "timestamp": "2026-01-24T14:25:29.889033"
+        "timestamp": "2026-01-24T14:25:56.118410"
       }
     },
     {
@@ -35,7 +35,7 @@
       "method": "GET",
       "status": "PASS",
       "details": "Found 10 food categories",
-      "timestamp": "2026-01-24T14:25:29.934662",
+      "timestamp": "2026-01-24T14:25:56.158022",
       "response_data": {
         "fruit": {
           "description": "Fresh or dried fruits",
@@ -129,57 +129,7 @@
       "method": "GET",
       "status": "PASS",
       "details": "Profile exists",
-      "timestamp": "2026-01-24T14:25:29.970709",
-      "response_data": {
-        "insulin_to_carb_ratio": 10.0,
-        "correction_factor": 50.0,
-        "target_glucose": 100.0,
-        "max_bolus": 15.0,
-        "active_insulin_duration": 4.0,
-        "insulin_type": "rapid_acting",
-        "cgm_connected": false,
-        "glp1_enabled": false,
-        "locale": "en",
-        "evening_mode_override": null,
-        "updated_at": "2026-01-24T14:24:15.723000",
-        "id": "0f774074-5450-4920-8dcb-89290c094ba3",
-        "created_at": "2026-01-23T14:51:03.860000",
-        "sharing_prefs": {
-          "partner_code": "418357",
-          "partner_code_expires": "2026-01-31T14:24:23.067000",
-          "partner_enabled": true,
-          "partner_nickname": null
-        }
-      }
-    },
-    {
-      "endpoint": "/profile",
-      "method": "POST",
-      "status": "PASS",
-      "details": "Profile created successfully",
-      "timestamp": "2026-01-24T14:25:30.009244",
-      "response_data": {
-        "insulin_to_carb_ratio": 10.0,
-        "correction_factor": 50.0,
-        "target_glucose": 100.0,
-        "max_bolus": 15.0,
-        "active_insulin_duration": 4.0,
-        "insulin_type": "rapid_acting",
-        "cgm_connected": false,
-        "glp1_enabled": false,
-        "locale": "en",
-        "evening_mode_override": null,
-        "updated_at": "2026-01-24T14:25:30.004314",
-        "id": "0f774074-5450-4920-8dcb-89290c094ba3",
-        "created_at": "2026-01-23T14:51:03.860000"
-      }
-    },
-    {
-      "endpoint": "/profile",
-      "method": "GET",
-      "status": "PASS",
-      "details": "Profile retrieved after creation",
-      "timestamp": "2026-01-24T14:25:30.049033",
+      "timestamp": "2026-01-24T14:25:56.194870",
       "response_data": {
         "insulin_to_carb_ratio": 10.0,
         "correction_factor": 50.0,
@@ -193,6 +143,56 @@
         "evening_mode_override": null,
         "updated_at": "2026-01-24T14:25:30.004000",
         "id": "0f774074-5450-4920-8dcb-89290c094ba3",
+        "created_at": "2026-01-23T14:51:03.860000",
+        "sharing_prefs": {
+          "partner_code": "214306",
+          "partner_code_expires": "2026-01-31T14:25:38.214000",
+          "partner_enabled": true,
+          "partner_nickname": null
+        }
+      }
+    },
+    {
+      "endpoint": "/profile",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Profile created successfully",
+      "timestamp": "2026-01-24T14:25:56.231456",
+      "response_data": {
+        "insulin_to_carb_ratio": 10.0,
+        "correction_factor": 50.0,
+        "target_glucose": 100.0,
+        "max_bolus": 15.0,
+        "active_insulin_duration": 4.0,
+        "insulin_type": "rapid_acting",
+        "cgm_connected": false,
+        "glp1_enabled": false,
+        "locale": "en",
+        "evening_mode_override": null,
+        "updated_at": "2026-01-24T14:25:56.226809",
+        "id": "0f774074-5450-4920-8dcb-89290c094ba3",
+        "created_at": "2026-01-23T14:51:03.860000"
+      }
+    },
+    {
+      "endpoint": "/profile",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Profile retrieved after creation",
+      "timestamp": "2026-01-24T14:25:56.266876",
+      "response_data": {
+        "insulin_to_carb_ratio": 10.0,
+        "correction_factor": 50.0,
+        "target_glucose": 100.0,
+        "max_bolus": 15.0,
+        "active_insulin_duration": 4.0,
+        "insulin_type": "rapid_acting",
+        "cgm_connected": false,
+        "glp1_enabled": false,
+        "locale": "en",
+        "evening_mode_override": null,
+        "updated_at": "2026-01-24T14:25:56.226000",
+        "id": "0f774074-5450-4920-8dcb-89290c094ba3",
         "created_at": "2026-01-23T14:51:03.860000"
       }
     },
@@ -201,9 +201,9 @@
       "method": "GET",
       "status": "PASS",
       "details": "Example meal with 3 foods",
-      "timestamp": "2026-01-24T14:25:30.088600",
+      "timestamp": "2026-01-24T14:25:56.306147",
       "response_data": {
-        "id": "9142c259-d484-436d-a84c-23da57860a59",
+        "id": "702984cf-1017-4ccd-a975-923d97d0effa",
         "status": "success",
         "foods": [
           {
@@ -247,7 +247,7 @@
         "total_carbs_max": 89,
         "confidence": 0.87,
         "confidence_level": "high",
-        "timestamp": "2026-01-24T14:25:30.085187",
+        "timestamp": "2026-01-24T14:25:56.303066",
         "is_example": true,
         "needs_user_input": false,
         "quick_pick_options": [],
@@ -265,9 +265,9 @@
       "method": "POST",
       "status": "PASS",
       "details": "Meal analyzed: 15-45g carbs",
-      "timestamp": "2026-01-24T14:25:30.127301",
+      "timestamp": "2026-01-24T14:25:56.340122",
       "response_data": {
-        "id": "e5a451eb-12bf-4029-b2c0-f7fcfe04cd97",
+        "id": "f2cccc00-3797-4c10-83a1-b65106e3d857",
         "status": "fallback",
         "foods": [
           {
@@ -288,7 +288,7 @@
         "total_carbs_max": 45,
         "confidence": 0.5,
         "confidence_level": "low",
-        "timestamp": "2026-01-24T14:25:30.122488",
+        "timestamp": "2026-01-24T14:25:56.335887",
         "is_example": false,
         "needs_user_input": true,
         "user_prompt": "The image couldn't be processed.",
@@ -342,7 +342,7 @@
       "method": "POST",
       "status": "PASS",
       "details": "Insulin calculated: 5.0-6.0 units",
-      "timestamp": "2026-01-24T14:25:30.163845",
+      "timestamp": "2026-01-24T14:25:56.379863",
       "response_data": {
         "insulin_min": 5.0,
         "insulin_max": 6.0,
@@ -357,9 +357,9 @@
       "method": "POST",
       "status": "PASS",
       "details": "Meal logged successfully",
-      "timestamp": "2026-01-24T14:25:30.200704",
+      "timestamp": "2026-01-24T14:25:56.415345",
       "response_data": {
-        "meal_analysis_id": "e5a451eb-12bf-4029-b2c0-f7fcfe04cd97",
+        "meal_analysis_id": "f2cccc00-3797-4c10-83a1-b65106e3d857",
         "foods": [
           {
             "name": "Grilled Chicken Salad",
@@ -375,8 +375,8 @@
         "notes": "Test meal log",
         "is_evening": false,
         "is_empty_stomach": false,
-        "id": "02475599-0e15-4b2b-91ab-2ce645b11448",
-        "confirmed_at": "2026-01-24T14:25:30.196784"
+        "id": "6d963279-05c6-4bf8-8d81-1208ce6743f4",
+        "confirmed_at": "2026-01-24T14:25:56.411353"
       }
     },
     {
@@ -384,8 +384,28 @@
       "method": "GET",
       "status": "PASS",
       "details": "Retrieved 10 meals",
-      "timestamp": "2026-01-24T14:25:30.238738",
+      "timestamp": "2026-01-24T14:25:56.452027",
       "response_data": [
+        {
+          "meal_analysis_id": "f2cccc00-3797-4c10-83a1-b65106e3d857",
+          "foods": [
+            {
+              "name": "Grilled Chicken Salad",
+              "canonical_name": "chicken_salad",
+              "category": "mixed_meal",
+              "portion": "1 serving",
+              "carbs": 25.0
+            }
+          ],
+          "total_carbs": 25.0,
+          "insulin_dose": 2.5,
+          "current_glucose": 120.0,
+          "notes": "Test meal log",
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "6d963279-05c6-4bf8-8d81-1208ce6743f4",
+          "confirmed_at": "2026-01-24T14:25:56.411000"
+        },
         {
           "meal_analysis_id": "e5a451eb-12bf-4029-b2c0-f7fcfe04cd97",
           "foods": [
@@ -629,54 +649,17 @@
           "is_empty_stomach": false,
           "id": "80821c1c-e7fd-472d-a884-ce7994335c53",
           "confirmed_at": "2026-01-24T12:58:24.316000"
-        },
-        {
-          "meal_analysis_id": "959ec94d-40e9-4661-b073-a625955723b5",
-          "foods": [
-            {
-              "name": "Noodles",
-              "canonical_name": "Noodles",
-              "category": "mixed_meal",
-              "short_description": "Cooked noodles with mixed vegetables",
-              "portion": "1 serving",
-              "portion_grams": 150,
-              "carbs_min": 50,
-              "carbs_max": 60,
-              "confidence": 0.9,
-              "needs_confirmation": false
-            },
-            {
-              "name": "Mixed Vegetables",
-              "canonical_name": "Vegetables",
-              "category": "vegetable",
-              "short_description": "Chopped mixed vegetables including carrots and peppers",
-              "portion": "0.5 cup",
-              "portion_grams": 50,
-              "carbs_min": 5,
-              "carbs_max": 10,
-              "confidence": 0.8,
-              "needs_confirmation": false
-            }
-          ],
-          "total_carbs": 62.5,
-          "insulin_dose": 6.25,
-          "current_glucose": null,
-          "notes": null,
-          "is_evening": false,
-          "is_empty_stomach": false,
-          "id": "d50f1518-4742-4924-95ef-9e7944c59e82",
-          "confirmed_at": "2026-01-24T12:58:20.755000"
         }
       ]
     },
     {
-      "endpoint": "/meals/02475599-0e15-4b2b-91ab-2ce645b11448",
+      "endpoint": "/meals/6d963279-05c6-4bf8-8d81-1208ce6743f4",
       "method": "GET",
       "status": "PASS",
       "details": "Specific meal retrieved",
-      "timestamp": "2026-01-24T14:25:30.274920",
+      "timestamp": "2026-01-24T14:25:56.488322",
       "response_data": {
-        "meal_analysis_id": "e5a451eb-12bf-4029-b2c0-f7fcfe04cd97",
+        "meal_analysis_id": "f2cccc00-3797-4c10-83a1-b65106e3d857",
         "foods": [
           {
             "name": "Grilled Chicken Salad",
@@ -692,23 +675,23 @@
         "notes": "Test meal log",
         "is_evening": false,
         "is_empty_stomach": false,
-        "id": "02475599-0e15-4b2b-91ab-2ce645b11448",
-        "confirmed_at": "2026-01-24T14:25:30.196000"
+        "id": "6d963279-05c6-4bf8-8d81-1208ce6743f4",
+        "confirmed_at": "2026-01-24T14:25:56.411000"
       }
     },
     {
       "endpoint": "/home/overview",
       "method": "GET",
       "status": "PASS",
-      "details": "Overview: 10 meals, 405.0g carbs",
-      "timestamp": "2026-01-24T14:25:30.315685",
+      "details": "Overview: 11 meals, 430.0g carbs",
+      "timestamp": "2026-01-24T14:25:56.524209",
       "response_data": {
         "date": "2026-01-24T00:00:00",
         "current_hour": 14,
         "is_evening": false,
-        "total_carbs_today": 405.0,
-        "total_insulin_today": 46.0,
-        "meals_logged_today": 10,
+        "total_carbs_today": 430.0,
+        "total_insulin_today": 48.5,
+        "meals_logged_today": 11,
         "streak_days": 2,
         "last_meal": {
           "foods": [
@@ -726,13 +709,13 @@
         "last_insulin_suggestion": {
           "min": 1.0,
           "max": 6.0,
-          "timestamp": "2026-01-24T14:25:30.122488",
+          "timestamp": "2026-01-24T14:25:56.335887",
           "explanation": "Based on ~30g carbs with your ICR of 1:10. We're less certain about this meal - wider range provided. Range: 1.0 \u2013 6.0 units."
         },
         "cgm_trend": {
           "value": 125.0,
           "trend": "stable",
-          "timestamp": "2026-01-24T14:24:16.306000",
+          "timestamp": "2026-01-24T14:25:30.594000",
           "source": "test"
         },
         "progress": {
@@ -745,7 +728,7 @@
           "message": "Great consistency today! You're building valuable data.",
           "tone": "encouraging"
         },
-        "encouraging_message": "Great job tracking your meals! \ud83d\udcca",
+        "encouraging_message": "Consistency is key - you've got this! \ud83c\udfaf",
         "cgm_connected": false,
         "glp1_enabled": false,
         "quick_actions": [
@@ -777,21 +760,21 @@
       "method": "GET",
       "status": "PASS",
       "details": "Daily insights for 7 days",
-      "timestamp": "2026-01-24T14:25:30.358085",
+      "timestamp": "2026-01-24T14:25:56.623044",
       "response_data": {
         "days": 7,
         "data": {
           "2026-01-24": {
-            "carbs": 405.0,
-            "insulin": 46.0,
-            "meals": 10,
+            "carbs": 430.0,
+            "insulin": 48.5,
+            "meals": 11,
             "avg_glucose": 115.3
           },
           "2026-01-23": {
             "carbs": 560.0,
             "insulin": 56.0,
             "meals": 12,
-            "avg_glucose": 115.0
+            "avg_glucose": 114.9
           },
           "2026-01-22": {
             "carbs": 0,
@@ -831,7 +814,7 @@
       "method": "GET",
       "status": "PASS",
       "details": "Found 1 trend insights",
-      "timestamp": "2026-01-24T14:25:30.391362",
+      "timestamp": "2026-01-24T14:25:56.660995",
       "response_data": {
         "insights": [
           {
@@ -848,15 +831,15 @@
       "method": "GET",
       "status": "PASS",
       "details": "Time in range data available: True",
-      "timestamp": "2026-01-24T14:25:30.467618",
+      "timestamp": "2026-01-24T14:25:56.740904",
       "response_data": {
         "has_data": true,
         "days": 7,
-        "total_readings": 1730,
+        "total_readings": 2019,
         "in_range_percent": 100.0,
         "below_range_percent": 0.0,
         "above_range_percent": 0.0,
-        "average_glucose": 114.9
+        "average_glucose": 115.0
       }
     },
     {
@@ -864,7 +847,7 @@
       "method": "POST",
       "status": "PASS",
       "details": "Generated 288 CGM readings",
-      "timestamp": "2026-01-24T14:25:30.505725",
+      "timestamp": "2026-01-24T14:25:56.779744",
       "response_data": {
         "generated": 288,
         "hours": 24
@@ -875,7 +858,7 @@
       "method": "GET",
       "status": "PASS",
       "details": "Retrieved 1000 CGM readings",
-      "timestamp": "2026-01-24T14:25:30.559321",
+      "timestamp": "2026-01-24T14:25:56.830416",
       "response_data": [
         {
           "id": "bb2848bc-a89c-4c85-84f2-deede7e3c277",
@@ -909,6 +892,13 @@
           "id": "b4b0fce1-48f8-4339-812e-3e517eebcf29",
           "value": 135,
           "timestamp": "2026-01-23T14:30:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8dac89b1-a1b0-4686-9ef5-1464350f6973",
+          "value": 135,
+          "timestamp": "2026-01-23T14:30:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -948,6 +938,13 @@
           "source": "mock"
         },
         {
+          "id": "9151b8bf-34b0-4f48-91c8-afac9a6e4f72",
+          "value": 139,
+          "timestamp": "2026-01-23T14:35:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "82d88b15-d481-4f22-bf32-bb5a63514109",
           "value": 149,
           "timestamp": "2026-01-23T14:36:39.577000",
@@ -979,6 +976,13 @@
           "id": "55a22a3d-1d9c-4666-a032-4f5d2978c663",
           "value": 144,
           "timestamp": "2026-01-23T14:40:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5a7ffe10-4667-4fb4-8f77-691986877332",
+          "value": 120,
+          "timestamp": "2026-01-23T14:40:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1018,6 +1022,13 @@
           "source": "mock"
         },
         {
+          "id": "1dd8b9c4-24a0-4245-a12a-7eef48ca967c",
+          "value": 128,
+          "timestamp": "2026-01-23T14:45:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "4309979e-6f4b-4c8d-9ba3-1c0dec57ac66",
           "value": 144,
           "timestamp": "2026-01-23T14:46:39.577000",
@@ -1049,6 +1060,13 @@
           "id": "d2bb6f91-e20b-44f6-84bf-de0d0730e7ec",
           "value": 164,
           "timestamp": "2026-01-23T14:50:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "67699b13-14eb-4e18-a8cd-d0e265cfb2ce",
+          "value": 140,
+          "timestamp": "2026-01-23T14:50:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1088,6 +1106,13 @@
           "source": "mock"
         },
         {
+          "id": "d456095b-0a6d-47db-ba85-108998f4ef10",
+          "value": 159,
+          "timestamp": "2026-01-23T14:55:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "6857fe06-3183-40d7-978e-5faaf88ff84b",
           "value": 151,
           "timestamp": "2026-01-23T14:56:39.577000",
@@ -1119,6 +1144,13 @@
           "id": "03e62d58-43d7-4d25-a7bb-9229809b1b54",
           "value": 107,
           "timestamp": "2026-01-23T15:00:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0cfa82f6-7b2d-46ae-97cf-640e62f05f0b",
+          "value": 94,
+          "timestamp": "2026-01-23T15:00:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1158,6 +1190,13 @@
           "source": "mock"
         },
         {
+          "id": "69541b78-8738-405d-86fd-34594af131d5",
+          "value": 94,
+          "timestamp": "2026-01-23T15:05:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "76731a56-7c71-4527-8c3f-3235439bfdbd",
           "value": 98,
           "timestamp": "2026-01-23T15:06:39.577000",
@@ -1193,6 +1232,13 @@
           "source": "mock"
         },
         {
+          "id": "e4d5e3cb-66ed-4810-b2cb-3f9ade80b22b",
+          "value": 87,
+          "timestamp": "2026-01-23T15:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "2825451b-37e7-4974-b648-b41bc66089fc",
           "value": 96,
           "timestamp": "2026-01-23T15:11:39.577000",
@@ -1224,6 +1270,13 @@
           "id": "54e6ba0a-b54b-4e1e-bd2c-2b494d9e8183",
           "value": 90,
           "timestamp": "2026-01-23T15:15:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5efa177a-d299-4e6d-b678-8d729388f214",
+          "value": 114,
+          "timestamp": "2026-01-23T15:15:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1263,6 +1316,13 @@
           "source": "mock"
         },
         {
+          "id": "2cfd5122-f584-4ab3-b1ee-f39a661154a1",
+          "value": 98,
+          "timestamp": "2026-01-23T15:20:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "e8c9e716-445d-46da-bc0f-326245574183",
           "value": 89,
           "timestamp": "2026-01-23T15:21:39.577000",
@@ -1294,6 +1354,13 @@
           "id": "25c5a0eb-e4ab-470c-8beb-e7030a3c1471",
           "value": 95,
           "timestamp": "2026-01-23T15:25:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6371ffc9-e215-46a9-98ed-2b92e94c57b0",
+          "value": 101,
+          "timestamp": "2026-01-23T15:25:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1333,6 +1400,13 @@
           "source": "mock"
         },
         {
+          "id": "24993025-4d61-437c-be31-95a76e4d425f",
+          "value": 105,
+          "timestamp": "2026-01-23T15:30:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "7fc16755-d2fa-4933-92fe-5d07a105b647",
           "value": 87,
           "timestamp": "2026-01-23T15:31:39.577000",
@@ -1364,6 +1438,13 @@
           "id": "9b69ec0e-ca92-42f6-9893-98f51b10311b",
           "value": 90,
           "timestamp": "2026-01-23T15:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9e05864a-5933-44a7-a1d3-5428d74abf20",
+          "value": 95,
+          "timestamp": "2026-01-23T15:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1403,6 +1484,13 @@
           "source": "mock"
         },
         {
+          "id": "ed8d33aa-ea8e-4809-97f2-77fbf3192f1f",
+          "value": 108,
+          "timestamp": "2026-01-23T15:40:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "1839b856-3f94-47f8-bbe2-bc125a7e73fd",
           "value": 93,
           "timestamp": "2026-01-23T15:41:39.577000",
@@ -1434,6 +1522,13 @@
           "id": "152b3753-6fd3-4215-bdaa-e80f70fff7df",
           "value": 85,
           "timestamp": "2026-01-23T15:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e1003077-0d81-4d45-aa45-68a7ba7fde32",
+          "value": 85,
+          "timestamp": "2026-01-23T15:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1473,6 +1568,13 @@
           "source": "mock"
         },
         {
+          "id": "7752ba2e-d5b5-4e92-b4fe-9c9688431cca",
+          "value": 85,
+          "timestamp": "2026-01-23T15:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "7281f0f9-48a4-4631-b891-bad439f8a445",
           "value": 93,
           "timestamp": "2026-01-23T15:51:39.577000",
@@ -1508,6 +1610,13 @@
           "source": "mock"
         },
         {
+          "id": "4573ccc3-33b6-4076-8160-92fa8f8a86fe",
+          "value": 103,
+          "timestamp": "2026-01-23T15:55:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "1b30920b-2aa7-47d2-9c4b-0e73719f4d37",
           "value": 104,
           "timestamp": "2026-01-23T15:56:39.577000",
@@ -1539,6 +1648,13 @@
           "id": "b8a0a784-f388-4c7a-b2f4-539c9418c014",
           "value": 97,
           "timestamp": "2026-01-23T16:00:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bba3fad0-3f90-4e02-a578-db14d9c36886",
+          "value": 95,
+          "timestamp": "2026-01-23T16:00:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1578,6 +1694,13 @@
           "source": "mock"
         },
         {
+          "id": "0df4e4ee-7bb5-4779-b6f1-4af09f97c317",
+          "value": 115,
+          "timestamp": "2026-01-23T16:05:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "61de5457-8971-46d8-8779-6d792c4f4f0b",
           "value": 108,
           "timestamp": "2026-01-23T16:06:39.577000",
@@ -1609,6 +1732,13 @@
           "id": "49b2316e-d1a8-424c-90c1-43b412ea8d68",
           "value": 97,
           "timestamp": "2026-01-23T16:10:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "817a6301-dacb-49f8-bf2e-945c9f7416e2",
+          "value": 94,
+          "timestamp": "2026-01-23T16:10:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1648,6 +1778,13 @@
           "source": "mock"
         },
         {
+          "id": "d2bea73c-55d2-4747-ba90-0ad61508a21a",
+          "value": 113,
+          "timestamp": "2026-01-23T16:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "989f519b-076d-4ce4-902b-3206e912459e",
           "value": 94,
           "timestamp": "2026-01-23T16:16:39.577000",
@@ -1683,6 +1820,13 @@
           "source": "mock"
         },
         {
+          "id": "041422a1-c859-430d-ae64-720e4d4448b1",
+          "value": 92,
+          "timestamp": "2026-01-23T16:20:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "f1189b41-e8b2-45a0-a3ef-f9c3ceac62c7",
           "value": 93,
           "timestamp": "2026-01-23T16:21:39.577000",
@@ -1714,6 +1858,13 @@
           "id": "cd0af423-5cc9-4e7e-89e0-f4fb859ffe93",
           "value": 104,
           "timestamp": "2026-01-23T16:25:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "906390bd-5711-4d0f-8cf8-2644fa217770",
+          "value": 92,
+          "timestamp": "2026-01-23T16:25:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1753,6 +1904,13 @@
           "source": "mock"
         },
         {
+          "id": "e22c7c6f-038f-4ea3-a2b2-389375d50920",
+          "value": 86,
+          "timestamp": "2026-01-23T16:30:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "2d39fa1a-60f3-49d7-9539-6852b2910786",
           "value": 93,
           "timestamp": "2026-01-23T16:31:39.577000",
@@ -1784,6 +1942,13 @@
           "id": "3bae460f-253d-4aeb-922a-cbd6b7a5f97a",
           "value": 93,
           "timestamp": "2026-01-23T16:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "53233a48-b23f-4423-b033-ef75c25d624f",
+          "value": 98,
+          "timestamp": "2026-01-23T16:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1823,6 +1988,13 @@
           "source": "mock"
         },
         {
+          "id": "b94f212f-7b52-4b22-adb4-df631a513ce9",
+          "value": 88,
+          "timestamp": "2026-01-23T16:40:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "605a30ff-7493-45dd-b737-6e0153751f41",
           "value": 98,
           "timestamp": "2026-01-23T16:41:39.577000",
@@ -1854,6 +2026,13 @@
           "id": "b5ee5a8f-37cc-4849-aaef-8a96225a0046",
           "value": 102,
           "timestamp": "2026-01-23T16:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1cebeaef-e9d8-4d95-8d54-ed49f51667d8",
+          "value": 97,
+          "timestamp": "2026-01-23T16:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1893,6 +2072,13 @@
           "source": "mock"
         },
         {
+          "id": "d7ead5bd-dbec-40a9-b025-c0fa18f6d2ba",
+          "value": 110,
+          "timestamp": "2026-01-23T16:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "9ad36619-1eeb-411f-bd24-55f5cefeae07",
           "value": 88,
           "timestamp": "2026-01-23T16:51:39.577000",
@@ -1924,6 +2110,13 @@
           "id": "6f1835cf-8e89-4a8c-82bd-f711168e3b0b",
           "value": 93,
           "timestamp": "2026-01-23T16:55:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2d4c9d48-99be-4287-8b0a-db0e6a3461bc",
+          "value": 94,
+          "timestamp": "2026-01-23T16:55:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -1963,6 +2156,13 @@
           "source": "mock"
         },
         {
+          "id": "f5b8ff4d-8f71-40fa-bfae-2505a1bbee21",
+          "value": 92,
+          "timestamp": "2026-01-23T17:00:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "e53148d2-7119-4f96-8351-accf0a9bd70a",
           "value": 108,
           "timestamp": "2026-01-23T17:01:39.577000",
@@ -1994,6 +2194,13 @@
           "id": "dcbc741b-1c29-461e-a16e-3a81652c4ad7",
           "value": 91,
           "timestamp": "2026-01-23T17:05:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "93941af3-1f87-444c-8bc4-46e93ac75f29",
+          "value": 92,
+          "timestamp": "2026-01-23T17:05:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2033,6 +2240,13 @@
           "source": "mock"
         },
         {
+          "id": "8ec48acd-2c00-4859-b32f-4c13e4d22190",
+          "value": 87,
+          "timestamp": "2026-01-23T17:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "1c7d8b11-8574-458d-89e5-876d8d79df8e",
           "value": 105,
           "timestamp": "2026-01-23T17:11:39.577000",
@@ -2064,6 +2278,13 @@
           "id": "0034bdeb-5905-4631-9ab6-e0046969f726",
           "value": 102,
           "timestamp": "2026-01-23T17:15:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "91456bc8-9f45-459c-af74-0aeb44bb1ab8",
+          "value": 102,
+          "timestamp": "2026-01-23T17:15:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2103,6 +2324,13 @@
           "source": "mock"
         },
         {
+          "id": "051f89b4-59a7-48db-adc6-bcf04aa05ab0",
+          "value": 96,
+          "timestamp": "2026-01-23T17:20:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "c2706311-8907-4089-b214-151e016996b5",
           "value": 111,
           "timestamp": "2026-01-23T17:21:39.577000",
@@ -2138,6 +2366,13 @@
           "source": "mock"
         },
         {
+          "id": "3d0f1086-f45c-4da5-8b59-dc7d65f67dc8",
+          "value": 108,
+          "timestamp": "2026-01-23T17:25:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "25077ab4-d090-4a06-be2a-0c97b5fcda82",
           "value": 105,
           "timestamp": "2026-01-23T17:26:39.577000",
@@ -2169,6 +2404,13 @@
           "id": "5932fca4-6217-4929-bdbe-eaa2bdd734ac",
           "value": 114,
           "timestamp": "2026-01-23T17:30:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e8045cd8-805a-4af8-b740-803771d771a3",
+          "value": 94,
+          "timestamp": "2026-01-23T17:30:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2208,6 +2450,13 @@
           "source": "mock"
         },
         {
+          "id": "e7d35bdf-d2eb-4cff-80df-a751dcc0779e",
+          "value": 88,
+          "timestamp": "2026-01-23T17:35:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "ad239da2-a952-4cd2-92ae-6add0167a56e",
           "value": 103,
           "timestamp": "2026-01-23T17:36:39.577000",
@@ -2239,6 +2488,13 @@
           "id": "ada562c2-6651-4335-b037-4c147529b5c8",
           "value": 102,
           "timestamp": "2026-01-23T17:40:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1712dd14-eb2c-4150-bd94-32c3f2fc4510",
+          "value": 88,
+          "timestamp": "2026-01-23T17:40:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2278,6 +2534,13 @@
           "source": "mock"
         },
         {
+          "id": "a6e84e44-b312-48ec-85f3-8337216276c7",
+          "value": 89,
+          "timestamp": "2026-01-23T17:45:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "d09fd74d-afb8-46a4-a2c5-91c9608feddd",
           "value": 102,
           "timestamp": "2026-01-23T17:46:39.577000",
@@ -2309,6 +2572,13 @@
           "id": "bb4b6393-f4a8-4cfa-a98d-a4df3a0c58e7",
           "value": 112,
           "timestamp": "2026-01-23T17:50:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b97f6e00-479e-4b0a-8720-9878f211bc68",
+          "value": 85,
+          "timestamp": "2026-01-23T17:50:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2348,6 +2618,13 @@
           "source": "mock"
         },
         {
+          "id": "9a0a1eab-0e43-4aa8-9ad3-ff3769f260fa",
+          "value": 115,
+          "timestamp": "2026-01-23T17:55:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "c68cbd2f-9a02-4333-ba05-d2a68cbadceb",
           "value": 97,
           "timestamp": "2026-01-23T17:56:39.577000",
@@ -2379,6 +2656,13 @@
           "id": "18a89d73-e54b-45ec-a1fa-07943fd0ef35",
           "value": 146,
           "timestamp": "2026-01-23T18:00:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "dc59490a-2d0b-4ae9-9a5c-c9fcc7cca433",
+          "value": 126,
+          "timestamp": "2026-01-23T18:00:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2418,6 +2702,13 @@
           "source": "mock"
         },
         {
+          "id": "97b4d9d1-5322-4a4f-9b7a-9e5a0b7f7502",
+          "value": 147,
+          "timestamp": "2026-01-23T18:05:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "5c028638-4d92-4eec-a388-fc34c59d37c1",
           "value": 139,
           "timestamp": "2026-01-23T18:06:39.577000",
@@ -2449,6 +2740,13 @@
           "id": "6cfddb5c-79a5-43c3-aee4-0a9c5f7e1cdd",
           "value": 150,
           "timestamp": "2026-01-23T18:10:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "180dd089-3533-4bb2-94f1-3fe1d26e79d0",
+          "value": 136,
+          "timestamp": "2026-01-23T18:10:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2488,6 +2786,13 @@
           "source": "mock"
         },
         {
+          "id": "d8fa0ff2-8ae1-4d5b-bce0-955689f00b54",
+          "value": 159,
+          "timestamp": "2026-01-23T18:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "e3e52290-775e-4bc0-a392-dca4ff0dc240",
           "value": 129,
           "timestamp": "2026-01-23T18:16:39.577000",
@@ -2520,6 +2825,13 @@
           "value": 130,
           "timestamp": "2026-01-23T18:20:30.498000",
           "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "3c6e1f75-f85e-4d37-b1b2-3c4f963f514d",
+          "value": 128,
+          "timestamp": "2026-01-23T18:20:56.773000",
+          "trend": "stable",
           "source": "mock"
         },
         {
@@ -2558,6 +2870,13 @@
           "source": "mock"
         },
         {
+          "id": "41bb243d-499f-4398-a731-7923a896e3db",
+          "value": 152,
+          "timestamp": "2026-01-23T18:25:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "ebd493dc-3a0f-43e5-a8a0-e4dab38c58da",
           "value": 161,
           "timestamp": "2026-01-23T18:26:39.577000",
@@ -2589,6 +2908,13 @@
           "id": "91dc579f-453a-4932-bf31-4a05731b74ad",
           "value": 135,
           "timestamp": "2026-01-23T18:30:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "19f07e2f-797b-4861-acf0-8f674ef68392",
+          "value": 156,
+          "timestamp": "2026-01-23T18:30:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2628,6 +2954,13 @@
           "source": "mock"
         },
         {
+          "id": "fac68d52-b50a-4c44-b738-46071d9d72d5",
+          "value": 133,
+          "timestamp": "2026-01-23T18:35:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "f6dcc20d-005d-492d-bdbe-4e18a45f40bf",
           "value": 122,
           "timestamp": "2026-01-23T18:36:39.577000",
@@ -2659,6 +2992,13 @@
           "id": "e27a87be-5ec2-402e-a3f5-c75792360fc7",
           "value": 160,
           "timestamp": "2026-01-23T18:40:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e6301ca6-02d7-44a0-b4ff-f0824ee9f57f",
+          "value": 127,
+          "timestamp": "2026-01-23T18:40:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2698,6 +3038,13 @@
           "source": "mock"
         },
         {
+          "id": "48291917-bc19-4fbe-b1fa-d80fa96753fb",
+          "value": 129,
+          "timestamp": "2026-01-23T18:45:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "265bc1d3-18ab-4f1a-9599-5a78bd40c1e7",
           "value": 142,
           "timestamp": "2026-01-23T18:46:39.577000",
@@ -2733,6 +3080,13 @@
           "source": "mock"
         },
         {
+          "id": "73191ea9-e62d-4620-aee7-09cbf50f5bc3",
+          "value": 150,
+          "timestamp": "2026-01-23T18:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "11b78c27-b365-458b-bf5e-100e528da343",
           "value": 154,
           "timestamp": "2026-01-23T18:51:39.577000",
@@ -2764,6 +3118,13 @@
           "id": "43702f02-14c6-4bca-b82c-43b980e4d6c6",
           "value": 164,
           "timestamp": "2026-01-23T18:55:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6b78c624-2103-4cc5-b18f-2a3c32a365d8",
+          "value": 144,
+          "timestamp": "2026-01-23T18:55:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2803,6 +3164,13 @@
           "source": "mock"
         },
         {
+          "id": "38b390be-9f9c-4689-92e8-7b0c9aee6ee8",
+          "value": 136,
+          "timestamp": "2026-01-23T19:00:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "d380adfc-5c3c-42a4-9993-1227c03ea3a2",
           "value": 138,
           "timestamp": "2026-01-23T19:01:39.577000",
@@ -2834,6 +3202,13 @@
           "id": "aaf282f4-09e7-4b83-99a7-b98a4ea2570d",
           "value": 159,
           "timestamp": "2026-01-23T19:05:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "427389be-2139-43a4-a7a2-c6e02b4c341c",
+          "value": 137,
+          "timestamp": "2026-01-23T19:05:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2873,6 +3248,13 @@
           "source": "mock"
         },
         {
+          "id": "62ed6a7d-2351-463b-a365-481b13f8a971",
+          "value": 132,
+          "timestamp": "2026-01-23T19:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "5fa1d2c7-566e-4d32-83f5-f075b311d29b",
           "value": 139,
           "timestamp": "2026-01-23T19:11:39.577000",
@@ -2908,6 +3290,13 @@
           "source": "mock"
         },
         {
+          "id": "f0e2ff4a-f91f-4f5e-9688-414f717c4a1c",
+          "value": 124,
+          "timestamp": "2026-01-23T19:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "1cde225f-ce65-4f64-ace1-e8b06027c0ae",
           "value": 140,
           "timestamp": "2026-01-23T19:16:39.577000",
@@ -2939,6 +3328,13 @@
           "id": "42b8c296-41b6-4737-89df-71d6476e49d9",
           "value": 154,
           "timestamp": "2026-01-23T19:20:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "78d37174-c63a-419b-8fe7-bda4c8c5929f",
+          "value": 140,
+          "timestamp": "2026-01-23T19:20:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -2978,6 +3374,13 @@
           "source": "mock"
         },
         {
+          "id": "588f017c-5032-401c-98e3-715e2340ffd6",
+          "value": 164,
+          "timestamp": "2026-01-23T19:25:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "9fc3b1cf-7523-416f-a327-85ec298e3b20",
           "value": 137,
           "timestamp": "2026-01-23T19:26:39.577000",
@@ -3013,6 +3416,13 @@
           "source": "mock"
         },
         {
+          "id": "2ac342af-ab67-4434-9379-1f29152e67df",
+          "value": 158,
+          "timestamp": "2026-01-23T19:30:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "8abf1d82-befc-4f8e-a0f2-33a13e14b1fa",
           "value": 139,
           "timestamp": "2026-01-23T19:31:39.577000",
@@ -3044,6 +3454,13 @@
           "id": "6536338f-74d5-4b6b-8ed0-0062b391669e",
           "value": 150,
           "timestamp": "2026-01-23T19:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "422cd942-1fba-4ba4-8d84-3d2d96e40cbf",
+          "value": 140,
+          "timestamp": "2026-01-23T19:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3083,6 +3500,13 @@
           "source": "mock"
         },
         {
+          "id": "33279efa-6767-461e-9216-f8fc78e4a34c",
+          "value": 146,
+          "timestamp": "2026-01-23T19:40:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "ab615af6-6447-4674-8ce1-89875e85add5",
           "value": 134,
           "timestamp": "2026-01-23T19:41:39.577000",
@@ -3114,6 +3538,13 @@
           "id": "0e061e47-e7b0-4f0a-8e0a-0408d413e136",
           "value": 134,
           "timestamp": "2026-01-23T19:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f4c19068-ba41-44a4-9493-7767775f5db2",
+          "value": 114,
+          "timestamp": "2026-01-23T19:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3153,6 +3584,13 @@
           "source": "mock"
         },
         {
+          "id": "15f9aa0c-42c0-4dde-80c4-8dfa56cdff43",
+          "value": 132,
+          "timestamp": "2026-01-23T19:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "f1e39769-4e58-4ac3-b440-6535486b91fe",
           "value": 158,
           "timestamp": "2026-01-23T19:51:39.577000",
@@ -3188,6 +3626,13 @@
           "source": "mock"
         },
         {
+          "id": "d10caab0-b67d-443a-ad5d-cc36b5bb37e0",
+          "value": 156,
+          "timestamp": "2026-01-23T19:55:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "0b0e00bb-bac5-4afd-b96c-a5ace0506429",
           "value": 140,
           "timestamp": "2026-01-23T19:56:39.577000",
@@ -3219,6 +3664,13 @@
           "id": "c761f750-1501-4f0d-8238-9963dcdccb05",
           "value": 165,
           "timestamp": "2026-01-23T20:00:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "66dcd4d8-d2e9-4e60-b891-b17f701b154f",
+          "value": 149,
+          "timestamp": "2026-01-23T20:00:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3258,6 +3710,13 @@
           "source": "mock"
         },
         {
+          "id": "1e1264e1-fea4-4861-b990-2834300d655f",
+          "value": 130,
+          "timestamp": "2026-01-23T20:05:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "bdd94e01-1911-49a8-a9df-9a7a303e7c4a",
           "value": 144,
           "timestamp": "2026-01-23T20:06:39.577000",
@@ -3289,6 +3748,13 @@
           "id": "c3f55ff7-21d9-45f1-b97d-b99475c10e68",
           "value": 139,
           "timestamp": "2026-01-23T20:10:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "42800959-16fd-475c-953a-ac0cb1faaa2b",
+          "value": 134,
+          "timestamp": "2026-01-23T20:10:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3328,6 +3794,13 @@
           "source": "mock"
         },
         {
+          "id": "558e6aae-0667-4af6-87ba-f303756ce648",
+          "value": 138,
+          "timestamp": "2026-01-23T20:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "c7c6c42b-1bd2-44d3-b0cc-8a6b9e88777c",
           "value": 146,
           "timestamp": "2026-01-23T20:16:39.577000",
@@ -3363,6 +3836,13 @@
           "source": "mock"
         },
         {
+          "id": "2a216587-aa84-4b96-8c0b-601ac7709209",
+          "value": 159,
+          "timestamp": "2026-01-23T20:20:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "1e59709c-a90a-4936-8d87-e4b908a4612b",
           "value": 122,
           "timestamp": "2026-01-23T20:22:18.884000",
@@ -3387,6 +3867,13 @@
           "id": "6bbc89c1-7289-4588-ac36-2b5c15863d4d",
           "value": 135,
           "timestamp": "2026-01-23T20:25:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1e8fb031-ab04-44e1-a269-1fb948806d0f",
+          "value": 127,
+          "timestamp": "2026-01-23T20:25:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3419,6 +3906,13 @@
           "source": "mock"
         },
         {
+          "id": "58b58dd7-b019-47dd-a346-d7c3fa5b4714",
+          "value": 161,
+          "timestamp": "2026-01-23T20:30:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "4bae9904-1b8a-41c6-87e2-86df64406a29",
           "value": 142,
           "timestamp": "2026-01-23T20:32:18.884000",
@@ -3443,6 +3937,13 @@
           "id": "3d528764-5ca5-4d9c-863e-ce74ff08ec54",
           "value": 166,
           "timestamp": "2026-01-23T20:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "328294f4-b4f3-4307-8a59-e76eee82d86e",
+          "value": 128,
+          "timestamp": "2026-01-23T20:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3475,6 +3976,13 @@
           "source": "mock"
         },
         {
+          "id": "e1831ba8-ebb2-4fd0-9d25-656826583f6f",
+          "value": 136,
+          "timestamp": "2026-01-23T20:40:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "c824b19d-3c4c-45ad-a174-f98e4047428d",
           "value": 149,
           "timestamp": "2026-01-23T20:42:18.884000",
@@ -3499,6 +4007,13 @@
           "id": "cdefc8f3-854c-493a-86d2-56f43d9b9811",
           "value": 147,
           "timestamp": "2026-01-23T20:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "375b3f75-c76e-48e6-b826-8c1b3b14c90f",
+          "value": 157,
+          "timestamp": "2026-01-23T20:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3531,6 +4046,13 @@
           "source": "mock"
         },
         {
+          "id": "0b5c77d5-3f47-4f84-ae78-fe61148898ef",
+          "value": 141,
+          "timestamp": "2026-01-23T20:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "ebb04904-1594-41a6-a8ae-229c90951b39",
           "value": 123,
           "timestamp": "2026-01-23T20:52:18.884000",
@@ -3555,6 +4077,13 @@
           "id": "3bebfcfa-df91-4c72-b374-ca207714abef",
           "value": 142,
           "timestamp": "2026-01-23T20:55:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1f9fe44f-d1f1-45a2-96a8-6f5a0ff5c859",
+          "value": 141,
+          "timestamp": "2026-01-23T20:55:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3587,6 +4116,13 @@
           "source": "mock"
         },
         {
+          "id": "8624b219-8a44-48bd-86db-3493501ac26c",
+          "value": 102,
+          "timestamp": "2026-01-23T21:00:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "39c3e8f8-c339-46ac-9160-b6de2ee079c2",
           "value": 85,
           "timestamp": "2026-01-23T21:02:18.884000",
@@ -3611,6 +4147,13 @@
           "id": "73c092e9-557a-44cd-8a38-d77c17c48136",
           "value": 107,
           "timestamp": "2026-01-23T21:05:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "75f47884-e6cb-474e-aa0d-182ab307f859",
+          "value": 113,
+          "timestamp": "2026-01-23T21:05:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3643,6 +4186,13 @@
           "source": "mock"
         },
         {
+          "id": "150aef2a-c9bc-4286-bc35-5a5f6422e222",
+          "value": 104,
+          "timestamp": "2026-01-23T21:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "8206582a-a8a5-46d2-aec3-5ffa07a40280",
           "value": 87,
           "timestamp": "2026-01-23T21:12:18.884000",
@@ -3671,6 +4221,13 @@
           "source": "mock"
         },
         {
+          "id": "ac0f82a8-16a1-43ae-bc16-d5ffb9164c70",
+          "value": 85,
+          "timestamp": "2026-01-23T21:15:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "399b774e-14d0-48f1-868d-e343cff8540d",
           "value": 91,
           "timestamp": "2026-01-23T21:17:18.884000",
@@ -3695,6 +4252,13 @@
           "id": "e6b8bfbd-854f-4c05-b015-0a6a132299c2",
           "value": 105,
           "timestamp": "2026-01-23T21:20:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "86887e82-5256-4ddc-9ed8-c86bb13fcd01",
+          "value": 98,
+          "timestamp": "2026-01-23T21:20:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3727,6 +4291,13 @@
           "source": "mock"
         },
         {
+          "id": "94b6be11-defe-4c6f-ba84-623472f10129",
+          "value": 115,
+          "timestamp": "2026-01-23T21:25:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "c905ebf2-83ee-4d74-b9bc-8b3986ac866e",
           "value": 91,
           "timestamp": "2026-01-23T21:27:18.884000",
@@ -3755,6 +4326,13 @@
           "source": "mock"
         },
         {
+          "id": "d86f7b47-c6ae-4d98-af2b-4decc2e6b413",
+          "value": 104,
+          "timestamp": "2026-01-23T21:30:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "10cbef6e-ca58-40af-9582-89abda171bb1",
           "value": 113,
           "timestamp": "2026-01-23T21:32:18.884000",
@@ -3779,6 +4357,13 @@
           "id": "c14c4c17-b8c2-4882-9569-e8643dd7af9f",
           "value": 104,
           "timestamp": "2026-01-23T21:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d6556599-1256-4408-a24e-eda2f79ceb57",
+          "value": 112,
+          "timestamp": "2026-01-23T21:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3811,6 +4396,13 @@
           "source": "mock"
         },
         {
+          "id": "1c421af0-f7e4-42a4-b2dd-52adf423ea28",
+          "value": 99,
+          "timestamp": "2026-01-23T21:40:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "a3e4b242-3131-4810-b112-f0905476e922",
           "value": 115,
           "timestamp": "2026-01-23T21:42:18.884000",
@@ -3836,6 +4428,13 @@
           "value": 90,
           "timestamp": "2026-01-23T21:45:30.498000",
           "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "5a05ccf4-f95a-4552-8c27-851bd1bc23ad",
+          "value": 105,
+          "timestamp": "2026-01-23T21:45:56.773000",
+          "trend": "stable",
           "source": "mock"
         },
         {
@@ -3867,6 +4466,13 @@
           "source": "mock"
         },
         {
+          "id": "4b48dcf7-3f93-4968-bcee-83baba0ffab6",
+          "value": 104,
+          "timestamp": "2026-01-23T21:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "fd0f1277-39d0-4532-856a-f63e91455adf",
           "value": 96,
           "timestamp": "2026-01-23T21:52:18.884000",
@@ -3891,6 +4497,13 @@
           "id": "68bff466-aa2e-49f0-bc9d-e844d011e214",
           "value": 87,
           "timestamp": "2026-01-23T21:55:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a1bccc80-198d-4745-b737-bde0688b36c8",
+          "value": 100,
+          "timestamp": "2026-01-23T21:55:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -3923,6 +4536,13 @@
           "source": "mock"
         },
         {
+          "id": "f4e90a34-a438-473a-8c48-5b2d45e805c9",
+          "value": 85,
+          "timestamp": "2026-01-23T22:00:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "0de9a55d-0063-43b3-bd41-0de053da2f4c",
           "value": 85,
           "timestamp": "2026-01-23T22:02:18.884000",
@@ -3947,6 +4567,13 @@
           "id": "2a6f87e7-5126-4722-87b0-f45cd002cc41",
           "value": 97,
           "timestamp": "2026-01-23T22:05:30.498000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "3dec5f72-8f23-4e82-91a2-51d06dc7d1f5",
+          "value": 100,
+          "timestamp": "2026-01-23T22:05:56.773000",
           "trend": "rising",
           "source": "mock"
         },
@@ -3979,6 +4606,13 @@
           "source": "mock"
         },
         {
+          "id": "3ac95a51-ef51-4ade-ab31-8db3b26f874d",
+          "value": 100,
+          "timestamp": "2026-01-23T22:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "d8703631-fa50-49e4-af65-2e0a5b69198a",
           "value": 106,
           "timestamp": "2026-01-23T22:12:18.884000",
@@ -4003,6 +4637,13 @@
           "id": "eaf730c7-7ee7-4553-b925-9ed054103ddb",
           "value": 90,
           "timestamp": "2026-01-23T22:15:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3c2d6b04-97f2-485a-a6fe-82261180cf14",
+          "value": 113,
+          "timestamp": "2026-01-23T22:15:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4035,6 +4676,13 @@
           "source": "mock"
         },
         {
+          "id": "ae7d5ab4-a25f-461a-a6c2-d200848591a4",
+          "value": 105,
+          "timestamp": "2026-01-23T22:20:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "893fb6f4-2adc-4eb1-b775-3ea09f3f73d7",
           "value": 104,
           "timestamp": "2026-01-23T22:22:18.884000",
@@ -4059,6 +4707,13 @@
           "id": "e78c82fd-a40e-43d7-b065-3964ca68a5c9",
           "value": 86,
           "timestamp": "2026-01-23T22:25:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "effe5a41-e826-4798-99b2-6973e245bc30",
+          "value": 100,
+          "timestamp": "2026-01-23T22:25:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4091,6 +4746,13 @@
           "source": "mock"
         },
         {
+          "id": "ac18274e-04e1-4f06-aa8c-e9dfd1eb7fa7",
+          "value": 109,
+          "timestamp": "2026-01-23T22:30:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "57d899f9-1d18-44d5-8a36-cacbf03ac522",
           "value": 89,
           "timestamp": "2026-01-23T22:32:18.884000",
@@ -4115,6 +4777,13 @@
           "id": "fdebbb02-7e06-4eeb-9c86-8e5dc09153fb",
           "value": 96,
           "timestamp": "2026-01-23T22:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7a9537ef-6b42-4458-8531-72246f8bd27d",
+          "value": 91,
+          "timestamp": "2026-01-23T22:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4147,6 +4816,13 @@
           "source": "mock"
         },
         {
+          "id": "54223f4b-4ae5-40bc-90c8-34c59f72fc57",
+          "value": 97,
+          "timestamp": "2026-01-23T22:40:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "cf05edbb-278d-4362-ad3e-902955f34bed",
           "value": 107,
           "timestamp": "2026-01-23T22:42:18.884000",
@@ -4171,6 +4847,13 @@
           "id": "7d960bac-21ac-4487-ba4c-0430fd078feb",
           "value": 110,
           "timestamp": "2026-01-23T22:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "842ddea4-b9e0-43a1-8756-5652ff75e43e",
+          "value": 90,
+          "timestamp": "2026-01-23T22:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4203,6 +4886,13 @@
           "source": "mock"
         },
         {
+          "id": "04ccefa7-b45f-4aea-abcf-8ab44143c720",
+          "value": 100,
+          "timestamp": "2026-01-23T22:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "cb4380a7-bbd3-4574-bee7-75429a76506f",
           "value": 88,
           "timestamp": "2026-01-23T22:52:18.884000",
@@ -4227,6 +4917,13 @@
           "id": "dc328e45-0c7b-4b01-84d2-d8e7cbd51654",
           "value": 92,
           "timestamp": "2026-01-23T22:55:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "54d4dbdb-53b8-495e-be69-bb68d916f7fe",
+          "value": 87,
+          "timestamp": "2026-01-23T22:55:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4259,6 +4956,13 @@
           "source": "mock"
         },
         {
+          "id": "aed64f43-ca3f-4d70-935a-a8f5de5ec2ce",
+          "value": 87,
+          "timestamp": "2026-01-23T23:00:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "adeae822-0c69-4c6f-903d-3f58d0b81b06",
           "value": 112,
           "timestamp": "2026-01-23T23:02:18.884000",
@@ -4283,6 +4987,13 @@
           "id": "bff93827-beb2-4dae-a162-303ec4092647",
           "value": 108,
           "timestamp": "2026-01-23T23:05:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0b3975a4-3f8e-456f-a685-d80d84906f8d",
+          "value": 99,
+          "timestamp": "2026-01-23T23:05:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4315,6 +5026,13 @@
           "source": "mock"
         },
         {
+          "id": "da452b58-ae71-49be-8110-ad46f9d6f7df",
+          "value": 112,
+          "timestamp": "2026-01-23T23:10:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "3b6aba6b-c557-432e-8aec-0bc7dce97379",
           "value": 89,
           "timestamp": "2026-01-23T23:12:18.884000",
@@ -4339,6 +5057,13 @@
           "id": "dc552db1-a3e5-4768-afb0-2b87cb02186f",
           "value": 107,
           "timestamp": "2026-01-23T23:15:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8c11b252-064b-47bb-8380-d8bc46466888",
+          "value": 87,
+          "timestamp": "2026-01-23T23:15:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4371,6 +5096,13 @@
           "source": "mock"
         },
         {
+          "id": "9c5e47ae-c83d-4cd0-985f-26e6d5d2499f",
+          "value": 98,
+          "timestamp": "2026-01-23T23:20:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "a46b3003-ff45-44e5-aa22-41a1192ebdde",
           "value": 107,
           "timestamp": "2026-01-23T23:22:18.884000",
@@ -4395,6 +5127,13 @@
           "id": "dfeed576-df7b-464e-b208-30f3c3a2f22e",
           "value": 100,
           "timestamp": "2026-01-23T23:25:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "17a23c0b-1254-4352-8e69-d27b1e9b13c6",
+          "value": 87,
+          "timestamp": "2026-01-23T23:25:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4427,6 +5166,13 @@
           "source": "mock"
         },
         {
+          "id": "53d6baec-b417-4d15-a1d7-d7f7368543c2",
+          "value": 105,
+          "timestamp": "2026-01-23T23:30:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "32117491-1099-46f6-bfc5-f74acda7df56",
           "value": 86,
           "timestamp": "2026-01-23T23:32:18.884000",
@@ -4451,6 +5197,13 @@
           "id": "ce65fa56-1c7d-478a-8103-2f6a27f978de",
           "value": 90,
           "timestamp": "2026-01-23T23:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3744dae6-4f87-4781-96b2-1246f5547eeb",
+          "value": 110,
+          "timestamp": "2026-01-23T23:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4483,6 +5236,13 @@
           "source": "mock"
         },
         {
+          "id": "277fe3c5-11cd-4560-8f31-f7261db473d4",
+          "value": 113,
+          "timestamp": "2026-01-23T23:40:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "f9654c92-8d09-41b1-a658-f201a307da90",
           "value": 115,
           "timestamp": "2026-01-23T23:42:18.884000",
@@ -4507,6 +5267,13 @@
           "id": "8de33238-0aa8-4088-bf07-a88f32aa0684",
           "value": 105,
           "timestamp": "2026-01-23T23:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "55ebdb5b-f869-4873-800f-8c7addffd84b",
+          "value": 86,
+          "timestamp": "2026-01-23T23:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4539,6 +5306,13 @@
           "source": "mock"
         },
         {
+          "id": "9ac68d75-c1d1-4bf7-8356-19f4a2a98980",
+          "value": 114,
+          "timestamp": "2026-01-23T23:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "eb368b70-a309-4482-9ca3-2b3e1a0e0b18",
           "value": 92,
           "timestamp": "2026-01-23T23:52:18.884000",
@@ -4563,6 +5337,13 @@
           "id": "2655cccc-98ba-4834-b752-dd984bc22687",
           "value": 93,
           "timestamp": "2026-01-23T23:55:30.498000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "a4bd6226-d8da-4d03-b1df-13ed46bc5927",
+          "value": 92,
+          "timestamp": "2026-01-23T23:55:56.773000",
           "trend": "falling",
           "source": "mock"
         },
@@ -4595,6 +5376,13 @@
           "source": "mock"
         },
         {
+          "id": "93d8a877-8900-4b9a-ad14-1543ac284ab5",
+          "value": 99,
+          "timestamp": "2026-01-24T00:00:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "edd53191-68ea-473c-acdf-4ec489ce728b",
           "value": 97,
           "timestamp": "2026-01-24T00:02:18.884000",
@@ -4619,6 +5407,13 @@
           "id": "ee3fbb1b-7c59-4bbb-9d2e-15e73776f93f",
           "value": 86,
           "timestamp": "2026-01-24T00:05:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6576dc75-8377-4675-80ea-2b03198acbfa",
+          "value": 92,
+          "timestamp": "2026-01-24T00:05:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4651,6 +5446,13 @@
           "source": "mock"
         },
         {
+          "id": "dd632755-3420-4cef-a24a-de5a6ced9751",
+          "value": 103,
+          "timestamp": "2026-01-24T00:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "1730ef2e-7e4d-4f09-a7fb-00aaeaccb419",
           "value": 95,
           "timestamp": "2026-01-24T00:12:18.884000",
@@ -4679,6 +5481,13 @@
           "source": "mock"
         },
         {
+          "id": "473b1f1f-b208-491c-8405-7b72cd4a04bf",
+          "value": 108,
+          "timestamp": "2026-01-24T00:15:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "814c87b0-f5b3-400e-948e-724944877e2d",
           "value": 86,
           "timestamp": "2026-01-24T00:17:18.884000",
@@ -4703,6 +5512,13 @@
           "id": "3cae302f-3ad4-4711-9e30-af35ad92f20a",
           "value": 111,
           "timestamp": "2026-01-24T00:20:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a36cd8a0-a154-47e4-80a4-8b6cd6cac4cd",
+          "value": 93,
+          "timestamp": "2026-01-24T00:20:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4735,6 +5551,13 @@
           "source": "mock"
         },
         {
+          "id": "30fdcf2a-7f75-4da7-916b-e807e5bc019e",
+          "value": 102,
+          "timestamp": "2026-01-24T00:25:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "caf2ddd4-0b3c-4a38-a8af-dd36978e94f8",
           "value": 95,
           "timestamp": "2026-01-24T00:27:18.884000",
@@ -4759,6 +5582,13 @@
           "id": "cb4e17e5-abd0-4dd4-87cb-207b56a481d1",
           "value": 111,
           "timestamp": "2026-01-24T00:30:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3be07452-53b1-4294-a2c1-9c386514b5ae",
+          "value": 103,
+          "timestamp": "2026-01-24T00:30:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4791,6 +5621,13 @@
           "source": "mock"
         },
         {
+          "id": "cd607436-85a6-4ed9-baea-e26015824ac2",
+          "value": 111,
+          "timestamp": "2026-01-24T00:35:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "cae6a024-eb9f-4e66-958b-554f422ed6b4",
           "value": 94,
           "timestamp": "2026-01-24T00:37:18.884000",
@@ -4815,6 +5652,13 @@
           "id": "fa5ad039-92e7-42fe-a8d6-5d73409a6429",
           "value": 87,
           "timestamp": "2026-01-24T00:40:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8af27bbc-b6c3-44c1-bcfe-fb4ad3cf2db1",
+          "value": 115,
+          "timestamp": "2026-01-24T00:40:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4847,6 +5691,13 @@
           "source": "mock"
         },
         {
+          "id": "9ff67414-d662-482b-9d58-96e9a1028d76",
+          "value": 95,
+          "timestamp": "2026-01-24T00:45:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "2ccb85e4-73a5-49f2-996a-b8ccd82d275e",
           "value": 100,
           "timestamp": "2026-01-24T00:47:18.884000",
@@ -4871,6 +5722,13 @@
           "id": "b8c9f958-c0ab-4e13-b69b-b22db20724a8",
           "value": 93,
           "timestamp": "2026-01-24T00:50:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d3469f48-d2ab-4467-8e2c-1df7ff3ab193",
+          "value": 100,
+          "timestamp": "2026-01-24T00:50:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4903,6 +5761,13 @@
           "source": "mock"
         },
         {
+          "id": "67c2a9fb-7ad4-47e6-90de-08fffa9cbe62",
+          "value": 95,
+          "timestamp": "2026-01-24T00:55:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "afd214af-80a9-4577-9bf0-3fc24185ffcb",
           "value": 97,
           "timestamp": "2026-01-24T00:57:18.884000",
@@ -4927,6 +5792,13 @@
           "id": "b267919e-003a-4d75-8d3c-5c9bfffcdb6d",
           "value": 86,
           "timestamp": "2026-01-24T01:00:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e4a3611e-feb3-4a72-8745-af62c0a4f9a6",
+          "value": 94,
+          "timestamp": "2026-01-24T01:00:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -4959,6 +5831,13 @@
           "source": "mock"
         },
         {
+          "id": "c3aae23c-49e1-45f3-9238-8e8f71b1b334",
+          "value": 111,
+          "timestamp": "2026-01-24T01:05:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "0d9a536d-5c5a-4ee5-a743-7b6d96164b62",
           "value": 92,
           "timestamp": "2026-01-24T01:07:18.884000",
@@ -4984,6 +5863,13 @@
           "value": 103,
           "timestamp": "2026-01-24T01:10:30.498000",
           "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d4ed6b5c-1f9b-4312-98bb-6e56c81791ea",
+          "value": 109,
+          "timestamp": "2026-01-24T01:10:56.773000",
+          "trend": "rising",
           "source": "mock"
         },
         {
@@ -5015,6 +5901,13 @@
           "source": "mock"
         },
         {
+          "id": "bee14c3b-99a8-459a-b9e1-b0ac4f4f2263",
+          "value": 96,
+          "timestamp": "2026-01-24T01:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "0f1249a4-9a03-475e-884e-978ed595cb85",
           "value": 111,
           "timestamp": "2026-01-24T01:17:18.884000",
@@ -5043,6 +5936,13 @@
           "source": "mock"
         },
         {
+          "id": "984259c4-6644-4eba-bd92-478d3a0583b0",
+          "value": 86,
+          "timestamp": "2026-01-24T01:20:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "74f41468-29ad-4333-9d9e-bd51635584b7",
           "value": 107,
           "timestamp": "2026-01-24T01:22:18.884000",
@@ -5067,6 +5967,13 @@
           "id": "cd614b14-1f82-4a9a-97b0-8b619715f52b",
           "value": 112,
           "timestamp": "2026-01-24T01:25:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "63cbea90-c083-4489-b9bb-5bb40b8671e8",
+          "value": 89,
+          "timestamp": "2026-01-24T01:25:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5099,6 +6006,13 @@
           "source": "mock"
         },
         {
+          "id": "1e6c1b81-cf43-4bf2-aca7-7c607811534b",
+          "value": 91,
+          "timestamp": "2026-01-24T01:30:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "5bf7a6ea-3054-4516-9213-cdf9a9339e28",
           "value": 110,
           "timestamp": "2026-01-24T01:32:18.884000",
@@ -5124,6 +6038,13 @@
           "value": 86,
           "timestamp": "2026-01-24T01:35:30.498000",
           "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "285c0895-d7f1-47a3-b833-b55f81cf710f",
+          "value": 115,
+          "timestamp": "2026-01-24T01:35:56.773000",
+          "trend": "stable",
           "source": "mock"
         },
         {
@@ -5155,6 +6076,13 @@
           "source": "mock"
         },
         {
+          "id": "43db2f45-20fa-422d-8935-10a8f571fe5d",
+          "value": 105,
+          "timestamp": "2026-01-24T01:40:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "133a0a42-0265-4b0a-b9c5-42fa542ee4c8",
           "value": 107,
           "timestamp": "2026-01-24T01:42:18.884000",
@@ -5179,6 +6107,13 @@
           "id": "79effec2-e643-4f1e-ae04-b83ec10b8a81",
           "value": 91,
           "timestamp": "2026-01-24T01:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5c1ebe65-8c40-4334-8849-43a93584190e",
+          "value": 91,
+          "timestamp": "2026-01-24T01:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5211,6 +6146,13 @@
           "source": "mock"
         },
         {
+          "id": "56720cf7-0136-4749-bf46-a1f735d1771b",
+          "value": 95,
+          "timestamp": "2026-01-24T01:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "1dd7bfff-dce8-4f4a-ae79-ba77e43e7520",
           "value": 106,
           "timestamp": "2026-01-24T01:52:18.884000",
@@ -5235,6 +6177,13 @@
           "id": "0ce5c14f-1a61-485d-a43e-28c9e98c127a",
           "value": 112,
           "timestamp": "2026-01-24T01:55:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0ef7e57c-6e94-4f33-a149-b906b384e302",
+          "value": 89,
+          "timestamp": "2026-01-24T01:55:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5267,6 +6216,13 @@
           "source": "mock"
         },
         {
+          "id": "d8bde2e6-32e4-4edd-ae20-e3504d0bcb53",
+          "value": 105,
+          "timestamp": "2026-01-24T02:00:56.773000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
           "id": "c94f66d9-5fe0-455f-ba4c-1221ea5af9eb",
           "value": 107,
           "timestamp": "2026-01-24T02:02:18.884000",
@@ -5291,6 +6247,13 @@
           "id": "712a82d5-cd4f-4fad-a980-1d9c731cbeac",
           "value": 114,
           "timestamp": "2026-01-24T02:05:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b2849736-596e-45e3-bbff-60385e3cfe6b",
+          "value": 87,
+          "timestamp": "2026-01-24T02:05:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5323,6 +6286,13 @@
           "source": "mock"
         },
         {
+          "id": "45c81579-1bde-4918-a154-9f1c16813d1d",
+          "value": 93,
+          "timestamp": "2026-01-24T02:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "9f18fef6-877f-49be-b388-9b0e11622755",
           "value": 112,
           "timestamp": "2026-01-24T02:12:18.884000",
@@ -5351,6 +6321,13 @@
           "source": "mock"
         },
         {
+          "id": "7124559d-8b6e-4b11-ab9b-f0fa871964d4",
+          "value": 86,
+          "timestamp": "2026-01-24T02:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "f5063ec4-3d9e-4a4a-8ce1-deaee1f2478f",
           "value": 110,
           "timestamp": "2026-01-24T02:17:18.884000",
@@ -5375,6 +6352,13 @@
           "id": "bc362873-f82c-494e-be33-7e707bfcfb89",
           "value": 113,
           "timestamp": "2026-01-24T02:20:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "14644adc-c8ac-4f18-8f4e-5f0b584c5206",
+          "value": 109,
+          "timestamp": "2026-01-24T02:20:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5407,6 +6391,13 @@
           "source": "mock"
         },
         {
+          "id": "a158ebd4-5eb3-438f-b72c-414a454c2839",
+          "value": 99,
+          "timestamp": "2026-01-24T02:25:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "8cde7ea2-3242-4b00-9df9-64a2b0c91b3f",
           "value": 106,
           "timestamp": "2026-01-24T02:27:18.884000",
@@ -5431,6 +6422,13 @@
           "id": "e542e1db-0654-438a-9e1d-ffda5bfe8e33",
           "value": 87,
           "timestamp": "2026-01-24T02:30:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "10b1d76a-ae52-4be9-b634-6b237767fe86",
+          "value": 94,
+          "timestamp": "2026-01-24T02:30:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5463,6 +6461,13 @@
           "source": "mock"
         },
         {
+          "id": "379e27e5-7005-4c72-bc02-1a6f6c0c32e0",
+          "value": 103,
+          "timestamp": "2026-01-24T02:35:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "83ed2188-77dd-4a34-829e-1395a8b39e78",
           "value": 90,
           "timestamp": "2026-01-24T02:37:18.884000",
@@ -5487,6 +6492,13 @@
           "id": "d1e41056-6c2b-47af-b294-cd3189431cd5",
           "value": 110,
           "timestamp": "2026-01-24T02:40:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3668a788-cbc8-46bf-9c95-91cf2eac153d",
+          "value": 95,
+          "timestamp": "2026-01-24T02:40:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5519,6 +6531,13 @@
           "source": "mock"
         },
         {
+          "id": "c3f31196-0241-4ffb-b32c-f5e058733500",
+          "value": 89,
+          "timestamp": "2026-01-24T02:45:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "c1e5768a-9411-4368-bd52-0c232943c5fc",
           "value": 92,
           "timestamp": "2026-01-24T02:47:18.884000",
@@ -5543,6 +6562,13 @@
           "id": "d8abfda5-3c70-4693-986f-bb75648b27b7",
           "value": 115,
           "timestamp": "2026-01-24T02:50:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1f617960-7389-4416-bca3-cc666299ba7d",
+          "value": 98,
+          "timestamp": "2026-01-24T02:50:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5575,6 +6601,13 @@
           "source": "mock"
         },
         {
+          "id": "9b6708ed-b5f3-4610-a1ba-6d59ddf251cc",
+          "value": 86,
+          "timestamp": "2026-01-24T02:55:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "1903ee54-028d-432d-a30d-5d33fd2c565f",
           "value": 102,
           "timestamp": "2026-01-24T02:57:18.884000",
@@ -5599,6 +6632,13 @@
           "id": "835f5e39-bf0d-4beb-9a90-818ec4fa530c",
           "value": 95,
           "timestamp": "2026-01-24T03:00:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "65f193a3-5b4a-41d6-a341-e64bd5c2be12",
+          "value": 95,
+          "timestamp": "2026-01-24T03:00:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5631,6 +6671,13 @@
           "source": "mock"
         },
         {
+          "id": "4dc6bc5d-624e-401e-9155-e36950a591e0",
+          "value": 99,
+          "timestamp": "2026-01-24T03:05:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "c816b538-7e8b-4c8d-90c6-9a56adc6dd10",
           "value": 103,
           "timestamp": "2026-01-24T03:07:18.884000",
@@ -5655,6 +6702,13 @@
           "id": "434e4b5d-5461-4f07-987d-501494c2358c",
           "value": 88,
           "timestamp": "2026-01-24T03:10:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a4ddf67b-6c8d-4ba3-9427-ed1051106593",
+          "value": 100,
+          "timestamp": "2026-01-24T03:10:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5687,6 +6741,13 @@
           "source": "mock"
         },
         {
+          "id": "4756aed1-aa53-49b1-bb51-fbdd0a1136d1",
+          "value": 102,
+          "timestamp": "2026-01-24T03:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "a4ef4fed-5385-46e8-aa85-6394f00887f1",
           "value": 110,
           "timestamp": "2026-01-24T03:17:18.884000",
@@ -5711,6 +6772,13 @@
           "id": "d49deb51-0dbd-4b45-b179-232af2b4708f",
           "value": 111,
           "timestamp": "2026-01-24T03:20:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "db781666-d978-4c7e-9474-60d7bf89f177",
+          "value": 87,
+          "timestamp": "2026-01-24T03:20:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5743,6 +6811,13 @@
           "source": "mock"
         },
         {
+          "id": "1db52352-6693-40aa-a9f5-bf94812fb303",
+          "value": 90,
+          "timestamp": "2026-01-24T03:25:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "4118a9ca-ec0b-4e8b-99fc-fd03230af098",
           "value": 108,
           "timestamp": "2026-01-24T03:27:18.884000",
@@ -5771,6 +6846,13 @@
           "source": "mock"
         },
         {
+          "id": "bf44cdbf-7ccd-4b05-a7b4-105caf4cbfd0",
+          "value": 92,
+          "timestamp": "2026-01-24T03:30:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "809de0b4-e142-4e0e-b1a9-d08f21aa7a72",
           "value": 98,
           "timestamp": "2026-01-24T03:32:18.884000",
@@ -5795,6 +6877,13 @@
           "id": "f93ac9d1-5110-4e84-a978-66c00ea28789",
           "value": 109,
           "timestamp": "2026-01-24T03:35:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e76329bd-cd87-482e-ba58-e374854c9cb2",
+          "value": 110,
+          "timestamp": "2026-01-24T03:35:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5827,6 +6916,13 @@
           "source": "mock"
         },
         {
+          "id": "34987706-d47b-47fa-abbb-10b6f3211983",
+          "value": 112,
+          "timestamp": "2026-01-24T03:40:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "1d032c60-09f4-4f93-b129-0cdf67a472f3",
           "value": 99,
           "timestamp": "2026-01-24T03:42:18.884000",
@@ -5855,6 +6951,13 @@
           "source": "mock"
         },
         {
+          "id": "eae1e015-5b35-47ce-8452-84fe29e509e7",
+          "value": 93,
+          "timestamp": "2026-01-24T03:45:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "8948c34c-5e46-4287-9f17-9fd49c8acd03",
           "value": 88,
           "timestamp": "2026-01-24T03:47:18.884000",
@@ -5879,6 +6982,13 @@
           "id": "20b14910-3209-41cb-80ee-211a1d4835cc",
           "value": 113,
           "timestamp": "2026-01-24T03:50:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d2e59a5e-d270-40bd-8ffd-74b33ed1db75",
+          "value": 90,
+          "timestamp": "2026-01-24T03:50:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5911,6 +7021,13 @@
           "source": "mock"
         },
         {
+          "id": "f4101123-8309-414e-89b1-7729b9a48781",
+          "value": 85,
+          "timestamp": "2026-01-24T03:55:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "4d2ee691-5618-489f-8127-026950a2d007",
           "value": 90,
           "timestamp": "2026-01-24T03:57:18.884000",
@@ -5939,6 +7056,13 @@
           "source": "mock"
         },
         {
+          "id": "1d4936a3-0d69-474e-bc75-550f5011882e",
+          "value": 86,
+          "timestamp": "2026-01-24T04:00:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "2de25aae-d5f4-4231-9432-32608cd34283",
           "value": 96,
           "timestamp": "2026-01-24T04:02:18.884000",
@@ -5963,6 +7087,13 @@
           "id": "35eca315-b06f-4290-b3c3-afa0b74c0f82",
           "value": 99,
           "timestamp": "2026-01-24T04:05:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b8535af7-9a8a-402c-81e4-4e6e7557ee65",
+          "value": 94,
+          "timestamp": "2026-01-24T04:05:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -5995,6 +7126,13 @@
           "source": "mock"
         },
         {
+          "id": "d15cf7fc-858e-43c8-b5c9-0d16a4492a95",
+          "value": 108,
+          "timestamp": "2026-01-24T04:10:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "668339c1-46da-4290-9534-da05d33698d1",
           "value": 103,
           "timestamp": "2026-01-24T04:12:18.884000",
@@ -6019,6 +7157,13 @@
           "id": "7275fec4-16dc-426a-8a37-ed3d4c19cb92",
           "value": 107,
           "timestamp": "2026-01-24T04:15:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7aaf5c5f-054a-4e65-9184-022857d34569",
+          "value": 114,
+          "timestamp": "2026-01-24T04:15:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6051,6 +7196,13 @@
           "source": "mock"
         },
         {
+          "id": "6dd30fff-0227-4b4b-9863-a92c2fd522dc",
+          "value": 110,
+          "timestamp": "2026-01-24T04:20:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "d82bb845-b036-49d0-b69f-1ac7d82257c1",
           "value": 110,
           "timestamp": "2026-01-24T04:22:18.884000",
@@ -6079,6 +7231,13 @@
           "source": "mock"
         },
         {
+          "id": "4590ac1e-cbca-42a3-a25d-b5844f2b5548",
+          "value": 94,
+          "timestamp": "2026-01-24T04:25:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "3e859e09-235f-41b7-9564-e2d80f49372e",
           "value": 89,
           "timestamp": "2026-01-24T04:27:18.884000",
@@ -6103,6 +7262,13 @@
           "id": "6152ec7a-b174-470b-acb0-176f804fe28f",
           "value": 91,
           "timestamp": "2026-01-24T04:30:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a092a2bd-0f0f-4844-ab17-7245c51d6d11",
+          "value": 105,
+          "timestamp": "2026-01-24T04:30:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6135,6 +7301,13 @@
           "source": "mock"
         },
         {
+          "id": "853dfda8-fc6b-4202-8c40-8098640fb4a4",
+          "value": 102,
+          "timestamp": "2026-01-24T04:35:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "d5912a1f-ac03-4915-96cc-ef40e2e75d1f",
           "value": 86,
           "timestamp": "2026-01-24T04:37:18.884000",
@@ -6159,6 +7332,13 @@
           "id": "0026670e-ecdd-4bd8-97df-f3fa9c64b316",
           "value": 88,
           "timestamp": "2026-01-24T04:40:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2ddda990-0488-4c30-89bc-33ca9502f1c6",
+          "value": 107,
+          "timestamp": "2026-01-24T04:40:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6191,6 +7371,13 @@
           "source": "mock"
         },
         {
+          "id": "e00e6322-85b6-4807-8805-7940ba403931",
+          "value": 87,
+          "timestamp": "2026-01-24T04:45:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "7af6f1b3-8129-4e80-acc0-6565c3d22b03",
           "value": 114,
           "timestamp": "2026-01-24T04:47:18.884000",
@@ -6215,6 +7402,13 @@
           "id": "cc40c873-7998-4449-b68b-326a1c699c9b",
           "value": 101,
           "timestamp": "2026-01-24T04:50:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "625f0460-1e9b-40fe-8a30-6996c4523367",
+          "value": 105,
+          "timestamp": "2026-01-24T04:50:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6247,6 +7441,13 @@
           "source": "mock"
         },
         {
+          "id": "efa3ffd8-947f-46f9-8c95-aee72f4a8c09",
+          "value": 114,
+          "timestamp": "2026-01-24T04:55:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "52b5d69e-29f1-4221-b5dd-40ecad7f3e8b",
           "value": 108,
           "timestamp": "2026-01-24T04:57:18.884000",
@@ -6271,6 +7472,13 @@
           "id": "08b461a9-96d2-4aa6-a25c-bed6e0e9b71f",
           "value": 106,
           "timestamp": "2026-01-24T05:00:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e17b65fe-5a6d-4909-bf02-d3da33008535",
+          "value": 106,
+          "timestamp": "2026-01-24T05:00:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6303,6 +7511,13 @@
           "source": "mock"
         },
         {
+          "id": "43eb3578-82ab-410a-99e1-aa587881c65d",
+          "value": 106,
+          "timestamp": "2026-01-24T05:05:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "162a7408-e4e8-4b3e-be07-8cb68d0a4670",
           "value": 92,
           "timestamp": "2026-01-24T05:07:18.884000",
@@ -6327,6 +7542,13 @@
           "id": "655fa8f5-c78e-4d1a-8e24-85257dd800be",
           "value": 105,
           "timestamp": "2026-01-24T05:10:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "af179add-5dc2-4767-93e2-78f877b33702",
+          "value": 103,
+          "timestamp": "2026-01-24T05:10:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6359,6 +7581,13 @@
           "source": "mock"
         },
         {
+          "id": "45dabb6a-e6fc-407c-9952-c3eb551c8dcb",
+          "value": 109,
+          "timestamp": "2026-01-24T05:15:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "bd1d6a28-e13a-4d4e-bfa2-548dcaa31370",
           "value": 109,
           "timestamp": "2026-01-24T05:17:18.884000",
@@ -6383,6 +7612,13 @@
           "id": "7749e320-031b-4c09-ac63-153fbb5d13ca",
           "value": 95,
           "timestamp": "2026-01-24T05:20:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5b0223bc-8aa7-43fd-b22e-9182fd8325b0",
+          "value": 104,
+          "timestamp": "2026-01-24T05:20:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6415,6 +7651,13 @@
           "source": "mock"
         },
         {
+          "id": "c30decf5-2bcc-4841-b928-a54d6f7c1b26",
+          "value": 110,
+          "timestamp": "2026-01-24T05:25:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "0765dc7e-f815-4cac-9612-34e4f04e4bbb",
           "value": 110,
           "timestamp": "2026-01-24T05:27:18.884000",
@@ -6439,6 +7682,13 @@
           "id": "dcb5acf4-4a89-4c3f-b093-bca823a17d9a",
           "value": 93,
           "timestamp": "2026-01-24T05:30:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6486f976-a95a-408d-a029-55f31a4180b2",
+          "value": 103,
+          "timestamp": "2026-01-24T05:30:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6471,6 +7721,13 @@
           "source": "mock"
         },
         {
+          "id": "ba2a1f3a-cfb7-48eb-9996-3ec62212739f",
+          "value": 106,
+          "timestamp": "2026-01-24T05:35:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "fb8b724a-bb64-4c51-9046-532badbcc39c",
           "value": 106,
           "timestamp": "2026-01-24T05:37:18.884000",
@@ -6499,6 +7756,13 @@
           "source": "mock"
         },
         {
+          "id": "8cb6db81-8946-43fc-907c-96b1474dfc78",
+          "value": 109,
+          "timestamp": "2026-01-24T05:40:56.773000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
           "id": "636c632a-160b-45ac-8afc-76b4cc6a6ed2",
           "value": 104,
           "timestamp": "2026-01-24T05:42:18.884000",
@@ -6523,6 +7787,13 @@
           "id": "b5a085d2-38e4-4bf2-89de-e7945a4cfd3f",
           "value": 88,
           "timestamp": "2026-01-24T05:45:30.498000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f9f57091-da6b-4858-8886-332db6c909ca",
+          "value": 91,
+          "timestamp": "2026-01-24T05:45:56.773000",
           "trend": "stable",
           "source": "mock"
         },
@@ -6555,6 +7826,13 @@
           "source": "mock"
         },
         {
+          "id": "4aa461c3-3af1-45c4-a8c1-5fcd72c3c4ae",
+          "value": 91,
+          "timestamp": "2026-01-24T05:50:56.773000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
           "id": "e4cdc2e0-d81b-43e8-85a5-8b7a55ff1cb4",
           "value": 115,
           "timestamp": "2026-01-24T05:52:18.884000",
@@ -6581,1301 +7859,6 @@
           "timestamp": "2026-01-24T05:55:30.498000",
           "trend": "stable",
           "source": "mock"
-        },
-        {
-          "id": "90a6d682-4d95-4e41-8cd9-fd7c0fa78186",
-          "value": 93,
-          "timestamp": "2026-01-24T05:57:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "1ac248a1-6083-4ea4-9fe7-1cc4c044be25",
-          "value": 107,
-          "timestamp": "2026-01-24T05:59:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "97190104-7375-46ea-9bf2-1dd8c1868ee9",
-          "value": 87,
-          "timestamp": "2026-01-24T05:59:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "bbc885c3-d344-43dc-9c84-43a837faaa55",
-          "value": 103,
-          "timestamp": "2026-01-24T06:00:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "cde68d43-123c-4602-8ede-05f0ebd049ff",
-          "value": 90,
-          "timestamp": "2026-01-24T06:02:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "1ac30de3-e6dd-4d4a-b89c-5544dbdcdb92",
-          "value": 101,
-          "timestamp": "2026-01-24T06:04:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "82acfd61-1289-43db-8d4b-4cabd2bbb9b7",
-          "value": 104,
-          "timestamp": "2026-01-24T06:04:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "3eaa7f4a-3d93-4468-a8b9-44f2c632e457",
-          "value": 97,
-          "timestamp": "2026-01-24T06:05:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "f90f35c3-e729-4282-a2a1-47997f6040da",
-          "value": 86,
-          "timestamp": "2026-01-24T06:07:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "c843e7af-af82-4df2-bdbe-11464ffef6bd",
-          "value": 109,
-          "timestamp": "2026-01-24T06:09:06.162000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "1f7270e0-b720-4fd4-9c27-ca2864cb7fd5",
-          "value": 93,
-          "timestamp": "2026-01-24T06:09:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "38d7b243-a96a-4140-9b7a-9392ef05f67a",
-          "value": 99,
-          "timestamp": "2026-01-24T06:10:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "9be74acb-e859-47b3-9a25-b215a8525d8d",
-          "value": 87,
-          "timestamp": "2026-01-24T06:12:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "f568bc8e-f58c-4830-be44-95073a67911b",
-          "value": 106,
-          "timestamp": "2026-01-24T06:14:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "66203995-15a2-4471-8ec3-95f000c5f908",
-          "value": 110,
-          "timestamp": "2026-01-24T06:14:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "033ca1de-62da-4bc8-8acc-2c42ff9977f3",
-          "value": 88,
-          "timestamp": "2026-01-24T06:15:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "10c90ac4-0550-423a-910a-97fc9fb7bc92",
-          "value": 100,
-          "timestamp": "2026-01-24T06:17:18.884000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "ea44b68f-7e1d-4e25-a382-4eca5e75d95c",
-          "value": 105,
-          "timestamp": "2026-01-24T06:19:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "f76219ca-f735-4830-84bc-cd49a757f120",
-          "value": 95,
-          "timestamp": "2026-01-24T06:19:16.167000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "904fce6b-3144-4c79-b32f-0a1068d61747",
-          "value": 92,
-          "timestamp": "2026-01-24T06:20:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "f93c7cb6-77af-4b73-8b18-21b5325c8621",
-          "value": 89,
-          "timestamp": "2026-01-24T06:22:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "4e11223e-31f0-489d-9f0d-afa40ea578b7",
-          "value": 107,
-          "timestamp": "2026-01-24T06:24:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "2e831181-3f6b-421f-b81e-9c8b4060ffde",
-          "value": 102,
-          "timestamp": "2026-01-24T06:24:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "8a138e81-a151-4e1b-a7b1-ed279b86773d",
-          "value": 96,
-          "timestamp": "2026-01-24T06:25:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "a95d29d3-f766-488e-b160-35639bf22772",
-          "value": 93,
-          "timestamp": "2026-01-24T06:27:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "587563f4-d9ea-41b2-bd43-96f1edf9441d",
-          "value": 97,
-          "timestamp": "2026-01-24T06:29:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "e5641295-d106-48dc-a73a-609e7b425a06",
-          "value": 100,
-          "timestamp": "2026-01-24T06:29:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "f479bdac-83f7-4c76-b320-878b5be9f170",
-          "value": 105,
-          "timestamp": "2026-01-24T06:30:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "78b0f53e-7bda-41e1-a641-23d8b359e619",
-          "value": 88,
-          "timestamp": "2026-01-24T06:32:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "62cfab3a-c934-4b19-a6a6-f6e1cd9ff901",
-          "value": 85,
-          "timestamp": "2026-01-24T06:34:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "163f1eab-ed1c-462a-9ec0-eb8ad7a419fb",
-          "value": 85,
-          "timestamp": "2026-01-24T06:34:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "feff0260-eed0-4f45-bd54-e1bcfd62e8ff",
-          "value": 108,
-          "timestamp": "2026-01-24T06:35:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "8e97d013-e7aa-4815-8ed3-38f0ffb41a0e",
-          "value": 97,
-          "timestamp": "2026-01-24T06:37:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5e7e23e8-b5e6-4068-93dd-2f3e09b4631d",
-          "value": 95,
-          "timestamp": "2026-01-24T06:39:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "1b175185-4fb0-496b-93e6-f513b01eabe5",
-          "value": 97,
-          "timestamp": "2026-01-24T06:39:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "d4dca50d-f4db-463d-8166-66ead243490f",
-          "value": 115,
-          "timestamp": "2026-01-24T06:40:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "b27211f4-6ecc-4798-baa4-fb54454d1a73",
-          "value": 100,
-          "timestamp": "2026-01-24T06:42:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "6df04c0d-3840-4381-82f9-0c3c8287201c",
-          "value": 87,
-          "timestamp": "2026-01-24T06:44:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "4cc8897d-0170-4aa3-a5ce-97b8e4609da2",
-          "value": 109,
-          "timestamp": "2026-01-24T06:44:16.167000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "c14be4d7-96fe-4241-b7e9-035af278fb9b",
-          "value": 104,
-          "timestamp": "2026-01-24T06:45:30.498000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "0813ef05-c0ac-46ee-bcb2-f6e9b55bfa64",
-          "value": 104,
-          "timestamp": "2026-01-24T06:47:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "721a7e3f-e475-4fc3-a9ee-fec513f50756",
-          "value": 95,
-          "timestamp": "2026-01-24T06:49:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "fbe94fe4-876b-4f9d-963e-48b1d618f9e8",
-          "value": 91,
-          "timestamp": "2026-01-24T06:49:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "9b968bb9-e2af-414b-bbbe-3eee6cc38c93",
-          "value": 112,
-          "timestamp": "2026-01-24T06:50:30.498000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "f649fc11-7494-4d15-82f6-8b250065be1d",
-          "value": 87,
-          "timestamp": "2026-01-24T06:52:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "05ddf238-8a2b-41cd-b0b5-1c1006fff7ec",
-          "value": 105,
-          "timestamp": "2026-01-24T06:54:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "db4aaa2f-2cc8-4757-bd36-f3a299860320",
-          "value": 108,
-          "timestamp": "2026-01-24T06:54:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "c94f8a6f-93b5-40a2-ab31-ce2bd039b402",
-          "value": 109,
-          "timestamp": "2026-01-24T06:55:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "62eaa55c-e1fe-4c33-b6ce-d669e04cb3aa",
-          "value": 106,
-          "timestamp": "2026-01-24T06:57:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "9c7096be-2a5c-417b-8399-eb9138a28f84",
-          "value": 91,
-          "timestamp": "2026-01-24T06:59:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "83dfee71-41a2-42fa-94d4-42983af95378",
-          "value": 112,
-          "timestamp": "2026-01-24T06:59:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "ed21f629-094b-4f29-a32f-cf40e6f73240",
-          "value": 123,
-          "timestamp": "2026-01-24T07:00:30.498000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "cffed25a-52e7-43e1-8e03-b84494c61d0c",
-          "value": 123,
-          "timestamp": "2026-01-24T07:02:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "743e28ca-2ae3-41d3-bd49-f4aceec68c02",
-          "value": 117,
-          "timestamp": "2026-01-24T07:04:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "23d21d9d-9abb-464a-a85a-0e7cd5480696",
-          "value": 153,
-          "timestamp": "2026-01-24T07:04:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "136c168a-2b1e-402a-b33b-eb924839912c",
-          "value": 127,
-          "timestamp": "2026-01-24T07:05:30.498000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "9b3af847-a9f8-46e7-839f-a58d3478078c",
-          "value": 122,
-          "timestamp": "2026-01-24T07:07:18.884000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "276198aa-a345-4e35-bfaf-9c676d2cb897",
-          "value": 129,
-          "timestamp": "2026-01-24T07:09:06.162000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "8748818d-97ca-49b7-97e4-664328fae6aa",
-          "value": 129,
-          "timestamp": "2026-01-24T07:09:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5e4d13b9-5008-4558-ab3e-48957b0f843c",
-          "value": 138,
-          "timestamp": "2026-01-24T07:10:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "3e74cc52-1ee2-4064-9848-d40dc8689a4e",
-          "value": 156,
-          "timestamp": "2026-01-24T07:12:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "0ebccbcd-6238-46f9-8575-335790f9d2c5",
-          "value": 152,
-          "timestamp": "2026-01-24T07:14:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "e2d08299-f161-4c10-a205-1c682613c917",
-          "value": 136,
-          "timestamp": "2026-01-24T07:14:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "2f824af3-91be-4288-b807-c59b23504e96",
-          "value": 111,
-          "timestamp": "2026-01-24T07:15:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "da4de9a6-10df-4448-a1c8-6cf6ca4bed86",
-          "value": 137,
-          "timestamp": "2026-01-24T07:17:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "269ba0b3-d838-4033-b7d9-e0f401fc5f35",
-          "value": 126,
-          "timestamp": "2026-01-24T07:19:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "9e2152f0-1cc7-41bb-9f8a-be77ee48d792",
-          "value": 145,
-          "timestamp": "2026-01-24T07:19:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "97018ff8-ebf1-4104-aa2e-f415794cdde2",
-          "value": 129,
-          "timestamp": "2026-01-24T07:20:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "18d89cea-274b-44c9-9af8-178e2234bb0f",
-          "value": 154,
-          "timestamp": "2026-01-24T07:22:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "77783994-44db-40c5-a4b9-f7a4dcf58a68",
-          "value": 122,
-          "timestamp": "2026-01-24T07:24:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "bfca3cca-4e0b-428d-9dbb-9e9ed2dc4cfc",
-          "value": 139,
-          "timestamp": "2026-01-24T07:24:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "dd1d3849-748b-4998-a239-5b961cddc224",
-          "value": 144,
-          "timestamp": "2026-01-24T07:25:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "c57dcf4d-16b1-4a85-8cb3-312a00b8c34f",
-          "value": 124,
-          "timestamp": "2026-01-24T07:27:18.884000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "87cdf37b-a63a-4099-ac25-d1b53ec89d08",
-          "value": 138,
-          "timestamp": "2026-01-24T07:29:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "998bae9c-3637-4d59-98e2-4e1b4b5e38c5",
-          "value": 128,
-          "timestamp": "2026-01-24T07:29:16.167000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "7c696dfb-6506-4cc5-9ade-75123fc23b8a",
-          "value": 147,
-          "timestamp": "2026-01-24T07:30:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "ea84d1b9-e1ad-43b7-9e1f-24b422124c58",
-          "value": 124,
-          "timestamp": "2026-01-24T07:32:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "0138badd-83e1-4bc2-bf30-518332479ca6",
-          "value": 115,
-          "timestamp": "2026-01-24T07:34:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "7311e591-6d89-46c1-8058-49d23d3c83de",
-          "value": 114,
-          "timestamp": "2026-01-24T07:34:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "c80b1bfb-98b4-4aa6-9409-fc022be1bfcd",
-          "value": 154,
-          "timestamp": "2026-01-24T07:35:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "aab682b2-a4b0-4fd5-bc42-8e568647ebad",
-          "value": 152,
-          "timestamp": "2026-01-24T07:37:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "e476f18c-3783-4c8f-9732-a3c04265d33f",
-          "value": 140,
-          "timestamp": "2026-01-24T07:39:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "fd19015d-e1cf-4020-9eaa-57c5734b1290",
-          "value": 151,
-          "timestamp": "2026-01-24T07:39:16.167000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "13dec198-3ff0-4ad7-8b42-6cfd8548633d",
-          "value": 125,
-          "timestamp": "2026-01-24T07:40:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "3a35e803-a956-4895-87f2-7b95a8ffda64",
-          "value": 132,
-          "timestamp": "2026-01-24T07:42:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "2115aee4-3e73-4f93-852b-13d7eac6ddcc",
-          "value": 142,
-          "timestamp": "2026-01-24T07:44:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "860e2cb0-4fa9-4e07-b567-5a964291af8d",
-          "value": 140,
-          "timestamp": "2026-01-24T07:44:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "152d9946-0b2e-4ba3-add4-51d44e6f9953",
-          "value": 148,
-          "timestamp": "2026-01-24T07:45:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "cc823fcc-e7e2-4b0f-9051-c3d76e54d825",
-          "value": 111,
-          "timestamp": "2026-01-24T07:47:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "4613dee3-a6f6-412a-a68b-6106842aad4e",
-          "value": 159,
-          "timestamp": "2026-01-24T07:49:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "b288fc61-43b0-4985-a354-bbe5c55b8ced",
-          "value": 115,
-          "timestamp": "2026-01-24T07:49:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "1193106e-4287-4f7d-b86f-0b54344523d3",
-          "value": 133,
-          "timestamp": "2026-01-24T07:50:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "9f69f6b0-04bd-4cb6-bcda-c91e73456668",
-          "value": 153,
-          "timestamp": "2026-01-24T07:52:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "13efb4f8-77a5-4309-b52f-7e0687b8216c",
-          "value": 139,
-          "timestamp": "2026-01-24T07:54:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "3cb79512-a9b2-4157-b494-de0a5f5f2829",
-          "value": 127,
-          "timestamp": "2026-01-24T07:54:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "fd838182-c106-4f3d-b7a0-7f3bc597665b",
-          "value": 114,
-          "timestamp": "2026-01-24T07:55:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "a5c5ab6a-bca8-49d0-9e62-43ecfd0417ea",
-          "value": 134,
-          "timestamp": "2026-01-24T07:57:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "82543204-d20c-4d2b-8be8-bb4b12936836",
-          "value": 127,
-          "timestamp": "2026-01-24T07:59:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "17c7853a-9221-41b7-a7bd-c04b663d9804",
-          "value": 122,
-          "timestamp": "2026-01-24T07:59:16.167000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "6cdf9861-031e-498d-a472-ca1be453e3b9",
-          "value": 156,
-          "timestamp": "2026-01-24T08:00:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "45eea84e-e6d4-49b7-aeea-84b4da99d662",
-          "value": 123,
-          "timestamp": "2026-01-24T08:02:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "58a2fc62-bb95-4060-b8e3-1d37a8b569a0",
-          "value": 150,
-          "timestamp": "2026-01-24T08:04:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "132fbebd-2e35-4d43-8bfa-dce03d0c6c55",
-          "value": 131,
-          "timestamp": "2026-01-24T08:04:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "ed4b4dba-38d6-4242-8229-38d17c59a5f0",
-          "value": 133,
-          "timestamp": "2026-01-24T08:05:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5914d6d8-2f16-466c-a123-451faa9f6bc0",
-          "value": 140,
-          "timestamp": "2026-01-24T08:07:18.884000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "17d27a5d-7d43-45cd-9d35-29bd953d354a",
-          "value": 150,
-          "timestamp": "2026-01-24T08:09:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "2a14a76a-df56-4481-ab17-63ac6e3bd530",
-          "value": 141,
-          "timestamp": "2026-01-24T08:09:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "e689e698-adb0-41de-b34c-ee1a6fedd70c",
-          "value": 134,
-          "timestamp": "2026-01-24T08:10:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "446ed142-4d42-4e89-98f5-89eb8f23d68c",
-          "value": 137,
-          "timestamp": "2026-01-24T08:12:18.884000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "d0424e23-6ff9-4852-8f51-6b1d4b6118fc",
-          "value": 125,
-          "timestamp": "2026-01-24T08:14:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "701f51e4-a564-4b0b-acc4-436343f3e3c5",
-          "value": 141,
-          "timestamp": "2026-01-24T08:14:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "e5e6fe58-afd5-4961-aa33-7a9f76771aeb",
-          "value": 146,
-          "timestamp": "2026-01-24T08:15:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "0904867e-132e-4cbb-a142-848696d38e14",
-          "value": 122,
-          "timestamp": "2026-01-24T08:17:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "29df5d7e-a90b-4e30-b7cd-c8011d420187",
-          "value": 115,
-          "timestamp": "2026-01-24T08:19:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "328f6b2f-a4ed-4345-84da-8239bbadcfdd",
-          "value": 136,
-          "timestamp": "2026-01-24T08:19:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "2d5c7ef0-7cb5-498c-bdaa-964b630ffe38",
-          "value": 122,
-          "timestamp": "2026-01-24T08:20:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "31f71076-e04b-4d17-b363-0428108483de",
-          "value": 145,
-          "timestamp": "2026-01-24T08:22:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "4bb407a0-e6fb-46f8-8ffd-6b3c8d6a41fc",
-          "value": 138,
-          "timestamp": "2026-01-24T08:24:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "72271ae5-541e-4531-b4e9-eeb293b5b0c9",
-          "value": 140,
-          "timestamp": "2026-01-24T08:24:16.167000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "deae643f-2166-4a95-9ffd-e2689121bc36",
-          "value": 151,
-          "timestamp": "2026-01-24T08:25:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5cfb46b8-b848-470e-8575-9019944924d0",
-          "value": 128,
-          "timestamp": "2026-01-24T08:27:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5d15e80b-9100-4ba3-b72e-a89ae1dda160",
-          "value": 148,
-          "timestamp": "2026-01-24T08:29:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "9391f9ba-0aa8-4768-a3e4-c0d4f912f5bd",
-          "value": 154,
-          "timestamp": "2026-01-24T08:29:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5ddf96c1-5368-4694-b36a-10d20b142a24",
-          "value": 133,
-          "timestamp": "2026-01-24T08:30:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5b9f2c3e-7bc7-4c01-9652-4f4264e6cf86",
-          "value": 151,
-          "timestamp": "2026-01-24T08:32:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "62f721ee-7094-49d3-a8c9-72e72eeafc55",
-          "value": 135,
-          "timestamp": "2026-01-24T08:34:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "2cff87d3-aabb-45fa-ae4e-726a08269615",
-          "value": 129,
-          "timestamp": "2026-01-24T08:34:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "0d8c3775-e695-4f1c-a2b2-68a7d463f3e8",
-          "value": 141,
-          "timestamp": "2026-01-24T08:35:30.498000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "34e1368f-3e4b-47dd-b5cc-80d0dff27bdd",
-          "value": 144,
-          "timestamp": "2026-01-24T08:37:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "8ff56a2c-19c7-4a68-aa11-40e979e29975",
-          "value": 133,
-          "timestamp": "2026-01-24T08:39:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "a78f36c2-4be4-4b38-920e-b19d474dcef1",
-          "value": 151,
-          "timestamp": "2026-01-24T08:39:16.167000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "79408bd3-978f-476a-b808-c47f1447ac56",
-          "value": 128,
-          "timestamp": "2026-01-24T08:40:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "0ace923c-2812-438a-9ef2-7b51a36dc552",
-          "value": 125,
-          "timestamp": "2026-01-24T08:42:18.884000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "bc385bc6-1311-418d-a600-4917f156385c",
-          "value": 123,
-          "timestamp": "2026-01-24T08:44:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "d68c73f2-d17b-408e-b3f2-2078a4d5ea80",
-          "value": 139,
-          "timestamp": "2026-01-24T08:44:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "a6591399-cb49-4736-9dbf-42116688001a",
-          "value": 116,
-          "timestamp": "2026-01-24T08:45:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "fd0a43f7-c083-449c-b3de-573cf6c324d8",
-          "value": 146,
-          "timestamp": "2026-01-24T08:47:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "17c5c6b1-00bb-4c80-8a1f-796614f5051b",
-          "value": 132,
-          "timestamp": "2026-01-24T08:49:06.162000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "4ff4a651-aad7-4cdf-8572-83c7860eeb63",
-          "value": 153,
-          "timestamp": "2026-01-24T08:49:16.167000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "45e39a99-063e-41c6-931b-454d96cc87e0",
-          "value": 130,
-          "timestamp": "2026-01-24T08:50:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "95143687-4181-4261-8517-c1f2445beb26",
-          "value": 133,
-          "timestamp": "2026-01-24T08:52:18.884000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "9a6701ac-3f77-4c26-b984-e89a20e463e1",
-          "value": 117,
-          "timestamp": "2026-01-24T08:54:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "4ab34671-759a-454c-8e3d-b78702974085",
-          "value": 132,
-          "timestamp": "2026-01-24T08:54:16.167000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "92b20ba7-af0d-4826-87a5-5efb4adb05fc",
-          "value": 137,
-          "timestamp": "2026-01-24T08:55:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "2567d1b6-d34d-45fa-89dc-a9e0ef82feb6",
-          "value": 141,
-          "timestamp": "2026-01-24T08:57:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "3e8d747f-edf0-4826-984d-abc5ef050891",
-          "value": 154,
-          "timestamp": "2026-01-24T08:59:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "fd722853-4981-4b7a-bd8b-f639d0d247d5",
-          "value": 162,
-          "timestamp": "2026-01-24T08:59:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "0ddeb1ea-f85c-41d8-92d8-50c094f9da6d",
-          "value": 157,
-          "timestamp": "2026-01-24T09:00:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "01a90a50-9adf-40e7-a8dd-1ef85a14d91f",
-          "value": 129,
-          "timestamp": "2026-01-24T09:02:18.884000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "6f788872-5ff5-4819-8a72-1a0f8eb41c03",
-          "value": 147,
-          "timestamp": "2026-01-24T09:04:06.162000",
-          "trend": "falling",
-          "source": "mock"
-        },
-        {
-          "id": "d7f87805-e50c-47e5-b8bd-7976fe635b5c",
-          "value": 150,
-          "timestamp": "2026-01-24T09:04:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "43c464de-14d9-4c7b-b1f6-62c4b5b8b1de",
-          "value": 138,
-          "timestamp": "2026-01-24T09:05:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "2bb2ae44-8b9e-42ad-b8c0-2769fd708be4",
-          "value": 140,
-          "timestamp": "2026-01-24T09:07:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "30a98dfc-f624-489d-ab20-3d438a40c633",
-          "value": 149,
-          "timestamp": "2026-01-24T09:09:06.162000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "0d787e40-5a71-4605-9d85-dd38371b00b9",
-          "value": 137,
-          "timestamp": "2026-01-24T09:09:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "d300ef53-6a4b-4873-852e-e48120bd43ff",
-          "value": 126,
-          "timestamp": "2026-01-24T09:10:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "10252266-fa4d-49c0-8e71-c75a42794dda",
-          "value": 115,
-          "timestamp": "2026-01-24T09:12:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "9ef43c49-2592-4eab-a590-1ada90d0f5eb",
-          "value": 132,
-          "timestamp": "2026-01-24T09:14:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "232f6897-2f3e-4405-afa4-989633ceac8c",
-          "value": 141,
-          "timestamp": "2026-01-24T09:14:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "47a4c164-aea7-4c7b-8424-53d491f78177",
-          "value": 137,
-          "timestamp": "2026-01-24T09:15:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "a2136dbd-7971-4b01-be05-ca87cee8dcde",
-          "value": 131,
-          "timestamp": "2026-01-24T09:17:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "d6749358-9d15-4e10-bc44-72d8e3478401",
-          "value": 137,
-          "timestamp": "2026-01-24T09:19:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "29463596-e746-4acd-8f29-3e6b1d5fb7b8",
-          "value": 146,
-          "timestamp": "2026-01-24T09:19:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "73a8fc12-2368-4319-86d8-88431ef94598",
-          "value": 118,
-          "timestamp": "2026-01-24T09:20:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "cd413d7b-0598-42d3-818f-bdd8c778d4f5",
-          "value": 113,
-          "timestamp": "2026-01-24T09:22:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "5b7ce5c1-d8be-42b8-b2e8-e73376bf145a",
-          "value": 140,
-          "timestamp": "2026-01-24T09:24:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "0a8d7aff-ad2a-44f4-bc56-6b5fb3795f67",
-          "value": 116,
-          "timestamp": "2026-01-24T09:24:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "c53a0925-4641-466f-9f95-6ab7ef3f5aee",
-          "value": 126,
-          "timestamp": "2026-01-24T09:25:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "d8baad65-8daa-4557-b8c7-cf8b0cdfe66f",
-          "value": 119,
-          "timestamp": "2026-01-24T09:27:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "26ff4c48-419e-43c6-a92b-60eb68421b12",
-          "value": 140,
-          "timestamp": "2026-01-24T09:29:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "c9e7cc27-6c5d-4af3-ade2-5edefaca02c8",
-          "value": 138,
-          "timestamp": "2026-01-24T09:29:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "fee14838-ad55-4c36-8bd5-7eeef426942b",
-          "value": 135,
-          "timestamp": "2026-01-24T09:30:30.498000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "8831569e-279a-4992-ab3c-80bac59fa486",
-          "value": 145,
-          "timestamp": "2026-01-24T09:32:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "7a5a0103-df05-4b14-99cc-b4d776734d14",
-          "value": 136,
-          "timestamp": "2026-01-24T09:34:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "05700667-6465-4875-9092-9121a3b7a287",
-          "value": 150,
-          "timestamp": "2026-01-24T09:34:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "969f97b9-5f1c-4c9d-a179-a9b8a32b20ae",
-          "value": 138,
-          "timestamp": "2026-01-24T09:35:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "489a5d13-bac9-4130-b160-3d46265eb934",
-          "value": 145,
-          "timestamp": "2026-01-24T09:37:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "d61c6e24-8b0a-4b78-9dd9-4d9111eb8d1c",
-          "value": 130,
-          "timestamp": "2026-01-24T09:39:06.162000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "ead82712-42ee-4f17-a484-5d2fd2b6a8a5",
-          "value": 137,
-          "timestamp": "2026-01-24T09:39:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "2627bdd0-855f-4119-b236-6d322919b9a5",
-          "value": 145,
-          "timestamp": "2026-01-24T09:40:30.498000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "f0a169f9-51b8-4d33-904a-d61b65966eec",
-          "value": 128,
-          "timestamp": "2026-01-24T09:42:18.884000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "288ed216-d6e6-42a6-ad0e-0126ccf64de6",
-          "value": 146,
-          "timestamp": "2026-01-24T09:44:06.162000",
-          "trend": "rising",
-          "source": "mock"
-        },
-        {
-          "id": "29747680-2d15-4caf-984b-452ecdf91e01",
-          "value": 164,
-          "timestamp": "2026-01-24T09:44:16.167000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "18f00f8f-8099-49f9-8af0-bf1e21c58d43",
-          "value": 146,
-          "timestamp": "2026-01-24T09:45:30.498000",
-          "trend": "stable",
-          "source": "mock"
-        },
-        {
-          "id": "31ce7d2d-204b-42e8-af74-180623797d58",
-          "value": 139,
-          "timestamp": "2026-01-24T09:47:18.884000",
-          "trend": "stable",
-          "source": "mock"
         }
       ]
     },
@@ -7883,12 +7866,12 @@
       "endpoint": "/cgm/latest",
       "method": "GET",
       "status": "PASS",
-      "details": "Latest CGM: 136 mg/dL",
-      "timestamp": "2026-01-24T14:25:30.594842",
+      "details": "Latest CGM: 134 mg/dL",
+      "timestamp": "2026-01-24T14:25:56.867029",
       "response_data": {
-        "id": "f29c88f4-ef45-4c98-a1c2-a59624ab4491",
-        "value": 136,
-        "timestamp": "2026-01-24T14:25:30.498000",
+        "id": "d1523039-3950-4de9-89e5-48cd9b8e3e45",
+        "value": 134,
+        "timestamp": "2026-01-24T14:25:56.773000",
         "trend": "stable",
         "source": "mock"
       }
@@ -7898,11 +7881,11 @@
       "method": "POST",
       "status": "PASS",
       "details": "CGM reading added successfully",
-      "timestamp": "2026-01-24T14:25:30.632279",
+      "timestamp": "2026-01-24T14:25:56.900979",
       "response_data": {
-        "id": "a9cf1d29-bef9-4ebd-9a05-2d66017d509a",
+        "id": "e03b4521-4373-4013-a714-f26fb60143f9",
         "value": 125.0,
-        "timestamp": "2026-01-24T14:25:30.594870",
+        "timestamp": "2026-01-24T14:25:56.867054",
         "trend": "stable",
         "source": "test"
       }
@@ -7911,11 +7894,11 @@
       "endpoint": "/chat",
       "method": "POST",
       "status": "PASS",
-      "details": "Chat response received: 1292 chars",
-      "timestamp": "2026-01-24T14:25:38.013137",
+      "details": "Chat response received: 1238 chars",
+      "timestamp": "2026-01-24T14:26:02.700368",
       "response_data": {
-        "session_id": "61ab7b73-6861-4793-9ee1-038baecd8f20",
-        "response": "When it's time to think about evening meals, it's great to keep in mind a few things that can help maintain steady glucose levels. Since it's afternoon already and you're consistently keeping an eye on your patterns\u2014nice work on the 2-day streak!\u2014evening meals are simply another opportunity to stay proactive. Here are a few thoughts:\n\n1. **Carb Counting & Insulin**: Since your ICR is set at 1 unit per 10 grams of carbs, this will help you decide how much insulin might be needed based on the carb content of your meal. For example, a 50-gram carb dish would typically mean you'd consider around 5 units of insulin.\n\n2. **Balancing Meals**: Including proteins and fibers along with carbs can help manage post-meal glucose spikes. Proteins and fibers slow down how quickly carbs are turned into glucose, which can sometimes mean smaller insulin adjustments.\n\n3. **Timing**: Being aware of the timing of your insulin dose around your meal can be important. Some people find dosing just before eating keeps glucose levels more even, but this can vary.\n\nAlways consider touching base with your healthcare provider to fine-tune any of these aspects, particularly if you notice patterns you want to adjust. Is there anything specific about your evening meals that you'd like to dive deeper into?",
+        "session_id": "c192b42f-86f3-49d8-9491-79068632c480",
+        "response": "Great question! Evening meals can play a significant role in managing your blood sugar levels, especially since they often set the stage for your night's glucose readings. Considering your recent meals, like that grilled chicken salad, it's clear you're mindful of your carb intake\u2014awesome work on maintaining consistent choices!\n\nWith evening meals, it's helpful to remember that the body can be slightly less insulin-sensitive compared to other times of the day. This means you might need a little different insulin dose proportionate to your ICR. With your current settings\u2014a 1:10 ICR\u2014if you're planning a meal with about 50g of carbs, you'd typically consider around 5 units of insulin. But remember, something like a higher fat content meal can slow down carb absorption, causing a delayed blood sugar rise. So, it might require a different approach.\n\nKeeping your recent average glucose in mind (137 mg/dL), you're doing well to keep things stable. Just continue monitoring how different foods and their timings affect your readings. As always, it's smart to discuss any noteworthy trend changes with your healthcare provider. What do you usually have for your evening meals, and have you noticed any patterns or outcomes from them?",
         "follow_up_suggestions": [
           "Why was my last insulin suggestion that range?"
         ],
@@ -7924,7 +7907,7 @@
           "daily_state": "watch",
           "streak": 2
         },
-        "timestamp": "2026-01-24T14:25:38.009943"
+        "timestamp": "2026-01-24T14:26:02.696564"
       }
     },
     {
@@ -7932,7 +7915,7 @@
       "method": "GET",
       "status": "PASS",
       "details": "Found 20 articles",
-      "timestamp": "2026-01-24T14:25:38.106172",
+      "timestamp": "2026-01-24T14:26:02.760306",
       "response_data": {
         "articles": [
           {
@@ -8238,7 +8221,7 @@
       "method": "GET",
       "status": "PASS",
       "details": "Found 8 tutorials",
-      "timestamp": "2026-01-24T14:25:38.143440",
+      "timestamp": "2026-01-24T14:26:02.793525",
       "response_data": {
         "tutorials": [
           {
@@ -8369,23 +8352,24 @@
       "method": "GET",
       "status": "PASS",
       "details": "Personalized content: 1 suggestions",
-      "timestamp": "2026-01-24T14:25:38.182954",
+      "timestamp": "2026-01-24T14:26:02.829254",
       "response_data": {
         "suggestions": [
           {
             "type": "tip",
             "reason": "Daily tip",
             "article": {
-              "id": "art-002",
+              "id": "art-022",
               "type": "tip",
-              "title": "The Protein Buffer Effect",
-              "summary": "Why adding protein to carbs can smooth out glucose spikes",
-              "content": "Eating protein with carbohydrates slows digestion and can reduce post-meal glucose spikes. Try pairing bread with peanut butter, or pasta with chicken. This doesn't reduce total carbs, but it spreads the glucose release over time.",
-              "category": "tips",
+              "title": "The 15-15 Rule",
+              "summary": "How to treat low blood sugar effectively",
+              "content": "When your glucose drops below 70 mg/dL: eat 15 grams of fast-acting carbs (glucose tabs, juice, candy), wait 15 minutes, then recheck. If still low, repeat. Avoid over-treating\u2014it's tempting but leads to rebounds.",
+              "category": "basics",
               "read_time": 2,
               "tags": [
-                "protein",
-                "spikes",
+                "low-blood-sugar",
+                "basics",
+                "hypoglycemia",
                 "tips"
               ]
             }
@@ -8397,11 +8381,11 @@
       "endpoint": "/partner/generate-code",
       "method": "POST",
       "status": "PASS",
-      "details": "Generated partner code: 214306",
-      "timestamp": "2026-01-24T14:25:38.218279",
+      "details": "Generated partner code: 677828",
+      "timestamp": "2026-01-24T14:26:02.864593",
       "response_data": {
-        "code": "214306",
-        "expires": "2026-01-31T14:25:38.214384",
+        "code": "677828",
+        "expires": "2026-01-31T14:26:02.860722",
         "expires_in_days": 7,
         "nickname": null
       }
@@ -8409,17 +8393,21 @@
     {
       "endpoint": "/partner/validate-code",
       "method": "POST",
-      "status": "FAIL",
-      "details": "Status: No response",
-      "timestamp": "2026-01-24T14:25:38.253722",
-      "response_data": null
+      "status": "PASS",
+      "details": "Partner code validated successfully",
+      "timestamp": "2026-01-24T14:26:02.898429",
+      "response_data": {
+        "valid": true,
+        "nickname": null,
+        "allow_insulin": false
+      }
     },
     {
       "endpoint": "/auth/session",
       "method": "POST",
       "status": "EXPECTED_MISSING",
       "details": "Authentication session endpoint - No response (likely not implemented)",
-      "timestamp": "2026-01-24T14:25:38.289334",
+      "timestamp": "2026-01-24T14:26:02.932052",
       "response_data": null
     },
     {
@@ -8427,7 +8415,7 @@
       "method": "GET",
       "status": "EXPECTED_MISSING",
       "details": "Get current user endpoint - No response (likely not implemented)",
-      "timestamp": "2026-01-24T14:25:38.323238",
+      "timestamp": "2026-01-24T14:26:02.967139",
       "response_data": null
     },
     {
@@ -8435,7 +8423,7 @@
       "method": "PUT",
       "status": "EXPECTED_MISSING",
       "details": "Update user endpoint - No response (likely not implemented)",
-      "timestamp": "2026-01-24T14:25:38.361895",
+      "timestamp": "2026-01-24T14:26:03.000959",
       "response_data": null
     },
     {
@@ -8443,7 +8431,7 @@
       "method": "POST",
       "status": "UNEXPECTED",
       "details": "Logout endpoint - Unexpected response: 200",
-      "timestamp": "2026-01-24T14:25:38.403779",
+      "timestamp": "2026-01-24T14:26:03.040687",
       "response_data": null
     },
     {
@@ -8451,7 +8439,7 @@
       "method": "POST",
       "status": "EXPECTED_MISSING",
       "details": "Log meal endpoint (different from /meals) - No response (likely not implemented)",
-      "timestamp": "2026-01-24T14:25:38.443922",
+      "timestamp": "2026-01-24T14:26:03.076671",
       "response_data": null
     },
     {
@@ -8459,7 +8447,7 @@
       "method": "GET",
       "status": "UNEXPECTED",
       "details": "Meal history endpoint (different from /meals) - Unexpected response: 200",
-      "timestamp": "2026-01-24T14:25:38.481990",
+      "timestamp": "2026-01-24T14:26:03.114564",
       "response_data": null
     },
     {
@@ -8467,7 +8455,7 @@
       "method": "DELETE",
       "status": "EXPECTED_MISSING",
       "details": "Delete meal endpoint - No response (likely not implemented)",
-      "timestamp": "2026-01-24T14:25:38.518318",
+      "timestamp": "2026-01-24T14:26:03.151175",
       "response_data": null
     }
   ]
