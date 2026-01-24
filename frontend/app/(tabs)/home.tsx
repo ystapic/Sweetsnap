@@ -85,7 +85,9 @@ export default function HomeTab() {
             <Text style={styles.heroTitle}>YOUR DAY</Text>
           </View>
           <TouchableOpacity style={styles.profileButton} onPress={() => router.push('/(tabs)/profile')}>
-            <Ionicons name="person-circle" size={36} color="#6C63FF" />
+            <View style={styles.avatarCircle}>
+              <Ionicons name="person" size={18} color="#6C63FF" />
+            </View>
           </TouchableOpacity>
         </Animated.View>
 
