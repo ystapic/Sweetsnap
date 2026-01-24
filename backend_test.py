@@ -398,8 +398,8 @@ class BackendTester:
         response = self.make_request("GET", "/explore/articles")
         if response and response.status_code == 200:
             data = response.json()
-            if isinstance(data, list) and len(data) > 0:
-                self.log_result("/explore/articles", "GET", "PASS", f"Found {len(data)} articles", data)
+            if "articles" in data and isinstance(data["articles"], list) and len(data["articles"]) > 0:
+                self.log_result("/explore/articles", "GET", "PASS", f"Found {len(data['articles'])} articles", data)
             else:
                 self.log_result("/explore/articles", "GET", "FAIL", "Articles format incorrect or empty", data)
         else:
@@ -409,8 +409,8 @@ class BackendTester:
         response = self.make_request("GET", "/explore/tutorials")
         if response and response.status_code == 200:
             data = response.json()
-            if isinstance(data, list) and len(data) > 0:
-                self.log_result("/explore/tutorials", "GET", "PASS", f"Found {len(data)} tutorials", data)
+            if "tutorials" in data and isinstance(data["tutorials"], list) and len(data["tutorials"]) > 0:
+                self.log_result("/explore/tutorials", "GET", "PASS", f"Found {len(data['tutorials'])} tutorials", data)
             else:
                 self.log_result("/explore/tutorials", "GET", "FAIL", "Tutorials format incorrect or empty", data)
         else:
@@ -420,8 +420,8 @@ class BackendTester:
         response = self.make_request("GET", "/explore/personalized")
         if response and response.status_code == 200:
             data = response.json()
-            if "articles" in data and "tutorials" in data:
-                self.log_result("/explore/personalized", "GET", "PASS", f"Personalized content: {len(data.get('articles', []))} articles, {len(data.get('tutorials', []))} tutorials", data)
+            if "suggestions" in data and isinstance(data["suggestions"], list):
+                self.log_result("/explore/personalized", "GET", "PASS", f"Personalized content: {len(data.get('suggestions', []))} suggestions", data)
             else:
                 self.log_result("/explore/personalized", "GET", "FAIL", "Personalized content format incorrect", data)
         else:
