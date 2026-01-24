@@ -1,32 +1,47 @@
 {
   "expo": {
-    "name": "Sweet Snap",
-    "slug": "sweet-snap",
+    "name": "SweetSnap",
+    "slug": "sweetsnap",
     "version": "1.0.0",
+    "runtimeVersion": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "sweetsnap",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
+    "owner": "your-expo-username",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.sweetsnap.app",
+      "buildNumber": "1",
       "infoPlist": {
-        "NSCameraUsageDescription": "Take photos of meals to estimate carbs",
-        "NSPhotoLibraryUsageDescription": "Select meal photos from your gallery"
-      }
+        "NSCameraUsageDescription": "Snap meals to get instant carb estimates",
+        "NSPhotoLibraryUsageDescription": "Choose meal photos from your library",
+        "NSHealthShareUsageDescription": "Sync glucose data for better insights",
+        "NSHealthUpdateUsageDescription": "Log meal data to Apple Health",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "associatedDomains": ["applinks:sweetsnap.app"]
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#0A0A0A"
+        "backgroundColor": "#0F0F1A"
       },
       "edgeToEdgeEnabled": true,
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_EXTERNAL_STORAGE"
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.INTERNET",
+        "android.permission.VIBRATE"
       ],
-      "package": "com.sweetsnap.app"
+      "package": "com.sweetsnap.app",
+      "versionCode": 1,
+      "googleServicesFile": "./google-services.json"
     },
     "web": {
       "bundler": "metro",
@@ -41,24 +56,39 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#0A0A0A"
+          "backgroundColor": "#0F0F1A"
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "Take photos of meals to estimate carbs"
+          "cameraPermission": "Snap meals to get instant carb estimates"
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Select meal photos from your gallery"
+          "photosPermission": "Choose meal photos from your library"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/notification-icon.png",
+          "color": "#8B5CF6"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "your-eas-project-id"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/your-eas-project-id"
     }
   }
 }
