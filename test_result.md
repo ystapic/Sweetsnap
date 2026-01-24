@@ -112,6 +112,10 @@ backend:
     stuck_count: 0
     priority: "high"
     needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Profile endpoints working correctly - GET/POST profile creation and retrieval successful"
 
   - task: "Example Meal API (deterministic demo results)"
     implemented: true
@@ -120,6 +124,10 @@ backend:
     stuck_count: 0
     priority: "high"
     needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Example meal endpoint working - returns 3 foods with proper carb estimates"
 
   - task: "Analyze Meal API with graceful fallbacks"
     implemented: true
@@ -132,6 +140,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Implemented food taxonomy, fallback system, NEVER returns 500 errors"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Meal analysis working with image processing - analyzed test meal with 15-45g carbs estimate"
 
   - task: "Food Categories Taxonomy"
     implemented: true
@@ -144,6 +155,9 @@ backend:
       - working: true
         agent: "main"
         comment: "10 categories: fruit, vegetable, grain, protein, dairy, mixed_meal, packaged_food, dessert, beverage, unknown"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Categories endpoint returns all 10 food categories correctly"
 
   - task: "Food Library Database"
     implemented: true
@@ -156,6 +170,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Tracks times_seen, confidence_history, auto-updates on meal log"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Food database integration working through meal analysis and logging"
 
   - task: "Quick Pick Options"
     implemented: true
@@ -168,6 +185,105 @@ backend:
       - working: true
         agent: "main"
         comment: "Returns 5 food type options when AI confidence is low"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Quick pick options included in meal analysis responses when needed"
+
+  - task: "Meal Logging System"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Meal logging (POST /meals), history retrieval (GET /meals), and specific meal lookup working correctly"
+
+  - task: "Home Dashboard Overview"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Home overview endpoint providing daily stats, meal counts, carb totals, and streak information"
+
+  - task: "Insights and Analytics"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Daily insights, trends analysis, and time-in-range calculations all working"
+
+  - task: "CGM Integration"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: CGM mock data generation, readings storage/retrieval, and latest reading endpoints working"
+
+  - task: "AI Chat Coach"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Chat endpoint responding with context-aware AI coach responses (1400+ chars)"
+
+  - task: "Content Exploration"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Articles (20), tutorials (8), and personalized content endpoints all working"
+
+  - task: "Partner Mode"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "low"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Partner code generation and validation working correctly"
+
+  - task: "Insulin Calculation"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "critical"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Insulin calculation endpoint working with proper ICR/ISF calculations"
 
 frontend:
   - task: "Results screen with categories and fallbacks"
