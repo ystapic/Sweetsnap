@@ -206,10 +206,8 @@ export default function MealHistoryScreen() {
                       </View>
 
                       <Text style={styles.mealDescription} numberOfLines={2}>
-                        {meal.foods 
-                          ? (Array.isArray(meal.foods) 
-                              ? meal.foods.map((f: any) => typeof f === 'string' ? f : f.name).join(', ')
-                              : meal.foods)
+                        {meal.foods && meal.foods.length > 0
+                          ? meal.foods.map((f) => f.name).join(', ')
                           : meal.description || 'Meal logged'}
                       </Text>
 
