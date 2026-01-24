@@ -344,7 +344,22 @@ const styles = StyleSheet.create({
   notificationTime: { backgroundColor: '#2A2A2A', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
   notificationTimeText: { color: '#FFF', fontSize: 14, fontWeight: '600' },
   notificationNote: { fontSize: 12, color: '#666', marginTop: 8, fontStyle: 'italic' },
-  resetButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: 'rgba(244, 67, 54, 0.1)', padding: 16, borderRadius: 12 },
+  
+  // Demo Mode Toggle
+  toggleSwitch: { width: 50, height: 28, borderRadius: 14, backgroundColor: '#333', padding: 2 },
+  toggleSwitchActive: { backgroundColor: '#FF9800' },
+  toggleKnob: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#666' },
+  toggleKnobActive: { backgroundColor: '#FFF', marginLeft: 'auto' },
+  demoModeNote: { fontSize: 12, color: '#FF9800', marginTop: 8, fontStyle: 'italic' },
+  
+  // Account section
+  accountInfo: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#1A1A1A', borderRadius: 12, padding: 16, marginBottom: 12 },
+  accountDetails: { flex: 1 },
+  accountName: { fontSize: 16, fontWeight: '600', color: '#FFF' },
+  accountEmail: { fontSize: 13, color: '#888', marginTop: 2 },
+  logoutButton: { marginTop: 8, backgroundColor: 'rgba(244, 67, 54, 0.1)' },
+  
+  resetButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: 'rgba(255, 152, 0, 0.1)', padding: 16, borderRadius: 12 },
   resetButtonText: { color: '#F44336', fontWeight: '600' },
   appInfo: { alignItems: 'center', marginTop: 20 },
   appInfoTitle: { fontSize: 20, fontWeight: '700', color: '#6C63FF' },
