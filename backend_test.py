@@ -439,17 +439,17 @@ class BackendTester:
                 partner_code = data.get("code")
                 self.log_result("/partner/generate-code", "POST", "PASS", f"Generated partner code: {partner_code}", data)
                 
-                # Test verify partner code
+                # Test validate partner code (correct endpoint name)
                 verify_data = {"code": partner_code}
-                verify_response = self.make_request("POST", "/partner/verify-code", verify_data)
+                verify_response = self.make_request("POST", "/partner/validate-code", verify_data)
                 if verify_response and verify_response.status_code == 200:
                     verify_result = verify_response.json()
                     if verify_result.get("valid"):
-                        self.log_result("/partner/verify-code", "POST", "PASS", "Partner code verified successfully", verify_result)
+                        self.log_result("/partner/validate-code", "POST", "PASS", "Partner code validated successfully", verify_result)
                     else:
-                        self.log_result("/partner/verify-code", "POST", "FAIL", "Partner code verification failed", verify_result)
+                        self.log_result("/partner/validate-code", "POST", "FAIL", "Partner code validation failed", verify_result)
                 else:
-                    self.log_result("/partner/verify-code", "POST", "FAIL", f"Status: {verify_response.status_code if verify_response else 'No response'}")
+                    self.log_result("/partner/validate-code", "POST", "FAIL", f"Status: {verify_response.status_code if verify_response else 'No response'}")
             else:
                 self.log_result("/partner/generate-code", "POST", "FAIL", "Partner code format incorrect", data)
         else:
