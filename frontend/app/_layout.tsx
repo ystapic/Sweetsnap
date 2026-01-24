@@ -32,6 +32,8 @@ export default function RootLayout() {
                 <Stack.Screen name="results" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="article" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="settings" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_bottom', presentation: 'modal' }} />
+                <Stack.Screen name="integrations" options={{ animation: 'slide_from_right' }} />
               </Stack>
             </AppStateProvider>
           </UserProvider>
