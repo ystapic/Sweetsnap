@@ -466,8 +466,7 @@ class BackendTester:
             ("POST", "/auth/logout", "Logout endpoint"),
             ("POST", "/log-meal", "Log meal endpoint (different from /meals)"),
             ("GET", "/meals/history", "Meal history endpoint (different from /meals)"),
-            ("DELETE", "/meals/{meal_id}", "Delete meal endpoint"),
-            ("GET", "/progress", "Progress endpoint (different from /home/overview)")
+            ("DELETE", "/meals/{meal_id}", "Delete meal endpoint")
         ]
         
         for method, endpoint, description in missing_endpoints:
