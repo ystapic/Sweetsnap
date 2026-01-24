@@ -398,27 +398,35 @@ export default function ProfileTab() {
 
         {/* Quick Links */}
         <Animated.View entering={FadeInDown.delay(350)} style={styles.quickLinks}>
-          <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/settings')}>
-            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(108, 99, 255, 0.15)' }]}>
-              <Ionicons name="settings-outline" size={20} color="#6C63FF" />
+          <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/meal-history')}>
+            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(156, 136, 255, 0.15)' }]}>
+              <Ionicons name="restaurant-outline" size={20} color="#9C88FF" />
             </View>
-            <Text style={styles.quickLinkText}>Settings & Integrations</Text>
+            <Text style={styles.quickLinkText}>Meal History</Text>
+            <Ionicons name="chevron-forward" size={18} color="#444" />
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/integrations')}>
+            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(108, 99, 255, 0.15)' }]}>
+              <Ionicons name="fitness-outline" size={20} color="#6C63FF" />
+            </View>
+            <Text style={styles.quickLinkText}>CGM & Integrations</Text>
+            <Ionicons name="chevron-forward" size={18} color="#444" />
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/settings')}>
+            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(255, 152, 0, 0.15)' }]}>
+              <Ionicons name="settings-outline" size={20} color="#FF9800" />
+            </View>
+            <Text style={styles.quickLinkText}>Settings</Text>
             <Ionicons name="chevron-forward" size={18} color="#444" />
           </TouchableOpacity>
           
           <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/(tabs)/chat')}>
-            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(255, 152, 0, 0.15)' }]}>
-              <Ionicons name="chatbubbles-outline" size={20} color="#FF9800" />
+            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(0, 188, 212, 0.15)' }]}>
+              <Ionicons name="chatbubbles-outline" size={20} color="#00BCD4" />
             </View>
             <Text style={styles.quickLinkText}>Ask Coach</Text>
-            <Ionicons name="chevron-forward" size={18} color="#444" />
-          </TouchableOpacity>
-          
-          <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/(tabs)/explore')}>
-            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(76, 175, 80, 0.15)' }]}>
-              <Ionicons name="compass-outline" size={20} color="#4CAF50" />
-            </View>
-            <Text style={styles.quickLinkText}>Explore Content</Text>
             <Ionicons name="chevron-forward" size={18} color="#444" />
           </TouchableOpacity>
         </Animated.View>
