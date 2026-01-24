@@ -223,6 +223,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  captureGlow: {
+    position: 'absolute',
+    width: CAPTURE_BUTTON_SIZE + 30,
+    height: CAPTURE_BUTTON_SIZE + 30,
+    borderRadius: (CAPTURE_BUTTON_SIZE + 30) / 2,
+    backgroundColor: '#6C63FF',
+    opacity: 0.3,
+  },
   captureButton: {
     width: CAPTURE_BUTTON_SIZE,
     height: CAPTURE_BUTTON_SIZE,
