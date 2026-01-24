@@ -2102,6 +2102,208 @@ async def toggle_insulin_visibility(allow: bool):
 
 
 # ========================
+# ROUTES - AUTHENTICATION
+# ========================
+
+import httpx
+from datetime import timezone
+
+class SessionRequest(BaseModel):
+    session_id: str
+
+class UserUpdate(BaseModel):
+    username: Optional[str] = None
+    full_name: Optional[str] = None
+    date_of_birth: Optional[str] = None
+    gender: Optional[str] = None
+    country: Optional[str] = None
+    picture: Optional[str] = None
+
+async def get_session_token(authorization: str = None) -> Optional[str]:
+    """Extract session token from Authorization header."""
+    if authorization and authorization.startswith("Bearer "):
+        return authorization[7:]
+    return None
+
+async def get_current_user(session_token: str) -> Optional[dict]:
+    """Get current user from session token."""
+    if not session_token:
+        return None
+    
+    session = await db.user_sessions.find_one(
+        {"session_token": session_token},
+        {"_id": 0}
+    )
+    
+    if not session:
+        return None
+    
+    # Check expiry with timezone handling
+    expires_at = session.get("expires_at")
+    if expires_at:
+        if expires_at.tzinfo is None:
+            expires_at = expires_at.replace(tzinfo=timezone.utc)
+        if expires_at < datetime.now(timezone.utc):
+            return None
+    
+    user = await db.users.find_one(
+        {"user_id": session["user_id"]},
+        {"_id": 0}
+    )
+    
+    return user
+
+@api_router.post("/auth/session")
+async def exchange_session(request: SessionRequest):
+    """Exchange session_id for session_token (from Emergent Auth)."""
+    try:
+        # Call Emergent Auth API to get session data
+        async with httpx.AsyncClient() as client:
+            response = await client.get(
+                "https://demobackend.emergentagent.com/auth/v1/env/oauth/session-data",
+                headers={"X-Session-ID": request.session_id}
+            )
+            
+            if response.status_code != 200:
+                raise HTTPException(status_code=401, detail="Invalid session")
+            
+            user_data = response.json()
+        
+        # Check if user exists
+        existing_user = await db.users.find_one(
+            {"email": user_data["email"]},
+            {"_id": 0}
+        )
+        
+        if existing_user:
+            user_id = existing_user["user_id"]
+        else:
+            # Create new user
+            user_id = f"user_{uuid.uuid4().hex[:12]}"
+            await db.users.insert_one({
+                "user_id": user_id,
+                "email": user_data["email"],
+                "name": user_data["name"],
+                "picture": user_data.get("picture"),
+                "created_at": datetime.now(timezone.utc)
+            })
+        
+        # Store session
+        session_token = user_data["session_token"]
+        await db.user_sessions.insert_one({
+            "user_id": user_id,
+            "session_token": session_token,
+            "expires_at": datetime.now(timezone.utc) + timedelta(days=7),
+            "created_at": datetime.now(timezone.utc)
+        })
+        
+        # Get full user data
+        user = await db.users.find_one({"user_id": user_id}, {"_id": 0})
+        
+        return {
+            **user,
+            "session_token": session_token
+        }
+        
+    except httpx.HTTPError as e:
+        logger.error(f"Auth API error: {e}")
+        raise HTTPException(status_code=500, detail="Authentication service error")
+
+@api_router.get("/auth/me")
+async def get_me(authorization: str = None):
+    """Get current authenticated user."""
+    from fastapi import Header
+    # Get token from header
+    token = await get_session_token(authorization)
+    
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    user = await get_current_user(token)
+    
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid or expired session")
+    
+    return user
+
+@api_router.put("/auth/user")
+async def update_user(update: UserUpdate, authorization: str = None):
+    """Update user profile."""
+    token = await get_session_token(authorization)
+    
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    user = await get_current_user(token)
+    
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid session")
+    
+    # Build update dict
+    update_data = {k: v for k, v in update.model_dump().items() if v is not None}
+    
+    if update_data:
+        await db.users.update_one(
+            {"user_id": user["user_id"]},
+            {"$set": update_data}
+        )
+    
+    # Return updated user
+    updated_user = await db.users.find_one({"user_id": user["user_id"]}, {"_id": 0})
+    return updated_user
+
+@api_router.post("/auth/logout")
+async def logout(authorization: str = None):
+    """Logout and invalidate session."""
+    token = await get_session_token(authorization)
+    
+    if token:
+        await db.user_sessions.delete_one({"session_token": token})
+    
+    return {"status": "success", "message": "Logged out"}
+
+
+# ========================
+# ROUTES - MEAL HISTORY
+# ========================
+
+@api_router.get("/meals/history")
+async def get_meal_history(limit: int = 50, offset: int = 0):
+    """Get meal history with pagination."""
+    meals = await db.meals.find().sort("confirmed_at", -1).skip(offset).limit(limit).to_list(limit)
+    
+    total = await db.meals.count_documents({})
+    
+    return {
+        "meals": [{k: v for k, v in m.items() if k != "_id"} for m in meals],
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+        "has_more": total > offset + limit
+    }
+
+@api_router.get("/meals/{meal_id}")
+async def get_meal_detail(meal_id: str):
+    """Get detailed meal data including photo."""
+    meal = await db.meals.find_one({"id": meal_id}, {"_id": 0})
+    
+    if not meal:
+        raise HTTPException(status_code=404, detail="Meal not found")
+    
+    return meal
+
+@api_router.delete("/meals/{meal_id}")
+async def delete_meal(meal_id: str):
+    """Delete a meal entry."""
+    result = await db.meals.delete_one({"id": meal_id})
+    
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Meal not found")
+    
+    return {"status": "success", "message": "Meal deleted"}
+
+
+# ========================
 # ROUTES - NOTIFICATION PREFS
 # ========================
 
