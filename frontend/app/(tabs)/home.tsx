@@ -14,6 +14,7 @@ import * as Haptics from 'expo-haptics';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { useAppState, getStateColor, getStateLabel, getGreeting } from '../../src/context/AppStateContext';
+import { Card, Badge, COLORS } from '../../src/components/ui';
 
 // Progress Ring Component
 const StatusRing = ({ progress, size = 160, strokeWidth = 12, color = '#4CAF50' }: { progress: number; size?: number; strokeWidth?: number; color?: string }) => {
