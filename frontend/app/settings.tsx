@@ -126,14 +126,14 @@ export default function SettingsScreen() {
           <Animated.View entering={FadeInDown.delay(300)} style={styles.section}>
             <Text style={styles.sectionTitle}>Safety Settings</Text>
             <View style={styles.settingRow}>
-              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Maximum Bolus</Text><Text style={styles.settingHint}>Safety limit</Text></View>
+              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Max Bolus</Text><Text style={styles.settingHint}>Safety limit</Text></View>
               <View style={styles.settingInputContainer}>
                 <TextInput style={styles.settingInput} value={editedProfile.max_bolus.toString()} onChangeText={(text) => handleChange('max_bolus', parseFloat(text) || 0)} keyboardType="numeric" />
                 <Text style={styles.settingUnit}>units</Text>
               </View>
             </View>
             <View style={styles.settingRow}>
-              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Active Insulin Duration</Text><Text style={styles.settingHint}>How long insulin is active</Text></View>
+              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Active Insulin</Text><Text style={styles.settingHint}>Duration (hrs)</Text></View>
               <View style={styles.settingInputContainer}>
                 <TextInput style={styles.settingInput} value={editedProfile.active_insulin_duration.toString()} onChangeText={(text) => handleChange('active_insulin_duration', parseFloat(text) || 0)} keyboardType="numeric" />
                 <Text style={styles.settingUnit}>hours</Text>
