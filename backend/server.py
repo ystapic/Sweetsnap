@@ -1182,6 +1182,20 @@ async def log_meal(meal: MealLogCreate):
     meal_dict.pop("_id", None)
     return meal_dict
 
+# Alias for log-meal
+@api_router.post("/log-meal")
+async def log_meal_alias(meal: MealLogCreate):
+    """Alias endpoint for logging meals."""
+    return await log_meal(meal)
+
+@api_router.delete("/meals/{meal_id}")
+async def delete_meal(meal_id: str):
+    """Delete a meal entry."""
+    result = await db.meals.delete_one({"id": meal_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Meal not found")
+    return {"status": "success", "message": "Meal deleted"}
+
 @api_router.get("/meals")
 async def get_meals(limit: int = 50):
     meals = await db.meals.find().sort("confirmed_at", -1).limit(limit).to_list(limit)
