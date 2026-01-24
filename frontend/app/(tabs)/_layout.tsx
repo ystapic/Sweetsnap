@@ -114,11 +114,21 @@ export default function TabLayout() {
           ),
         }}
       />
-      {/* Profile is NOT a tab - accessed via header avatar */}
+      {/* Profile is accessible as BOTH tab and header avatar */}
       <Tabs.Screen
         name="profile"
         options={{
-          href: null, // Hidden from tab bar
+          title: 'Profile',
+          tabBarIcon: ({ focused, color }) => (
+            <View style={styles.tabIconContainer}>
+              <Ionicons 
+                name={focused ? 'person' : 'person-outline'} 
+                size={22} 
+                color={focused ? '#6C63FF' : color} 
+              />
+              {focused && <View style={[styles.activeIndicator, { backgroundColor: '#6C63FF' }]} />}
+            </View>
+          ),
         }}
       />
     </Tabs>
