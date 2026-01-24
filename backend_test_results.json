@@ -1,0 +1,6028 @@
+{
+  "summary": {
+    "passed": 22,
+    "failed": 4,
+    "skipped": 0,
+    "expected_missing": 5,
+    "duration": 11.735876321792603,
+    "success_rate": 84.61538461538461
+  },
+  "results": [
+    {
+      "endpoint": "/",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Root endpoint working",
+      "timestamp": "2026-01-24T14:22:18.217212",
+      "response_data": {
+        "message": "Sweet Snap API",
+        "version": "2.0.0"
+      }
+    },
+    {
+      "endpoint": "/health",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Health check working",
+      "timestamp": "2026-01-24T14:22:18.257583",
+      "response_data": {
+        "status": "healthy",
+        "timestamp": "2026-01-24T14:22:18.253770"
+      }
+    },
+    {
+      "endpoint": "/categories",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Found 10 food categories",
+      "timestamp": "2026-01-24T14:22:18.298215",
+      "response_data": {
+        "fruit": {
+          "description": "Fresh or dried fruits",
+          "typical_carbs_per_100g": 12,
+          "examples": [
+            "apple",
+            "banana",
+            "orange"
+          ]
+        },
+        "vegetable": {
+          "description": "Fresh or cooked vegetables",
+          "typical_carbs_per_100g": 5,
+          "examples": [
+            "carrot",
+            "broccoli",
+            "potato"
+          ]
+        },
+        "grain": {
+          "description": "Bread, rice, pasta, cereals",
+          "typical_carbs_per_100g": 25,
+          "examples": [
+            "bread",
+            "rice",
+            "pasta"
+          ]
+        },
+        "protein": {
+          "description": "Meat, fish, eggs, tofu",
+          "typical_carbs_per_100g": 0,
+          "examples": [
+            "chicken",
+            "beef",
+            "fish"
+          ]
+        },
+        "dairy": {
+          "description": "Milk, cheese, yogurt",
+          "typical_carbs_per_100g": 5,
+          "examples": [
+            "milk",
+            "cheese",
+            "yogurt"
+          ]
+        },
+        "mixed_meal": {
+          "description": "Combined dishes",
+          "typical_carbs_per_100g": 15,
+          "examples": [
+            "pizza",
+            "sandwich",
+            "burrito"
+          ]
+        },
+        "packaged_food": {
+          "description": "Pre-packaged foods",
+          "typical_carbs_per_100g": 20,
+          "examples": [
+            "chips",
+            "crackers"
+          ]
+        },
+        "dessert": {
+          "description": "Sweet treats",
+          "typical_carbs_per_100g": 35,
+          "examples": [
+            "cake",
+            "cookie",
+            "ice cream"
+          ]
+        },
+        "beverage": {
+          "description": "Drinks",
+          "typical_carbs_per_100g": 10,
+          "examples": [
+            "juice",
+            "soda",
+            "smoothie"
+          ]
+        },
+        "unknown": {
+          "description": "Unidentified food",
+          "typical_carbs_per_100g": 15,
+          "examples": []
+        }
+      }
+    },
+    {
+      "endpoint": "/profile",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Profile exists",
+      "timestamp": "2026-01-24T14:22:18.334126",
+      "response_data": {
+        "insulin_to_carb_ratio": 10.0,
+        "correction_factor": 50.0,
+        "target_glucose": 100.0,
+        "max_bolus": 15.0,
+        "active_insulin_duration": 4.0,
+        "insulin_type": "humalog",
+        "cgm_connected": false,
+        "glp1_enabled": false,
+        "locale": "en",
+        "evening_mode_override": null,
+        "updated_at": "2026-01-24T14:06:59.926000",
+        "id": "0f774074-5450-4920-8dcb-89290c094ba3",
+        "created_at": "2026-01-23T14:51:03.860000"
+      }
+    },
+    {
+      "endpoint": "/profile",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Profile created successfully",
+      "timestamp": "2026-01-24T14:22:18.377539",
+      "response_data": {
+        "insulin_to_carb_ratio": 10.0,
+        "correction_factor": 50.0,
+        "target_glucose": 100.0,
+        "max_bolus": 15.0,
+        "active_insulin_duration": 4.0,
+        "insulin_type": "rapid_acting",
+        "cgm_connected": false,
+        "glp1_enabled": false,
+        "locale": "en",
+        "evening_mode_override": null,
+        "updated_at": "2026-01-24T14:22:18.373521",
+        "id": "0f774074-5450-4920-8dcb-89290c094ba3",
+        "created_at": "2026-01-23T14:51:03.860000"
+      }
+    },
+    {
+      "endpoint": "/profile",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Profile retrieved after creation",
+      "timestamp": "2026-01-24T14:22:18.412762",
+      "response_data": {
+        "insulin_to_carb_ratio": 10.0,
+        "correction_factor": 50.0,
+        "target_glucose": 100.0,
+        "max_bolus": 15.0,
+        "active_insulin_duration": 4.0,
+        "insulin_type": "rapid_acting",
+        "cgm_connected": false,
+        "glp1_enabled": false,
+        "locale": "en",
+        "evening_mode_override": null,
+        "updated_at": "2026-01-24T14:22:18.373000",
+        "id": "0f774074-5450-4920-8dcb-89290c094ba3",
+        "created_at": "2026-01-23T14:51:03.860000"
+      }
+    },
+    {
+      "endpoint": "/example-meal",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Example meal with 3 foods",
+      "timestamp": "2026-01-24T14:22:18.451180",
+      "response_data": {
+        "id": "daf61f32-a9c6-4e9f-acc9-7421464bc20d",
+        "status": "success",
+        "foods": [
+          {
+            "name": "Spaghetti",
+            "canonical_name": "spaghetti",
+            "category": "mixed_meal",
+            "short_description": "Spaghetti with sauce",
+            "portion": "1.5 cups",
+            "portion_grams": 300,
+            "carbs_min": 55,
+            "carbs_max": 65,
+            "confidence": 0.9,
+            "needs_confirmation": false
+          },
+          {
+            "name": "Meatballs (3)",
+            "canonical_name": "meatballs",
+            "category": "protein",
+            "short_description": "Beef meatballs",
+            "portion": "medium",
+            "portion_grams": 120,
+            "carbs_min": 8,
+            "carbs_max": 12,
+            "confidence": 0.85,
+            "needs_confirmation": false
+          },
+          {
+            "name": "Marinara Sauce",
+            "canonical_name": "marinara",
+            "category": "vegetable",
+            "short_description": "Tomato sauce",
+            "portion": "0.5 cup",
+            "portion_grams": 125,
+            "carbs_min": 8,
+            "carbs_max": 12,
+            "confidence": 0.85,
+            "needs_confirmation": false
+          }
+        ],
+        "total_carbs_min": 71,
+        "total_carbs_max": 89,
+        "confidence": 0.87,
+        "confidence_level": "high",
+        "timestamp": "2026-01-24T14:22:18.448463",
+        "is_example": true,
+        "needs_user_input": false,
+        "quick_pick_options": [],
+        "insulin_min": 7.5,
+        "insulin_max": 9.5,
+        "carb_bolus_min": 7.0,
+        "carb_bolus_max": 9.0,
+        "correction_bolus": 0.5,
+        "safety_cap_applied": false,
+        "current_glucose": 120
+      }
+    },
+    {
+      "endpoint": "/analyze-meal",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Meal analyzed: 15-45g carbs",
+      "timestamp": "2026-01-24T14:22:18.489329",
+      "response_data": {
+        "id": "cf2eac43-5ae5-4148-ade6-dd3804649981",
+        "status": "fallback",
+        "foods": [
+          {
+            "name": "Unidentified food",
+            "canonical_name": "unknown",
+            "category": "unknown",
+            "short_description": "Unidentified food",
+            "portion": "1 serving",
+            "portion_grams": 100,
+            "carbs_min": 15,
+            "carbs_max": 45,
+            "confidence": 0.3,
+            "needs_confirmation": true,
+            "suggested_alternatives": []
+          }
+        ],
+        "total_carbs_min": 15,
+        "total_carbs_max": 45,
+        "confidence": 0.5,
+        "confidence_level": "low",
+        "timestamp": "2026-01-24T14:22:18.484355",
+        "is_example": false,
+        "needs_user_input": true,
+        "user_prompt": "The image couldn't be processed.",
+        "quick_pick_options": [
+          {
+            "name": "Fruit",
+            "category": "fruit",
+            "typical_carbs": "15-25g"
+          },
+          {
+            "name": "Vegetable",
+            "category": "vegetable",
+            "typical_carbs": "5-15g"
+          },
+          {
+            "name": "Grain/Bread",
+            "category": "grain",
+            "typical_carbs": "25-40g"
+          },
+          {
+            "name": "Protein",
+            "category": "protein",
+            "typical_carbs": "0-5g"
+          },
+          {
+            "name": "Mixed Meal",
+            "category": "mixed_meal",
+            "typical_carbs": "30-60g"
+          }
+        ],
+        "is_evening": false,
+        "is_empty_stomach": false,
+        "context_flags": [
+          "low_confidence"
+        ],
+        "insulin_min": 1.0,
+        "insulin_max": 6.0,
+        "carb_bolus_min": 1.5,
+        "carb_bolus_max": 4.5,
+        "correction_bolus": 0.5,
+        "safety_cap_applied": false,
+        "current_glucose": 120.0,
+        "explanation": "Based on ~30g carbs with your ICR of 1:10. We're less certain about this meal - wider range provided. Range: 1.0 \u2013 6.0 units.",
+        "safety_notes": [
+          "Always confirm with your healthcare provider before dosing."
+        ]
+      }
+    },
+    {
+      "endpoint": "/calculate-insulin",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Insulin calculated: 5.0-6.0 units",
+      "timestamp": "2026-01-24T14:22:18.528481",
+      "response_data": {
+        "insulin_min": 5.0,
+        "insulin_max": 6.0,
+        "carb_bolus_min": 4.0,
+        "carb_bolus_max": 5.0,
+        "correction_bolus": 1.0,
+        "safety_cap_applied": false
+      }
+    },
+    {
+      "endpoint": "/meals",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Meal logged successfully",
+      "timestamp": "2026-01-24T14:22:18.573758",
+      "response_data": {
+        "meal_analysis_id": "cf2eac43-5ae5-4148-ade6-dd3804649981",
+        "foods": [
+          {
+            "name": "Grilled Chicken Salad",
+            "canonical_name": "chicken_salad",
+            "category": "mixed_meal",
+            "portion": "1 serving",
+            "carbs": 25.0
+          }
+        ],
+        "total_carbs": 25.0,
+        "insulin_dose": 2.5,
+        "current_glucose": 120.0,
+        "notes": "Test meal log",
+        "is_evening": false,
+        "is_empty_stomach": false,
+        "id": "2e12aa89-07fb-4d40-9857-2b9c0e5a75a6",
+        "confirmed_at": "2026-01-24T14:22:18.569278"
+      }
+    },
+    {
+      "endpoint": "/meals",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Retrieved 10 meals",
+      "timestamp": "2026-01-24T14:22:18.610414",
+      "response_data": [
+        {
+          "meal_analysis_id": "cf2eac43-5ae5-4148-ade6-dd3804649981",
+          "foods": [
+            {
+              "name": "Grilled Chicken Salad",
+              "canonical_name": "chicken_salad",
+              "category": "mixed_meal",
+              "portion": "1 serving",
+              "carbs": 25.0
+            }
+          ],
+          "total_carbs": 25.0,
+          "insulin_dose": 2.5,
+          "current_glucose": 120.0,
+          "notes": "Test meal log",
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "2e12aa89-07fb-4d40-9857-2b9c0e5a75a6",
+          "confirmed_at": "2026-01-24T14:22:18.569000"
+        },
+        {
+          "meal_analysis_id": "0849e35b-f166-49cc-ba0a-4bf108c6432b",
+          "foods": [],
+          "total_carbs": 0.0,
+          "insulin_dose": 0.0,
+          "current_glucose": null,
+          "notes": null,
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "9d6e20c4-0df4-433c-ae7b-62b3a70c0ffc",
+          "confirmed_at": "2026-01-24T13:55:24.646000"
+        },
+        {
+          "meal_analysis_id": "0849e35b-f166-49cc-ba0a-4bf108c6432b",
+          "foods": [],
+          "total_carbs": 0.0,
+          "insulin_dose": 0.0,
+          "current_glucose": null,
+          "notes": null,
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "88917e85-b5d2-4853-bcfc-189c426ff0c4",
+          "confirmed_at": "2026-01-24T13:55:24.199000"
+        },
+        {
+          "meal_analysis_id": "2b6d1bb7-1929-44d6-a572-15d7f48a05d5",
+          "foods": [
+            {
+              "name": "Spaghetti",
+              "canonical_name": "spaghetti",
+              "category": "mixed_meal",
+              "short_description": "Spaghetti with sauce",
+              "portion": "1.5 cups",
+              "portion_grams": 300,
+              "carbs_min": 55,
+              "carbs_max": 65,
+              "confidence": 0.9,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Meatballs (3)",
+              "canonical_name": "meatballs",
+              "category": "protein",
+              "short_description": "Beef meatballs",
+              "portion": "medium",
+              "portion_grams": 120,
+              "carbs_min": 8,
+              "carbs_max": 12,
+              "confidence": 0.85,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Marinara Sauce",
+              "canonical_name": "marinara",
+              "category": "vegetable",
+              "short_description": "Tomato sauce",
+              "portion": "0.5 cup",
+              "portion_grams": 125,
+              "carbs_min": 8,
+              "carbs_max": 12,
+              "confidence": 0.85,
+              "needs_confirmation": false
+            }
+          ],
+          "total_carbs": 80.0,
+          "insulin_dose": 8.5,
+          "current_glucose": 120.0,
+          "notes": null,
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "a41fdbb8-1c5e-4554-82d7-f5d758993421",
+          "confirmed_at": "2026-01-24T13:55:01.478000"
+        },
+        {
+          "meal_analysis_id": "959ec94d-40e9-4661-b073-a625955723b5",
+          "foods": [
+            {
+              "name": "Noodles",
+              "canonical_name": "Noodles",
+              "category": "mixed_meal",
+              "short_description": "Cooked noodles with mixed vegetables",
+              "portion": "1 serving",
+              "portion_grams": 150,
+              "carbs_min": 50,
+              "carbs_max": 60,
+              "confidence": 0.9,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Mixed Vegetables",
+              "canonical_name": "Vegetables",
+              "category": "vegetable",
+              "short_description": "Chopped mixed vegetables including carrots and peppers",
+              "portion": "0.5 cup",
+              "portion_grams": 50,
+              "carbs_min": 5,
+              "carbs_max": 10,
+              "confidence": 0.8,
+              "needs_confirmation": false
+            }
+          ],
+          "total_carbs": 62.5,
+          "insulin_dose": 11.25,
+          "current_glucose": 350.0,
+          "notes": "Empty stomach",
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "d42505b6-9875-48ab-8f61-34732d8a7c29",
+          "confirmed_at": "2026-01-24T12:59:02.168000"
+        },
+        {
+          "meal_analysis_id": "959ec94d-40e9-4661-b073-a625955723b5",
+          "foods": [
+            {
+              "name": "Noodles",
+              "canonical_name": "Noodles",
+              "category": "mixed_meal",
+              "short_description": "Cooked noodles with mixed vegetables",
+              "portion": "1 serving",
+              "portion_grams": 150,
+              "carbs_min": 50,
+              "carbs_max": 60,
+              "confidence": 0.9,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Mixed Vegetables",
+              "canonical_name": "Vegetables",
+              "category": "vegetable",
+              "short_description": "Chopped mixed vegetables including carrots and peppers",
+              "portion": "0.5 cup",
+              "portion_grams": 50,
+              "carbs_min": 5,
+              "carbs_max": 10,
+              "confidence": 0.8,
+              "needs_confirmation": false
+            }
+          ],
+          "total_carbs": 62.5,
+          "insulin_dose": 6.25,
+          "current_glucose": 100.0,
+          "notes": "Empty stomach",
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "0c8afe0a-533a-480e-b770-38b8f991b086",
+          "confirmed_at": "2026-01-24T12:58:53.385000"
+        },
+        {
+          "meal_analysis_id": "959ec94d-40e9-4661-b073-a625955723b5",
+          "foods": [
+            {
+              "name": "Noodles",
+              "canonical_name": "Noodles",
+              "category": "mixed_meal",
+              "short_description": "Cooked noodles with mixed vegetables",
+              "portion": "1 serving",
+              "portion_grams": 150,
+              "carbs_min": 50,
+              "carbs_max": 60,
+              "confidence": 0.9,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Mixed Vegetables",
+              "canonical_name": "Vegetables",
+              "category": "vegetable",
+              "short_description": "Chopped mixed vegetables including carrots and peppers",
+              "portion": "0.5 cup",
+              "portion_grams": 50,
+              "carbs_min": 5,
+              "carbs_max": 10,
+              "confidence": 0.8,
+              "needs_confirmation": false
+            }
+          ],
+          "total_carbs": 62.5,
+          "insulin_dose": 6.25,
+          "current_glucose": null,
+          "notes": null,
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "80821c1c-e7fd-472d-a884-ce7994335c53",
+          "confirmed_at": "2026-01-24T12:58:24.316000"
+        },
+        {
+          "meal_analysis_id": "959ec94d-40e9-4661-b073-a625955723b5",
+          "foods": [
+            {
+              "name": "Noodles",
+              "canonical_name": "Noodles",
+              "category": "mixed_meal",
+              "short_description": "Cooked noodles with mixed vegetables",
+              "portion": "1 serving",
+              "portion_grams": 150,
+              "carbs_min": 50,
+              "carbs_max": 60,
+              "confidence": 0.9,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Mixed Vegetables",
+              "canonical_name": "Vegetables",
+              "category": "vegetable",
+              "short_description": "Chopped mixed vegetables including carrots and peppers",
+              "portion": "0.5 cup",
+              "portion_grams": 50,
+              "carbs_min": 5,
+              "carbs_max": 10,
+              "confidence": 0.8,
+              "needs_confirmation": false
+            }
+          ],
+          "total_carbs": 62.5,
+          "insulin_dose": 6.25,
+          "current_glucose": null,
+          "notes": null,
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "d50f1518-4742-4924-95ef-9e7944c59e82",
+          "confirmed_at": "2026-01-24T12:58:20.755000"
+        },
+        {
+          "meal_analysis_id": "34d61caf-4b6c-4165-b85a-8e56de647b79",
+          "foods": [
+            {
+              "name": "Spaghetti",
+              "canonical_name": "spaghetti",
+              "category": "mixed_meal",
+              "short_description": "Spaghetti with sauce",
+              "portion": "1.5 cups",
+              "portion_grams": 300,
+              "carbs_min": 55,
+              "carbs_max": 65,
+              "confidence": 0.9,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Meatballs (3)",
+              "canonical_name": "meatballs",
+              "category": "protein",
+              "short_description": "Beef meatballs",
+              "portion": "medium",
+              "portion_grams": 120,
+              "carbs_min": 8,
+              "carbs_max": 12,
+              "confidence": 0.85,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Marinara Sauce",
+              "canonical_name": "marinara",
+              "category": "vegetable",
+              "short_description": "Tomato sauce",
+              "portion": "0.5 cup",
+              "portion_grams": 125,
+              "carbs_min": 8,
+              "carbs_max": 12,
+              "confidence": 0.85,
+              "needs_confirmation": false
+            }
+          ],
+          "total_carbs": 80.0,
+          "insulin_dose": 8.5,
+          "current_glucose": 120.0,
+          "notes": null,
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "0efe9aa6-fa85-4994-a315-eb3f9bbae193",
+          "confirmed_at": "2026-01-23T20:42:06.947000"
+        },
+        {
+          "meal_analysis_id": "22b5674d-9d5a-4b24-b9b6-5184df089aac",
+          "foods": [
+            {
+              "name": "Spaghetti",
+              "canonical_name": "spaghetti",
+              "category": "mixed_meal",
+              "short_description": "Spaghetti with sauce",
+              "portion": "1.5 cups",
+              "portion_grams": 300,
+              "carbs_min": 55,
+              "carbs_max": 65,
+              "confidence": 0.9,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Meatballs (3)",
+              "canonical_name": "meatballs",
+              "category": "protein",
+              "short_description": "Beef meatballs",
+              "portion": "medium",
+              "portion_grams": 120,
+              "carbs_min": 8,
+              "carbs_max": 12,
+              "confidence": 0.85,
+              "needs_confirmation": false
+            },
+            {
+              "name": "Marinara Sauce",
+              "canonical_name": "marinara",
+              "category": "vegetable",
+              "short_description": "Tomato sauce",
+              "portion": "0.5 cup",
+              "portion_grams": 125,
+              "carbs_min": 8,
+              "carbs_max": 12,
+              "confidence": 0.85,
+              "needs_confirmation": false
+            }
+          ],
+          "total_carbs": 80.0,
+          "insulin_dose": 8.5,
+          "current_glucose": 120.0,
+          "notes": null,
+          "is_evening": false,
+          "is_empty_stomach": false,
+          "id": "8ed95f4a-5db3-4fec-a9a0-6ee262fd8260",
+          "confirmed_at": "2026-01-23T20:38:24.041000"
+        }
+      ]
+    },
+    {
+      "endpoint": "/meals/2e12aa89-07fb-4d40-9857-2b9c0e5a75a6",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Specific meal retrieved",
+      "timestamp": "2026-01-24T14:22:18.647739",
+      "response_data": {
+        "meal_analysis_id": "cf2eac43-5ae5-4148-ade6-dd3804649981",
+        "foods": [
+          {
+            "name": "Grilled Chicken Salad",
+            "canonical_name": "chicken_salad",
+            "category": "mixed_meal",
+            "portion": "1 serving",
+            "carbs": 25.0
+          }
+        ],
+        "total_carbs": 25.0,
+        "insulin_dose": 2.5,
+        "current_glucose": 120.0,
+        "notes": "Test meal log",
+        "is_evening": false,
+        "is_empty_stomach": false,
+        "id": "2e12aa89-07fb-4d40-9857-2b9c0e5a75a6",
+        "confirmed_at": "2026-01-24T14:22:18.569000"
+      }
+    },
+    {
+      "endpoint": "/home/overview",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Overview: 8 meals, 355.0g carbs",
+      "timestamp": "2026-01-24T14:22:18.690442",
+      "response_data": {
+        "date": "2026-01-24T00:00:00",
+        "current_hour": 14,
+        "is_evening": false,
+        "total_carbs_today": 355.0,
+        "total_insulin_today": 41.0,
+        "meals_logged_today": 8,
+        "streak_days": 2,
+        "last_meal": {
+          "foods": [
+            {
+              "name": "Grilled Chicken Salad",
+              "canonical_name": "chicken_salad",
+              "category": "mixed_meal",
+              "portion": "1 serving",
+              "carbs": 25.0
+            }
+          ],
+          "carbs": 25.0,
+          "time": "02:22 PM"
+        },
+        "last_insulin_suggestion": {
+          "min": 1.0,
+          "max": 6.0,
+          "timestamp": "2026-01-24T14:22:18.484355",
+          "explanation": "Based on ~30g carbs with your ICR of 1:10. We're less certain about this meal - wider range provided. Range: 1.0 \u2013 6.0 units."
+        },
+        "cgm_trend": {
+          "value": 121,
+          "trend": "stable",
+          "timestamp": "2026-01-24T13:54:06.162000",
+          "source": "mock"
+        },
+        "progress": {
+          "carbs_logged": 100,
+          "meals_logged": 100,
+          "stability_score": 75
+        },
+        "status": {
+          "status": "stable",
+          "message": "Great consistency today! You're building valuable data.",
+          "tone": "encouraging"
+        },
+        "encouraging_message": "You're building healthy habits! \ud83c\udf31",
+        "cgm_connected": false,
+        "glp1_enabled": false,
+        "quick_actions": [
+          {
+            "id": "snap_meal",
+            "title": "Snap Meal",
+            "icon": "camera",
+            "route": "/camera"
+          },
+          {
+            "id": "log_manual",
+            "title": "Log Without Photo",
+            "icon": "create",
+            "route": "/manual-log"
+          },
+          {
+            "id": "ask_coach",
+            "title": "Ask Coach",
+            "icon": "chatbubbles",
+            "route": "/(tabs)/chat"
+          }
+        ],
+        "evening_tip": null,
+        "evening_mode_active": null
+      }
+    },
+    {
+      "endpoint": "/insights/daily",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Daily insights for 7 days",
+      "timestamp": "2026-01-24T14:22:18.731777",
+      "response_data": {
+        "days": 7,
+        "data": {
+          "2026-01-24": {
+            "carbs": 355.0,
+            "insulin": 41.0,
+            "meals": 8,
+            "avg_glucose": 114.7
+          },
+          "2026-01-23": {
+            "carbs": 560.0,
+            "insulin": 56.0,
+            "meals": 12,
+            "avg_glucose": 115.4
+          },
+          "2026-01-22": {
+            "carbs": 0,
+            "insulin": 0,
+            "meals": 0,
+            "avg_glucose": 113.6
+          },
+          "2026-01-21": {
+            "carbs": 0,
+            "insulin": 0,
+            "meals": 0,
+            "avg_glucose": 116.7
+          },
+          "2026-01-20": {
+            "carbs": 0,
+            "insulin": 0,
+            "meals": 0,
+            "avg_glucose": null
+          },
+          "2026-01-19": {
+            "carbs": 0,
+            "insulin": 0,
+            "meals": 0,
+            "avg_glucose": null
+          },
+          "2026-01-18": {
+            "carbs": 0,
+            "insulin": 0,
+            "meals": 0,
+            "avg_glucose": null
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "/insights/trends",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Found 1 trend insights",
+      "timestamp": "2026-01-24T14:22:18.770850",
+      "response_data": {
+        "insights": [
+          {
+            "type": "tip",
+            "title": "Keep Logging",
+            "message": "Log more meals to unlock personalized insights about your patterns.",
+            "icon": "information-circle"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/insights/time-in-range",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Time in range data available: True",
+      "timestamp": "2026-01-24T14:22:18.851155",
+      "response_data": {
+        "has_data": true,
+        "days": 7,
+        "total_readings": 1152,
+        "in_range_percent": 100.0,
+        "below_range_percent": 0.0,
+        "above_range_percent": 0.0,
+        "average_glucose": 114.9
+      }
+    },
+    {
+      "endpoint": "/cgm/generate-mock",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Generated 288 CGM readings",
+      "timestamp": "2026-01-24T14:22:18.932102",
+      "response_data": {
+        "generated": 288,
+        "hours": 24
+      }
+    },
+    {
+      "endpoint": "/cgm/readings",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Retrieved 642 CGM readings",
+      "timestamp": "2026-01-24T14:22:18.978928",
+      "response_data": [
+        {
+          "id": "5fd74f30-9e12-455a-b3c2-3040e0a40d17",
+          "value": 164,
+          "timestamp": "2026-01-23T14:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bb2848bc-a89c-4c85-84f2-deede7e3c277",
+          "value": 128,
+          "timestamp": "2026-01-23T14:26:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "81f6bfd1-21ff-4296-8920-258b59c449c3",
+          "value": 123,
+          "timestamp": "2026-01-23T14:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e7050ba2-25a4-4dc6-b0e2-0b3f6ed5fe54",
+          "value": 142,
+          "timestamp": "2026-01-23T14:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "469dee08-b319-4865-bc26-41ea9cddffcc",
+          "value": 154,
+          "timestamp": "2026-01-23T14:31:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "137f1ea9-bdba-4eac-a4a0-9ab54c9519c2",
+          "value": 155,
+          "timestamp": "2026-01-23T14:32:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "df95aaed-fa59-4bff-b59d-841764e645d7",
+          "value": 145,
+          "timestamp": "2026-01-23T14:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "82d88b15-d481-4f22-bf32-bb5a63514109",
+          "value": 149,
+          "timestamp": "2026-01-23T14:36:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "8f827699-5f8a-49ab-a58a-f0d7b8276820",
+          "value": 150,
+          "timestamp": "2026-01-23T14:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ec1b5b63-bc59-4881-8388-1102bf59c642",
+          "value": 149,
+          "timestamp": "2026-01-23T14:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d3f015e7-1723-4240-b1cd-3c2f9a2f7183",
+          "value": 167,
+          "timestamp": "2026-01-23T14:41:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3b0a4650-8a8c-4310-aef8-efab2d8a5035",
+          "value": 141,
+          "timestamp": "2026-01-23T14:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "56d1c66b-ed05-459b-a52f-678d369531b4",
+          "value": 133,
+          "timestamp": "2026-01-23T14:44:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "4309979e-6f4b-4c8d-9ba3-1c0dec57ac66",
+          "value": 144,
+          "timestamp": "2026-01-23T14:46:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6781977d-6f95-4db6-8484-915ccb81308d",
+          "value": 126,
+          "timestamp": "2026-01-23T14:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "10c81e98-6bc8-4c7d-806b-1148cac163a6",
+          "value": 152,
+          "timestamp": "2026-01-23T14:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a1d42d1c-2c5a-42e5-8c4e-33863b63af89",
+          "value": 155,
+          "timestamp": "2026-01-23T14:51:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a42fa356-8023-462c-a892-151de52ef7af",
+          "value": 156,
+          "timestamp": "2026-01-23T14:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1aff6cba-3ca3-467a-b3b1-af34b3095d0a",
+          "value": 133,
+          "timestamp": "2026-01-23T14:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6857fe06-3183-40d7-978e-5faaf88ff84b",
+          "value": 151,
+          "timestamp": "2026-01-23T14:56:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1b88cfa7-92e0-4bb7-bb4d-31d44763163a",
+          "value": 134,
+          "timestamp": "2026-01-23T14:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ea453410-7f97-4dae-8fbc-58926c78ee3f",
+          "value": 133,
+          "timestamp": "2026-01-23T14:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "12502f71-e648-4265-bab2-c85e8c8266ed",
+          "value": 87,
+          "timestamp": "2026-01-23T15:01:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "00695bea-2a7d-4117-b488-1e0b5752cf40",
+          "value": 101,
+          "timestamp": "2026-01-23T15:02:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "dc4d1b5a-1ddb-4c4d-a0ec-082d7fbe71b7",
+          "value": 85,
+          "timestamp": "2026-01-23T15:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "76731a56-7c71-4527-8c3f-3235439bfdbd",
+          "value": 98,
+          "timestamp": "2026-01-23T15:06:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "7c93bf89-627e-4616-8eb3-44d5f45713a0",
+          "value": 89,
+          "timestamp": "2026-01-23T15:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8d21afd2-91f5-43ad-ae34-63eddf5b1afe",
+          "value": 92,
+          "timestamp": "2026-01-23T15:09:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "2825451b-37e7-4974-b648-b41bc66089fc",
+          "value": 96,
+          "timestamp": "2026-01-23T15:11:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "33d288e2-6093-4640-a49a-fc56ed387012",
+          "value": 115,
+          "timestamp": "2026-01-23T15:12:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "1a749f5e-ce02-45c6-9e98-283f3c2e07cb",
+          "value": 108,
+          "timestamp": "2026-01-23T15:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "81e6ac83-10a1-4d68-912f-bd6fa81b625c",
+          "value": 101,
+          "timestamp": "2026-01-23T15:16:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a7436cc9-85cf-4de2-9a47-b13e6e352177",
+          "value": 93,
+          "timestamp": "2026-01-23T15:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "73b8d8fc-a5ae-49f2-b5bd-9b4139b05918",
+          "value": 111,
+          "timestamp": "2026-01-23T15:19:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "e8c9e716-445d-46da-bc0f-326245574183",
+          "value": 89,
+          "timestamp": "2026-01-23T15:21:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c1ddd7b7-000b-45d3-8a67-5a1d2b472bc2",
+          "value": 107,
+          "timestamp": "2026-01-23T15:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "94e39c98-182a-4a22-8d4b-bb1a85269fe9",
+          "value": 86,
+          "timestamp": "2026-01-23T15:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3bf2e842-2267-4a27-9c90-ebb372e21d95",
+          "value": 102,
+          "timestamp": "2026-01-23T15:26:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0f58648b-81d0-48a1-8311-048ec263faab",
+          "value": 96,
+          "timestamp": "2026-01-23T15:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "37aafafb-7f1f-42d4-9d3e-8b4b3dd8b8fa",
+          "value": 103,
+          "timestamp": "2026-01-23T15:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7fc16755-d2fa-4933-92fe-5d07a105b647",
+          "value": 87,
+          "timestamp": "2026-01-23T15:31:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f5fef187-2820-494a-9386-c1623fc2e5a8",
+          "value": 100,
+          "timestamp": "2026-01-23T15:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "254e2b4c-db77-41e2-ab13-8f4d228a14d8",
+          "value": 97,
+          "timestamp": "2026-01-23T15:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f30cbb98-0548-435e-8663-5fb629222add",
+          "value": 90,
+          "timestamp": "2026-01-23T15:36:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b1859190-2944-42ec-a42e-4f451b1663a6",
+          "value": 98,
+          "timestamp": "2026-01-23T15:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0c9173d9-dae8-4356-a50d-5441a2537b65",
+          "value": 95,
+          "timestamp": "2026-01-23T15:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1839b856-3f94-47f8-bbe2-bc125a7e73fd",
+          "value": 93,
+          "timestamp": "2026-01-23T15:41:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0b25f3a5-71a4-4f97-97f0-8b5abdfc141f",
+          "value": 85,
+          "timestamp": "2026-01-23T15:42:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "b16ec6bd-11c8-4037-9197-42436a7cf59b",
+          "value": 91,
+          "timestamp": "2026-01-23T15:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "53e92be2-5ea8-4051-b3a8-eacceb27d0d1",
+          "value": 114,
+          "timestamp": "2026-01-23T15:46:39.577000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "6ab0a1f4-e2d0-4d6a-bfd4-0f752294f4ab",
+          "value": 87,
+          "timestamp": "2026-01-23T15:47:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "7cefafc3-a6ac-497a-aba5-ed20c5f2c20b",
+          "value": 85,
+          "timestamp": "2026-01-23T15:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7281f0f9-48a4-4631-b891-bad439f8a445",
+          "value": 93,
+          "timestamp": "2026-01-23T15:51:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "df407fd4-2252-4526-8a52-3c9e75d3cabe",
+          "value": 111,
+          "timestamp": "2026-01-23T15:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "21a282c6-db53-4471-b425-b1ad544e43cd",
+          "value": 89,
+          "timestamp": "2026-01-23T15:54:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "1b30920b-2aa7-47d2-9c4b-0e73719f4d37",
+          "value": 104,
+          "timestamp": "2026-01-23T15:56:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "f58f410c-a66f-46ac-a0b7-4bb0572397f2",
+          "value": 95,
+          "timestamp": "2026-01-23T15:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ecc63d15-e9fc-47df-ad1b-440fd197f5f5",
+          "value": 93,
+          "timestamp": "2026-01-23T15:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "24f9edb9-6911-41b0-85ed-f75523a65ae8",
+          "value": 95,
+          "timestamp": "2026-01-23T16:01:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "e1867e5f-9968-446a-9b9a-891a5b0a1d73",
+          "value": 105,
+          "timestamp": "2026-01-23T16:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b424189d-0bca-4974-a886-02cdeae27247",
+          "value": 94,
+          "timestamp": "2026-01-23T16:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "61de5457-8971-46d8-8779-6d792c4f4f0b",
+          "value": 108,
+          "timestamp": "2026-01-23T16:06:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "825e5226-a73b-4054-975e-5b0aeda40b84",
+          "value": 89,
+          "timestamp": "2026-01-23T16:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2b22fb44-16e8-4e12-b809-c7fc59d345c5",
+          "value": 109,
+          "timestamp": "2026-01-23T16:09:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "44290bbf-d39b-4d8f-a867-fcf57c8fbd8b",
+          "value": 90,
+          "timestamp": "2026-01-23T16:11:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5fbd1d75-b7e9-4555-a392-86c5c55cc931",
+          "value": 87,
+          "timestamp": "2026-01-23T16:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "af4f5c89-3b32-46b6-bf50-60b06c8469e8",
+          "value": 112,
+          "timestamp": "2026-01-23T16:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "989f519b-076d-4ce4-902b-3206e912459e",
+          "value": 94,
+          "timestamp": "2026-01-23T16:16:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "04975794-28d5-44fc-a021-ceb95bfe4fe7",
+          "value": 95,
+          "timestamp": "2026-01-23T16:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3664cf67-3caa-4801-876a-6a792657400c",
+          "value": 112,
+          "timestamp": "2026-01-23T16:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f1189b41-e8b2-45a0-a3ef-f9c3ceac62c7",
+          "value": 93,
+          "timestamp": "2026-01-23T16:21:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a4972550-d5fc-4a39-a1d8-78a2f057041d",
+          "value": 90,
+          "timestamp": "2026-01-23T16:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "dc7cff48-6bfa-4b19-8640-9a7fd70c11bd",
+          "value": 104,
+          "timestamp": "2026-01-23T16:24:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "451053e5-e8f9-48c3-87c9-8f8858a22897",
+          "value": 89,
+          "timestamp": "2026-01-23T16:26:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3fee91d5-0b74-4b45-a955-23ca3ca136ea",
+          "value": 102,
+          "timestamp": "2026-01-23T16:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "aa878816-f2a1-47d8-ba19-b3e3f04a237d",
+          "value": 104,
+          "timestamp": "2026-01-23T16:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2d39fa1a-60f3-49d7-9539-6852b2910786",
+          "value": 93,
+          "timestamp": "2026-01-23T16:31:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4ee72e2f-ee9c-4c1e-b78d-36da09329b0c",
+          "value": 93,
+          "timestamp": "2026-01-23T16:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "11c846c3-9cbc-43cd-b343-d1c7be60edb0",
+          "value": 106,
+          "timestamp": "2026-01-23T16:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3cc8d64c-05e9-4b43-9216-9753e6bf8194",
+          "value": 90,
+          "timestamp": "2026-01-23T16:36:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "6a7a2543-4463-4759-a1cd-2a159f9da91e",
+          "value": 94,
+          "timestamp": "2026-01-23T16:37:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "79a34ebd-679e-45a0-b501-0fe1f3b05cb5",
+          "value": 113,
+          "timestamp": "2026-01-23T16:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "605a30ff-7493-45dd-b737-6e0153751f41",
+          "value": 98,
+          "timestamp": "2026-01-23T16:41:39.577000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "80792151-eb2f-4217-b048-e1c9dea9e332",
+          "value": 107,
+          "timestamp": "2026-01-23T16:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2c0145fe-7ab4-45d0-9651-8dd61be3d69a",
+          "value": 114,
+          "timestamp": "2026-01-23T16:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e77e6c3a-d9c6-4d4f-a51c-f8671e581304",
+          "value": 102,
+          "timestamp": "2026-01-23T16:46:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9bb23c01-c6c3-4f20-9b0b-b1889007cc95",
+          "value": 112,
+          "timestamp": "2026-01-23T16:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "120f2eb7-392d-4fa8-8d73-4cee6cebae2e",
+          "value": 97,
+          "timestamp": "2026-01-23T16:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9ad36619-1eeb-411f-bd24-55f5cefeae07",
+          "value": 88,
+          "timestamp": "2026-01-23T16:51:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ff9dec77-6298-4df7-b4be-197c93633175",
+          "value": 101,
+          "timestamp": "2026-01-23T16:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8262f29e-a16f-4c1a-ab00-55c6335c38bd",
+          "value": 100,
+          "timestamp": "2026-01-23T16:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5333c75a-5dc3-425b-9164-464c8d59d525",
+          "value": 96,
+          "timestamp": "2026-01-23T16:56:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b5609500-d5cd-432b-9517-1e3ba789f287",
+          "value": 99,
+          "timestamp": "2026-01-23T16:57:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "51b58241-78bd-4e5a-a95b-7571601db692",
+          "value": 108,
+          "timestamp": "2026-01-23T16:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e53148d2-7119-4f96-8351-accf0a9bd70a",
+          "value": 108,
+          "timestamp": "2026-01-23T17:01:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1d1f8b82-c02b-499d-9a80-4f5016b56e73",
+          "value": 108,
+          "timestamp": "2026-01-23T17:02:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "9325c2a7-dd5a-4db0-95f3-fa4dbc3d14ad",
+          "value": 91,
+          "timestamp": "2026-01-23T17:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "da27651c-5213-46bb-bce7-75e519b7be88",
+          "value": 93,
+          "timestamp": "2026-01-23T17:06:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "907981b3-a4f7-450d-8f7e-986a8229d8d9",
+          "value": 107,
+          "timestamp": "2026-01-23T17:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "846f2fe0-b4fa-4ab0-a619-8a69d822a519",
+          "value": 115,
+          "timestamp": "2026-01-23T17:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1c7d8b11-8574-458d-89e5-876d8d79df8e",
+          "value": 105,
+          "timestamp": "2026-01-23T17:11:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "920df5a3-06a8-4c02-a2df-d822c0afdcbf",
+          "value": 111,
+          "timestamp": "2026-01-23T17:12:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "7ff806d5-b0ba-48e7-b9f6-5b47a189f622",
+          "value": 101,
+          "timestamp": "2026-01-23T17:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2c84fb75-ea48-4e6c-ac86-03bb0ef7651a",
+          "value": 91,
+          "timestamp": "2026-01-23T17:16:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5762ba11-f77b-4c24-928a-a3bbf661f6ba",
+          "value": 108,
+          "timestamp": "2026-01-23T17:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2224fbda-0401-4c9c-a55d-0ce84940e1cc",
+          "value": 89,
+          "timestamp": "2026-01-23T17:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c2706311-8907-4089-b214-151e016996b5",
+          "value": 111,
+          "timestamp": "2026-01-23T17:21:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c78a7c0d-9353-4fe1-b362-e86fe6fa09fb",
+          "value": 94,
+          "timestamp": "2026-01-23T17:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "91865577-1464-422a-bdbb-b98a300b6747",
+          "value": 110,
+          "timestamp": "2026-01-23T17:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "25077ab4-d090-4a06-be2a-0c97b5fcda82",
+          "value": 105,
+          "timestamp": "2026-01-23T17:26:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c54451eb-f5ca-4c3f-b3aa-1d67aec1204f",
+          "value": 107,
+          "timestamp": "2026-01-23T17:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "839b147f-65da-4a34-b623-a18e74681580",
+          "value": 115,
+          "timestamp": "2026-01-23T17:29:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "cac3c4fd-1908-42f7-ae3a-890409badbbb",
+          "value": 95,
+          "timestamp": "2026-01-23T17:31:39.577000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "3d68d6ff-0534-491e-967f-9ca0fda69fbe",
+          "value": 112,
+          "timestamp": "2026-01-23T17:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d2f0cd1a-00af-4316-bf4d-9426433f42ff",
+          "value": 92,
+          "timestamp": "2026-01-23T17:34:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "ad239da2-a952-4cd2-92ae-6add0167a56e",
+          "value": 103,
+          "timestamp": "2026-01-23T17:36:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4c4324f0-734e-452d-8ee6-364698f4289b",
+          "value": 87,
+          "timestamp": "2026-01-23T17:37:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "39bc2a05-43fd-4462-8139-367cb660862b",
+          "value": 99,
+          "timestamp": "2026-01-23T17:39:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "598182b2-3d86-4416-8d40-7491a4d2f447",
+          "value": 107,
+          "timestamp": "2026-01-23T17:41:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "527afdcb-c7e1-4f31-84e9-17a7be422a85",
+          "value": 102,
+          "timestamp": "2026-01-23T17:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "863d4ddc-f6d0-4816-9389-01bde4d8aa9c",
+          "value": 88,
+          "timestamp": "2026-01-23T17:44:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "d09fd74d-afb8-46a4-a2c5-91c9608feddd",
+          "value": 102,
+          "timestamp": "2026-01-23T17:46:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7b7d34ee-4c07-444a-8c45-56e873c8a0b9",
+          "value": 96,
+          "timestamp": "2026-01-23T17:47:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "8380eec8-0d2d-4fec-938a-f2b2f9f432f2",
+          "value": 86,
+          "timestamp": "2026-01-23T17:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3e9ec267-b893-4169-a881-3974848debe0",
+          "value": 115,
+          "timestamp": "2026-01-23T17:51:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b3956c2d-4924-403c-8b6f-2009ee13774f",
+          "value": 98,
+          "timestamp": "2026-01-23T17:52:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "6e47dc6d-4cb4-4719-9783-7e803270342f",
+          "value": 104,
+          "timestamp": "2026-01-23T17:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c68cbd2f-9a02-4333-ba05-d2a68cbadceb",
+          "value": 97,
+          "timestamp": "2026-01-23T17:56:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3a2d5a1b-4c3a-488c-be03-38f1fc08e4d5",
+          "value": 107,
+          "timestamp": "2026-01-23T17:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "64d68ee5-6a39-46d6-b69c-39713a9eec28",
+          "value": 112,
+          "timestamp": "2026-01-23T17:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ad2afede-c14d-4ee8-8585-3679469e19c2",
+          "value": 130,
+          "timestamp": "2026-01-23T18:01:39.577000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "4af47b67-f61a-4478-8bbe-4e53ab599372",
+          "value": 131,
+          "timestamp": "2026-01-23T18:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1e0f4a4d-1069-4aa9-8226-fdead076e283",
+          "value": 131,
+          "timestamp": "2026-01-23T18:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5c028638-4d92-4eec-a388-fc34c59d37c1",
+          "value": 139,
+          "timestamp": "2026-01-23T18:06:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "768f7609-edb6-47dc-8be8-6aa94b313c04",
+          "value": 144,
+          "timestamp": "2026-01-23T18:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a9b07637-891d-4ab0-9b44-5b21cc1cadc6",
+          "value": 123,
+          "timestamp": "2026-01-23T18:09:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "3147913d-d3b4-4d3b-b643-dc927a0fc64f",
+          "value": 151,
+          "timestamp": "2026-01-23T18:11:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7748f835-0a28-4892-83ee-af842b51310a",
+          "value": 159,
+          "timestamp": "2026-01-23T18:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4d45ec11-123a-4be6-95c9-6f7c3ec4f6fe",
+          "value": 129,
+          "timestamp": "2026-01-23T18:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e3e52290-775e-4bc0-a392-dca4ff0dc240",
+          "value": 129,
+          "timestamp": "2026-01-23T18:16:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9dd99de4-ee0d-4bc4-98b2-35d12767284d",
+          "value": 133,
+          "timestamp": "2026-01-23T18:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ff264283-56df-413e-960b-72fe3139b630",
+          "value": 146,
+          "timestamp": "2026-01-23T18:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9d20b390-ef33-405f-b01b-355707396938",
+          "value": 122,
+          "timestamp": "2026-01-23T18:21:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "caf4a4a5-ba65-462a-8d21-0a81ae78dcde",
+          "value": 139,
+          "timestamp": "2026-01-23T18:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "10292dae-3dc7-4be2-8c38-a69423a02a0a",
+          "value": 131,
+          "timestamp": "2026-01-23T18:24:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "ebd493dc-3a0f-43e5-a8a0-e4dab38c58da",
+          "value": 161,
+          "timestamp": "2026-01-23T18:26:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "608c91eb-0a4c-41b0-871b-ecf44e8a1c63",
+          "value": 142,
+          "timestamp": "2026-01-23T18:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a95770dd-1765-454a-84ce-ca766c0533a7",
+          "value": 143,
+          "timestamp": "2026-01-23T18:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9db645a5-883f-4922-bf89-884b5e341066",
+          "value": 135,
+          "timestamp": "2026-01-23T18:31:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ec71e52a-922c-48d4-a9eb-08d1521cc4f3",
+          "value": 131,
+          "timestamp": "2026-01-23T18:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2424f10f-8996-480e-b40b-f17eb6e51323",
+          "value": 136,
+          "timestamp": "2026-01-23T18:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f6dcc20d-005d-492d-bdbe-4e18a45f40bf",
+          "value": 122,
+          "timestamp": "2026-01-23T18:36:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9772bb67-4d28-4df2-9998-e4c6de18de4d",
+          "value": 153,
+          "timestamp": "2026-01-23T18:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "40c9dc6c-d99c-47ac-8f4a-89a12c324b02",
+          "value": 126,
+          "timestamp": "2026-01-23T18:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "65fc184b-3576-49ec-a239-7b0b4406306b",
+          "value": 160,
+          "timestamp": "2026-01-23T18:41:39.577000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "a70b2506-f21f-41f2-8f2e-e0be8f956451",
+          "value": 146,
+          "timestamp": "2026-01-23T18:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0801be3f-732e-4169-82d3-0e4bf752529c",
+          "value": 143,
+          "timestamp": "2026-01-23T18:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "265bc1d3-18ab-4f1a-9599-5a78bd40c1e7",
+          "value": 142,
+          "timestamp": "2026-01-23T18:46:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3f53c1c5-b084-44b8-989a-2f4412a30572",
+          "value": 139,
+          "timestamp": "2026-01-23T18:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b88feec6-2493-4b08-b301-8d2d0de31b55",
+          "value": 158,
+          "timestamp": "2026-01-23T18:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "11b78c27-b365-458b-bf5e-100e528da343",
+          "value": 154,
+          "timestamp": "2026-01-23T18:51:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "486a91c7-c5b1-4134-928a-a13c10f30b58",
+          "value": 131,
+          "timestamp": "2026-01-23T18:52:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "2a40b0f6-bb3a-411d-b1ad-aa1c09057508",
+          "value": 142,
+          "timestamp": "2026-01-23T18:54:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "eb324809-d0ed-4e99-90b7-e46c16de64dd",
+          "value": 162,
+          "timestamp": "2026-01-23T18:56:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5d94d8f7-3d63-45a3-bbd1-07fb71abb974",
+          "value": 144,
+          "timestamp": "2026-01-23T18:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c6a1071a-9069-4b07-ac79-056fa50fc2fe",
+          "value": 142,
+          "timestamp": "2026-01-23T18:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d380adfc-5c3c-42a4-9993-1227c03ea3a2",
+          "value": 138,
+          "timestamp": "2026-01-23T19:01:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e1d3e113-b31a-4045-b57e-1550fd90a9e5",
+          "value": 125,
+          "timestamp": "2026-01-23T19:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "366b62df-0ba4-4066-a830-6b37f98e6075",
+          "value": 155,
+          "timestamp": "2026-01-23T19:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3f17b004-0248-4d6c-9f74-4d30bb69f321",
+          "value": 147,
+          "timestamp": "2026-01-23T19:06:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a43eef9d-c08a-4e79-b776-213e9a287d42",
+          "value": 140,
+          "timestamp": "2026-01-23T19:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4655c1bb-ed20-45df-9380-9a1ffe6ad597",
+          "value": 163,
+          "timestamp": "2026-01-23T19:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5fa1d2c7-566e-4d32-83f5-f075b311d29b",
+          "value": 139,
+          "timestamp": "2026-01-23T19:11:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5223f669-7d10-42c4-90bf-83ecd833e6db",
+          "value": 165,
+          "timestamp": "2026-01-23T19:12:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "86cf51cc-2454-445a-9320-3486a53b3a31",
+          "value": 165,
+          "timestamp": "2026-01-23T19:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1cde225f-ce65-4f64-ace1-e8b06027c0ae",
+          "value": 140,
+          "timestamp": "2026-01-23T19:16:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9c1605ee-66c7-4d50-ab8f-797b689d8ea7",
+          "value": 122,
+          "timestamp": "2026-01-23T19:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "282fc895-adc9-4232-aa4a-dcdd5611d7d5",
+          "value": 119,
+          "timestamp": "2026-01-23T19:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7779c0d7-bacd-40e4-b576-0131f93aca3b",
+          "value": 145,
+          "timestamp": "2026-01-23T19:21:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5c9e059a-b21a-4581-9db4-660d6907d59a",
+          "value": 144,
+          "timestamp": "2026-01-23T19:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "96040fcb-9e2d-4e83-ba73-b4f281a1df69",
+          "value": 145,
+          "timestamp": "2026-01-23T19:24:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "9fc3b1cf-7523-416f-a327-85ec298e3b20",
+          "value": 137,
+          "timestamp": "2026-01-23T19:26:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f63df269-4427-4f8b-9c2d-c46e4488c4cc",
+          "value": 113,
+          "timestamp": "2026-01-23T19:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "60e6bdf7-98e5-4751-8551-191439636ee0",
+          "value": 134,
+          "timestamp": "2026-01-23T19:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8abf1d82-befc-4f8e-a0f2-33a13e14b1fa",
+          "value": 139,
+          "timestamp": "2026-01-23T19:31:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2570206c-9ded-4a7b-8a07-3d6974dd576c",
+          "value": 113,
+          "timestamp": "2026-01-23T19:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "65377d3a-e4d1-4ce4-aa49-bf82b383e528",
+          "value": 155,
+          "timestamp": "2026-01-23T19:34:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "f1cab59b-bf7d-4cef-a11c-8e32ba512103",
+          "value": 141,
+          "timestamp": "2026-01-23T19:36:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f25a1f92-9a8e-478a-9746-e95c35098370",
+          "value": 161,
+          "timestamp": "2026-01-23T19:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f7014db7-7e03-426d-8b3f-65157fe0650e",
+          "value": 137,
+          "timestamp": "2026-01-23T19:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ab615af6-6447-4674-8ce1-89875e85add5",
+          "value": 134,
+          "timestamp": "2026-01-23T19:41:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c7021779-3281-4160-a988-633bf5fb971b",
+          "value": 128,
+          "timestamp": "2026-01-23T19:42:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "e39b9ba9-15bf-43cf-8b7e-80e25fe0db1e",
+          "value": 139,
+          "timestamp": "2026-01-23T19:44:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "8e1ba9be-6e27-4910-b21d-9a584a9f5a8f",
+          "value": 132,
+          "timestamp": "2026-01-23T19:46:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "50434834-92a0-4c0a-a3ea-d7f65e8d9f35",
+          "value": 125,
+          "timestamp": "2026-01-23T19:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cebd997f-2876-44c9-9f50-719c2420afdd",
+          "value": 158,
+          "timestamp": "2026-01-23T19:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f1e39769-4e58-4ac3-b440-6535486b91fe",
+          "value": 158,
+          "timestamp": "2026-01-23T19:51:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "62d0a588-ff07-4fc4-9276-8ebcf6f0ab70",
+          "value": 138,
+          "timestamp": "2026-01-23T19:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "87e0a42c-8544-402c-bbba-c3139412323d",
+          "value": 157,
+          "timestamp": "2026-01-23T19:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0b0e00bb-bac5-4afd-b96c-a5ace0506429",
+          "value": 140,
+          "timestamp": "2026-01-23T19:56:39.577000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "97b0c4d0-21fe-4f3b-b33c-174085c130cc",
+          "value": 140,
+          "timestamp": "2026-01-23T19:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "63cdceea-d820-4e55-bf6e-4885aae0026b",
+          "value": 122,
+          "timestamp": "2026-01-23T19:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "feb8d13f-dbf3-4d14-bacb-a34078e0ecb8",
+          "value": 153,
+          "timestamp": "2026-01-23T20:01:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f4126cc2-d092-4fdc-8857-286b2633cddd",
+          "value": 140,
+          "timestamp": "2026-01-23T20:02:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "0727b88f-9540-40f0-af81-1146d595e068",
+          "value": 146,
+          "timestamp": "2026-01-23T20:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bdd94e01-1911-49a8-a9df-9a7a303e7c4a",
+          "value": 144,
+          "timestamp": "2026-01-23T20:06:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6c755a03-a60a-4ae3-8f1c-ac632379b154",
+          "value": 133,
+          "timestamp": "2026-01-23T20:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8a48866c-fed2-48fc-ac4a-be1f41b21572",
+          "value": 135,
+          "timestamp": "2026-01-23T20:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "708e2026-0e66-4b2d-99b2-69fd4101f52f",
+          "value": 165,
+          "timestamp": "2026-01-23T20:11:39.577000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "ec477198-ab0b-4c4a-b214-747865506e53",
+          "value": 155,
+          "timestamp": "2026-01-23T20:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "138cb4a5-fc1c-4de7-8839-7618220380f4",
+          "value": 137,
+          "timestamp": "2026-01-23T20:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c7c6c42b-1bd2-44d3-b0cc-8a6b9e88777c",
+          "value": 146,
+          "timestamp": "2026-01-23T20:16:39.577000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "64024aeb-374f-4ba3-9a6c-0782181f5f70",
+          "value": 136,
+          "timestamp": "2026-01-23T20:17:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "27b2421f-56c5-4aa7-9e0b-62611302306c",
+          "value": 149,
+          "timestamp": "2026-01-23T20:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1e59709c-a90a-4936-8d87-e4b908a4612b",
+          "value": 122,
+          "timestamp": "2026-01-23T20:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "13389241-40dd-4a85-bf3e-2e5db6296183",
+          "value": 163,
+          "timestamp": "2026-01-23T20:24:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "b2de0d61-4153-4922-8f05-05a60b654a50",
+          "value": 119,
+          "timestamp": "2026-01-23T20:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "908d4e68-371f-4fd6-8f4a-87ea816cc9d0",
+          "value": 144,
+          "timestamp": "2026-01-23T20:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4bae9904-1b8a-41c6-87e2-86df64406a29",
+          "value": 142,
+          "timestamp": "2026-01-23T20:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "03d3c3e8-03f2-415e-86f1-0e09c060b97f",
+          "value": 137,
+          "timestamp": "2026-01-23T20:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "33b6985c-cc15-450e-9d8f-674d7d19392f",
+          "value": 140,
+          "timestamp": "2026-01-23T20:37:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "31904ae1-73fb-47d1-af69-731bee4a1fd0",
+          "value": 117,
+          "timestamp": "2026-01-23T20:39:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "c824b19d-3c4c-45ad-a174-f98e4047428d",
+          "value": 149,
+          "timestamp": "2026-01-23T20:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7d9ac6d5-cb81-4f62-8883-3e7271ca8697",
+          "value": 142,
+          "timestamp": "2026-01-23T20:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bc0bc572-2e78-42b2-b67f-ab0604426c80",
+          "value": 156,
+          "timestamp": "2026-01-23T20:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "754280f3-5f08-4ba0-831f-c4944a1b457e",
+          "value": 135,
+          "timestamp": "2026-01-23T20:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ebb04904-1594-41a6-a8ae-229c90951b39",
+          "value": 123,
+          "timestamp": "2026-01-23T20:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6ede6849-0d81-4bc9-a1d2-4215737cd649",
+          "value": 149,
+          "timestamp": "2026-01-23T20:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bd75806e-a8af-477f-b4ac-1b5febd36078",
+          "value": 131,
+          "timestamp": "2026-01-23T20:57:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "95d426b9-d113-4ba2-9f43-eaa474e9283e",
+          "value": 131,
+          "timestamp": "2026-01-23T20:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "39c3e8f8-c339-46ac-9160-b6de2ee079c2",
+          "value": 85,
+          "timestamp": "2026-01-23T21:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "dc9ccbe3-f28b-4663-8ab6-e8cb616c1e0d",
+          "value": 104,
+          "timestamp": "2026-01-23T21:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cdd77713-22a0-486b-b808-5b27cfcf6f85",
+          "value": 109,
+          "timestamp": "2026-01-23T21:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f9d2d3b7-57e0-497e-8ca5-0b3352580365",
+          "value": 88,
+          "timestamp": "2026-01-23T21:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8206582a-a8a5-46d2-aec3-5ffa07a40280",
+          "value": 87,
+          "timestamp": "2026-01-23T21:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4d5368cf-4d30-43ea-8f20-5f05b846e83e",
+          "value": 104,
+          "timestamp": "2026-01-23T21:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "399b774e-14d0-48f1-868d-e343cff8540d",
+          "value": 91,
+          "timestamp": "2026-01-23T21:17:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "2c5e9d47-905b-4120-9684-ae3f2602fc83",
+          "value": 109,
+          "timestamp": "2026-01-23T21:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "81ef70cf-1b6e-4f9c-b5f2-ccb872b3e7bb",
+          "value": 87,
+          "timestamp": "2026-01-23T21:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "10ef0685-1c38-4029-9b6d-0afd65811163",
+          "value": 99,
+          "timestamp": "2026-01-23T21:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c905ebf2-83ee-4d74-b9bc-8b3986ac866e",
+          "value": 91,
+          "timestamp": "2026-01-23T21:27:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "7f6a565e-61ed-472c-95fa-926153ce7b82",
+          "value": 95,
+          "timestamp": "2026-01-23T21:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "10cbef6e-ca58-40af-9582-89abda171bb1",
+          "value": 113,
+          "timestamp": "2026-01-23T21:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d352470b-fcdb-49fc-a03e-db62ee7a58e5",
+          "value": 112,
+          "timestamp": "2026-01-23T21:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d3831918-7552-4c27-8e72-ac4b17a7c98d",
+          "value": 90,
+          "timestamp": "2026-01-23T21:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2e92e3d4-687c-4d42-bff9-9b5f5414595f",
+          "value": 103,
+          "timestamp": "2026-01-23T21:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a3e4b242-3131-4810-b112-f0905476e922",
+          "value": 115,
+          "timestamp": "2026-01-23T21:42:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "96044724-cf54-4c8f-9e16-97051e06cdaa",
+          "value": 91,
+          "timestamp": "2026-01-23T21:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5c68c3c2-c0c7-453f-b132-f0b7a0cde154",
+          "value": 111,
+          "timestamp": "2026-01-23T21:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d0a52d78-3695-450f-af5b-1787708660d6",
+          "value": 93,
+          "timestamp": "2026-01-23T21:49:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "fd0f1277-39d0-4532-856a-f63e91455adf",
+          "value": 96,
+          "timestamp": "2026-01-23T21:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "53644b5a-d5a6-4a2a-907e-4a5c90c09244",
+          "value": 101,
+          "timestamp": "2026-01-23T21:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c1d52e55-5a0c-4eef-bbe5-5484e26c9fc2",
+          "value": 92,
+          "timestamp": "2026-01-23T21:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3560795e-5427-4cc9-86e3-0f5e1e62ef91",
+          "value": 105,
+          "timestamp": "2026-01-23T21:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0de9a55d-0063-43b3-bd41-0de053da2f4c",
+          "value": 85,
+          "timestamp": "2026-01-23T22:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b3dd8e4d-fe7a-4af8-8223-b06ffdbb5280",
+          "value": 89,
+          "timestamp": "2026-01-23T22:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4417199e-96ae-4280-8511-a516181b1f10",
+          "value": 115,
+          "timestamp": "2026-01-23T22:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0896d152-2114-4d5c-a14b-cfe5be91c73b",
+          "value": 89,
+          "timestamp": "2026-01-23T22:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d8703631-fa50-49e4-af65-2e0a5b69198a",
+          "value": 106,
+          "timestamp": "2026-01-23T22:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f3570320-e79d-41b3-8c9c-ca44586dbf2e",
+          "value": 104,
+          "timestamp": "2026-01-23T22:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "69679e63-8f76-47c4-9fde-64e877f656f8",
+          "value": 102,
+          "timestamp": "2026-01-23T22:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ff1aae28-6bd2-4f09-9e5c-00f6fc20bdd7",
+          "value": 103,
+          "timestamp": "2026-01-23T22:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "893fb6f4-2adc-4eb1-b775-3ea09f3f73d7",
+          "value": 104,
+          "timestamp": "2026-01-23T22:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5c4c9864-6026-4bcb-8074-09000272be6c",
+          "value": 91,
+          "timestamp": "2026-01-23T22:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3e9790b2-3ef7-4609-a620-64e8e5ea2e5c",
+          "value": 99,
+          "timestamp": "2026-01-23T22:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "917113b7-7fab-46ef-bb16-b5f5bd745572",
+          "value": 96,
+          "timestamp": "2026-01-23T22:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "57d899f9-1d18-44d5-8a36-cacbf03ac522",
+          "value": 89,
+          "timestamp": "2026-01-23T22:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0da86872-b478-46fa-b2e5-308ef27167bc",
+          "value": 111,
+          "timestamp": "2026-01-23T22:34:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "64761911-7dba-4daf-81b5-5fafb684e763",
+          "value": 106,
+          "timestamp": "2026-01-23T22:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "296f2321-c448-4174-825e-967b9d6b32cf",
+          "value": 98,
+          "timestamp": "2026-01-23T22:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cf05edbb-278d-4362-ad3e-902955f34bed",
+          "value": 107,
+          "timestamp": "2026-01-23T22:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "00e89e4c-8aae-44ba-a5ad-2af38a2d88b0",
+          "value": 95,
+          "timestamp": "2026-01-23T22:44:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "c8090986-b312-4fb0-a899-4ab0f6961205",
+          "value": 112,
+          "timestamp": "2026-01-23T22:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3659967c-bd2d-422c-a3b7-d57990e19dd0",
+          "value": 103,
+          "timestamp": "2026-01-23T22:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cb4380a7-bbd3-4574-bee7-75429a76506f",
+          "value": 88,
+          "timestamp": "2026-01-23T22:52:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "8f1cf266-f685-4e5a-92fd-6707b86105e7",
+          "value": 115,
+          "timestamp": "2026-01-23T22:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8e9b6c94-1466-4b32-82be-e6d07608f7a1",
+          "value": 102,
+          "timestamp": "2026-01-23T22:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9750351d-0a21-4646-a3f5-742ea16d4cb6",
+          "value": 99,
+          "timestamp": "2026-01-23T22:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "adeae822-0c69-4c6f-903d-3f58d0b81b06",
+          "value": 112,
+          "timestamp": "2026-01-23T23:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f8c439c7-73f8-4880-ab2e-4f860fc0ffd6",
+          "value": 88,
+          "timestamp": "2026-01-23T23:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f2db8d29-ed4c-478b-8b81-86967e4bd2c8",
+          "value": 115,
+          "timestamp": "2026-01-23T23:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "671af92e-b688-4486-a039-c15cbd78904a",
+          "value": 115,
+          "timestamp": "2026-01-23T23:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3b6aba6b-c557-432e-8aec-0bc7dce97379",
+          "value": 89,
+          "timestamp": "2026-01-23T23:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a8d21495-2580-4f32-8ab3-ad6dcabdba79",
+          "value": 109,
+          "timestamp": "2026-01-23T23:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4f2c04dd-7220-41f5-bc51-aa7fc9743828",
+          "value": 107,
+          "timestamp": "2026-01-23T23:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c7996ec1-9216-4807-b1e2-4ab9e1b17ae5",
+          "value": 96,
+          "timestamp": "2026-01-23T23:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a46b3003-ff45-44e5-aa22-41a1192ebdde",
+          "value": 107,
+          "timestamp": "2026-01-23T23:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ed1b27a7-a6ae-4c9a-ab56-5dad80bd0266",
+          "value": 107,
+          "timestamp": "2026-01-23T23:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a5806639-cbd2-4f9f-9f8c-53403166178d",
+          "value": 87,
+          "timestamp": "2026-01-23T23:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "406e20a4-4827-4bf1-8b17-c6170710d274",
+          "value": 112,
+          "timestamp": "2026-01-23T23:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "32117491-1099-46f6-bfc5-f74acda7df56",
+          "value": 86,
+          "timestamp": "2026-01-23T23:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b7bfbfed-1765-42bd-be0f-f0ffa00de2ef",
+          "value": 108,
+          "timestamp": "2026-01-23T23:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "61432ef9-0248-4679-8e75-22f86a137766",
+          "value": 95,
+          "timestamp": "2026-01-23T23:37:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "b7e2c889-29d4-4c0d-a876-623f1646aced",
+          "value": 103,
+          "timestamp": "2026-01-23T23:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f9654c92-8d09-41b1-a658-f201a307da90",
+          "value": 115,
+          "timestamp": "2026-01-23T23:42:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "5b4daca9-742c-4b22-80e5-afebdf5160da",
+          "value": 107,
+          "timestamp": "2026-01-23T23:44:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "763e8256-2c0b-4616-a30a-409adea71a40",
+          "value": 100,
+          "timestamp": "2026-01-23T23:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "92ecc219-804d-43d3-88c8-0e31c6e1c35f",
+          "value": 104,
+          "timestamp": "2026-01-23T23:49:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "eb368b70-a309-4482-9ca3-2b3e1a0e0b18",
+          "value": 92,
+          "timestamp": "2026-01-23T23:52:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "6ad16055-2de9-4d2e-acfe-41d7814131e2",
+          "value": 99,
+          "timestamp": "2026-01-23T23:54:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "61e14077-008c-49e5-a1c8-0379b6fb3742",
+          "value": 87,
+          "timestamp": "2026-01-23T23:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6601229e-13a9-436c-a88a-b62a94cecf7e",
+          "value": 111,
+          "timestamp": "2026-01-23T23:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "edd53191-68ea-473c-acdf-4ec489ce728b",
+          "value": 97,
+          "timestamp": "2026-01-24T00:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6e504c69-0a33-4927-8202-72ee24803888",
+          "value": 111,
+          "timestamp": "2026-01-24T00:04:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "240022be-5702-4a23-9307-f5966d4d0ff7",
+          "value": 112,
+          "timestamp": "2026-01-24T00:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7edc8bd1-20a4-487c-9282-a4343c99ea2c",
+          "value": 100,
+          "timestamp": "2026-01-24T00:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1730ef2e-7e4d-4f09-a7fb-00aaeaccb419",
+          "value": 95,
+          "timestamp": "2026-01-24T00:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "29c009d4-f2cb-4407-8ef1-511e3dbe9bfc",
+          "value": 111,
+          "timestamp": "2026-01-24T00:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "814c87b0-f5b3-400e-948e-724944877e2d",
+          "value": 86,
+          "timestamp": "2026-01-24T00:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f6696b44-450f-409f-a1eb-c4da7f76011e",
+          "value": 99,
+          "timestamp": "2026-01-24T00:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "512932a8-3f60-4744-aa6d-fbb660180d33",
+          "value": 98,
+          "timestamp": "2026-01-24T00:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "73711961-fc48-4bbb-a970-8b976775cc77",
+          "value": 96,
+          "timestamp": "2026-01-24T00:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "caf2ddd4-0b3c-4a38-a8af-dd36978e94f8",
+          "value": 95,
+          "timestamp": "2026-01-24T00:27:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "717b8c54-6e52-4e4a-b578-70829869e0c6",
+          "value": 86,
+          "timestamp": "2026-01-24T00:29:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "c7bcb5eb-ddc4-4b38-bfb9-ef6c59bb794e",
+          "value": 97,
+          "timestamp": "2026-01-24T00:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0ac44274-b83a-4f3f-bad5-f7ba35847ea3",
+          "value": 110,
+          "timestamp": "2026-01-24T00:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cae6a024-eb9f-4e66-958b-554f422ed6b4",
+          "value": 94,
+          "timestamp": "2026-01-24T00:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "115119dd-021f-4208-8e15-5352e51a2b76",
+          "value": 114,
+          "timestamp": "2026-01-24T00:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "82a9bc02-7f17-4e9b-aca1-3d89b5b95a69",
+          "value": 113,
+          "timestamp": "2026-01-24T00:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6c6ee89b-92dc-4222-b303-f0a729241736",
+          "value": 92,
+          "timestamp": "2026-01-24T00:44:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "2ccb85e4-73a5-49f2-996a-b8ccd82d275e",
+          "value": 100,
+          "timestamp": "2026-01-24T00:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c01fee66-44a7-4e34-be13-fc1c1c3718f6",
+          "value": 90,
+          "timestamp": "2026-01-24T00:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a19693a6-e971-443e-98f9-995ace9af93e",
+          "value": 87,
+          "timestamp": "2026-01-24T00:52:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "41dd1067-aca9-413b-b9ea-76815c3e02ec",
+          "value": 85,
+          "timestamp": "2026-01-24T00:54:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "afd214af-80a9-4577-9bf0-3fc24185ffcb",
+          "value": 97,
+          "timestamp": "2026-01-24T00:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5a0d6407-cbbf-4dd3-a1ba-fe3a23e190bf",
+          "value": 95,
+          "timestamp": "2026-01-24T00:59:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "6d977f64-cfb4-44fc-b073-66fdd363d233",
+          "value": 89,
+          "timestamp": "2026-01-24T01:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "66cd3206-d9a2-4889-afd1-aa0bdad66bff",
+          "value": 87,
+          "timestamp": "2026-01-24T01:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0d9a536d-5c5a-4ee5-a743-7b6d96164b62",
+          "value": 92,
+          "timestamp": "2026-01-24T01:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ac262cb4-a375-4091-8832-cf27f86acb1f",
+          "value": 107,
+          "timestamp": "2026-01-24T01:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c53c3c71-7272-4497-aa8d-cc996ac7df7b",
+          "value": 94,
+          "timestamp": "2026-01-24T01:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "915f3847-b747-4f4d-aad6-6657f831f68d",
+          "value": 88,
+          "timestamp": "2026-01-24T01:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0f1249a4-9a03-475e-884e-978ed595cb85",
+          "value": 111,
+          "timestamp": "2026-01-24T01:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "45e5a317-0d32-48da-9693-111b2c39ce8b",
+          "value": 103,
+          "timestamp": "2026-01-24T01:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "74f41468-29ad-4333-9d9e-bd51635584b7",
+          "value": 107,
+          "timestamp": "2026-01-24T01:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9f75200d-c09a-41f5-9b44-55b696958166",
+          "value": 107,
+          "timestamp": "2026-01-24T01:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c1f481e8-f260-4f22-a28e-44f27d0b47bc",
+          "value": 103,
+          "timestamp": "2026-01-24T01:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "70d25330-4ab8-4c70-b6ed-0d6581639e81",
+          "value": 98,
+          "timestamp": "2026-01-24T01:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5bf7a6ea-3054-4516-9213-cdf9a9339e28",
+          "value": 110,
+          "timestamp": "2026-01-24T01:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2751a760-0e02-4f60-bd61-6496aca47f19",
+          "value": 112,
+          "timestamp": "2026-01-24T01:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "20317f7d-e061-4bc4-a222-a7a1ca8d1eba",
+          "value": 90,
+          "timestamp": "2026-01-24T01:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9ee1b1f9-c47d-4828-bc79-6a4b1ee6d734",
+          "value": 100,
+          "timestamp": "2026-01-24T01:39:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "133a0a42-0265-4b0a-b9c5-42fa542ee4c8",
+          "value": 107,
+          "timestamp": "2026-01-24T01:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b1bce6f0-69ce-4b4d-b33c-0a10dfc5444a",
+          "value": 86,
+          "timestamp": "2026-01-24T01:44:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "377ba43c-1c0b-4ac1-bca4-a0e13415b878",
+          "value": 106,
+          "timestamp": "2026-01-24T01:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d8b812af-3c4a-41b5-bc55-d69d4bae7340",
+          "value": 104,
+          "timestamp": "2026-01-24T01:49:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "1dd7bfff-dce8-4f4a-ae79-ba77e43e7520",
+          "value": 106,
+          "timestamp": "2026-01-24T01:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "13f848ef-b092-4cf5-a7f9-b35e03dddf1a",
+          "value": 89,
+          "timestamp": "2026-01-24T01:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0696171f-9393-4f0f-a29d-0f8efbc8be54",
+          "value": 92,
+          "timestamp": "2026-01-24T01:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "fcb6c09d-d135-418d-9d41-3dd6e3964ec8",
+          "value": 113,
+          "timestamp": "2026-01-24T01:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c94f66d9-5fe0-455f-ba4c-1221ea5af9eb",
+          "value": 107,
+          "timestamp": "2026-01-24T02:02:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "160dd3c9-da42-4c00-b783-7e1c8660018b",
+          "value": 113,
+          "timestamp": "2026-01-24T02:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "35114155-46a7-41f5-ac14-e2294c869c23",
+          "value": 115,
+          "timestamp": "2026-01-24T02:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7f7231e9-0789-4d26-937d-03d3213739c9",
+          "value": 93,
+          "timestamp": "2026-01-24T02:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9f18fef6-877f-49be-b388-9b0e11622755",
+          "value": 112,
+          "timestamp": "2026-01-24T02:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "47a45e5c-0a09-4f67-b9c5-ec13e7939035",
+          "value": 112,
+          "timestamp": "2026-01-24T02:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f5063ec4-3d9e-4a4a-8ce1-deaee1f2478f",
+          "value": 110,
+          "timestamp": "2026-01-24T02:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cbd5011f-194f-4db0-ae17-d4b73e684d6e",
+          "value": 98,
+          "timestamp": "2026-01-24T02:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "62f23483-5d78-4a7e-9d69-8455e72d1bb2",
+          "value": 115,
+          "timestamp": "2026-01-24T02:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "45569983-92a4-47d8-819c-45b4fda61799",
+          "value": 108,
+          "timestamp": "2026-01-24T02:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8cde7ea2-3242-4b00-9df9-64a2b0c91b3f",
+          "value": 106,
+          "timestamp": "2026-01-24T02:27:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "9bae31b8-13fb-4674-8ac2-899b35c7e817",
+          "value": 99,
+          "timestamp": "2026-01-24T02:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5fa35d8b-c668-4059-8584-a7ff8a1abad7",
+          "value": 109,
+          "timestamp": "2026-01-24T02:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "48c8e4bc-5034-46a0-9e87-098f152af6e7",
+          "value": 115,
+          "timestamp": "2026-01-24T02:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "83ed2188-77dd-4a34-829e-1395a8b39e78",
+          "value": 90,
+          "timestamp": "2026-01-24T02:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "76bd4a59-f076-4dda-a258-e3f9ff8a3ffa",
+          "value": 91,
+          "timestamp": "2026-01-24T02:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e4a530f9-ad27-414c-8f9a-96564c73a100",
+          "value": 95,
+          "timestamp": "2026-01-24T02:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bc786eed-8633-4012-9d97-73949db41ae7",
+          "value": 98,
+          "timestamp": "2026-01-24T02:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c1e5768a-9411-4368-bd52-0c232943c5fc",
+          "value": 92,
+          "timestamp": "2026-01-24T02:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "16a237ee-639c-4de6-ab41-a393b760137e",
+          "value": 115,
+          "timestamp": "2026-01-24T02:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "63d8162d-f6aa-41f8-a84d-6a59959dac7f",
+          "value": 111,
+          "timestamp": "2026-01-24T02:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "25247b38-bcc1-44c6-a7ca-6e6b90a9348a",
+          "value": 86,
+          "timestamp": "2026-01-24T02:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1903ee54-028d-432d-a30d-5d33fd2c565f",
+          "value": 102,
+          "timestamp": "2026-01-24T02:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "52dd460f-9ba2-49b8-9588-9499bcc05204",
+          "value": 88,
+          "timestamp": "2026-01-24T02:59:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "b5d62e8f-9bf4-445a-b37e-64c5a66d547e",
+          "value": 106,
+          "timestamp": "2026-01-24T03:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "25405a97-81c2-4279-920c-67006fd96636",
+          "value": 113,
+          "timestamp": "2026-01-24T03:04:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "c816b538-7e8b-4c8d-90c6-9a56adc6dd10",
+          "value": 103,
+          "timestamp": "2026-01-24T03:07:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "40b6eb54-2bfc-4403-9b7a-afa2cce3af96",
+          "value": 111,
+          "timestamp": "2026-01-24T03:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "42ebe20b-f8fb-4ad2-b6aa-703856c304fa",
+          "value": 106,
+          "timestamp": "2026-01-24T03:12:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "0834cfaa-4baa-4409-a625-cfe7688c755a",
+          "value": 110,
+          "timestamp": "2026-01-24T03:14:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "a4ef4fed-5385-46e8-aa85-6394f00887f1",
+          "value": 110,
+          "timestamp": "2026-01-24T03:17:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "8577a7e8-61f7-44c5-ac1c-66f62496da33",
+          "value": 107,
+          "timestamp": "2026-01-24T03:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ea50e672-1cee-4121-9201-94699b06ed5e",
+          "value": 110,
+          "timestamp": "2026-01-24T03:22:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "ed0dc66a-b929-473d-9c4d-506d48c54c92",
+          "value": 88,
+          "timestamp": "2026-01-24T03:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4118a9ca-ec0b-4e8b-99fc-fd03230af098",
+          "value": 108,
+          "timestamp": "2026-01-24T03:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8102bdfb-9ed5-4744-aa5f-f7c903eaf9d3",
+          "value": 86,
+          "timestamp": "2026-01-24T03:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "809de0b4-e142-4e0e-b1a9-d08f21aa7a72",
+          "value": 98,
+          "timestamp": "2026-01-24T03:32:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "7aecfa60-f2f3-4576-942e-9b8bef015a48",
+          "value": 92,
+          "timestamp": "2026-01-24T03:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5bdb12e2-8a0c-46e5-bb2f-8af7678e615c",
+          "value": 113,
+          "timestamp": "2026-01-24T03:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d54296ff-c201-4432-9e9b-99a6c0ee5489",
+          "value": 104,
+          "timestamp": "2026-01-24T03:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1d032c60-09f4-4f93-b129-0cdf67a472f3",
+          "value": 99,
+          "timestamp": "2026-01-24T03:42:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "30651e40-b250-4565-9607-ae09f3182964",
+          "value": 115,
+          "timestamp": "2026-01-24T03:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8948c34c-5e46-4287-9f17-9fd49c8acd03",
+          "value": 88,
+          "timestamp": "2026-01-24T03:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ab9c9d60-ae2f-464f-aee0-cfcd85330db3",
+          "value": 96,
+          "timestamp": "2026-01-24T03:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "38fdf5d1-7b17-4738-b0cc-49cae3d395c5",
+          "value": 108,
+          "timestamp": "2026-01-24T03:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cf4c2cfe-c36d-447c-97d9-dddb088346ee",
+          "value": 108,
+          "timestamp": "2026-01-24T03:54:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "4d2ee691-5618-489f-8127-026950a2d007",
+          "value": 90,
+          "timestamp": "2026-01-24T03:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "71c7e842-4b01-4918-979c-ee9399a41a99",
+          "value": 100,
+          "timestamp": "2026-01-24T03:59:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "2de25aae-d5f4-4231-9432-32608cd34283",
+          "value": 96,
+          "timestamp": "2026-01-24T04:02:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "b544cf52-cfc4-4897-ad54-651e741db9a4",
+          "value": 95,
+          "timestamp": "2026-01-24T04:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b5960b76-1bcd-47e8-8f46-969a940ac9eb",
+          "value": 85,
+          "timestamp": "2026-01-24T04:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3f2f7e86-8ca3-487e-a78f-f83594d720e0",
+          "value": 105,
+          "timestamp": "2026-01-24T04:09:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "668339c1-46da-4290-9534-da05d33698d1",
+          "value": 103,
+          "timestamp": "2026-01-24T04:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ce3af6a6-b757-4dcb-b8fb-106338fd2b27",
+          "value": 112,
+          "timestamp": "2026-01-24T04:14:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "cdaaf676-7392-401a-a84d-0736a1dede26",
+          "value": 85,
+          "timestamp": "2026-01-24T04:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "94c84db2-89ab-4b49-ae57-0b0c0bd1c649",
+          "value": 111,
+          "timestamp": "2026-01-24T04:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d82bb845-b036-49d0-b69f-1ac7d82257c1",
+          "value": 110,
+          "timestamp": "2026-01-24T04:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5fe5c06b-6ad5-4acc-9415-9f2df7a3f97e",
+          "value": 94,
+          "timestamp": "2026-01-24T04:24:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "3e859e09-235f-41b7-9564-e2d80f49372e",
+          "value": 89,
+          "timestamp": "2026-01-24T04:27:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "c7a3e32b-faeb-48f1-a3c3-80f1f4ad6c79",
+          "value": 108,
+          "timestamp": "2026-01-24T04:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "208e6e75-9272-4ad2-926b-b10d2dde0b39",
+          "value": 112,
+          "timestamp": "2026-01-24T04:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "98c42cf8-b86a-40ae-a2e2-665da6dadb41",
+          "value": 87,
+          "timestamp": "2026-01-24T04:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d5912a1f-ac03-4915-96cc-ef40e2e75d1f",
+          "value": 86,
+          "timestamp": "2026-01-24T04:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e69f156e-7465-4314-96ff-e9a7a8f7e5a5",
+          "value": 105,
+          "timestamp": "2026-01-24T04:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "32303c32-a9df-48a5-b9e5-276599ad62d2",
+          "value": 98,
+          "timestamp": "2026-01-24T04:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "95a57da0-536f-4b6e-9039-8680ed24cf27",
+          "value": 90,
+          "timestamp": "2026-01-24T04:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7af6f1b3-8129-4e80-acc0-6565c3d22b03",
+          "value": 114,
+          "timestamp": "2026-01-24T04:47:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "33ceaba9-1804-4adc-b1d7-6da68d5e0cb7",
+          "value": 102,
+          "timestamp": "2026-01-24T04:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "94ec74cc-1b60-46af-ab1d-6fbcdc83e12b",
+          "value": 87,
+          "timestamp": "2026-01-24T04:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d42f27f6-9490-4c69-8860-fd8f8e76e94d",
+          "value": 113,
+          "timestamp": "2026-01-24T04:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "52b5d69e-29f1-4221-b5dd-40ecad7f3e8b",
+          "value": 108,
+          "timestamp": "2026-01-24T04:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "518aabd0-8873-44fd-971b-a59329937d9a",
+          "value": 102,
+          "timestamp": "2026-01-24T04:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "47ec95ab-3f20-47a6-958e-5a560dcb4910",
+          "value": 103,
+          "timestamp": "2026-01-24T05:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "348beff8-883b-432b-a9e0-c673949edc62",
+          "value": 104,
+          "timestamp": "2026-01-24T05:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "162a7408-e4e8-4b3e-be07-8cb68d0a4670",
+          "value": 92,
+          "timestamp": "2026-01-24T05:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bd04d7ef-ce5e-4a2c-9fc9-69ea557a4744",
+          "value": 95,
+          "timestamp": "2026-01-24T05:09:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "cefab219-791c-4121-bdfd-c3385e2bea51",
+          "value": 96,
+          "timestamp": "2026-01-24T05:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8d49b5a0-aae3-45f7-9bce-301855db23fa",
+          "value": 114,
+          "timestamp": "2026-01-24T05:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bd1d6a28-e13a-4d4e-bfa2-548dcaa31370",
+          "value": 109,
+          "timestamp": "2026-01-24T05:17:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "f5be5674-5e39-4852-b98f-d91a5960640c",
+          "value": 113,
+          "timestamp": "2026-01-24T05:19:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "4af5c46d-529e-427b-97f6-6c7d5a609708",
+          "value": 99,
+          "timestamp": "2026-01-24T05:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f4e3e916-5281-427d-9d3e-52ab265fe549",
+          "value": 113,
+          "timestamp": "2026-01-24T05:24:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "0765dc7e-f815-4cac-9612-34e4f04e4bbb",
+          "value": 110,
+          "timestamp": "2026-01-24T05:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f17d0846-4ffa-4686-b162-65ab465f3551",
+          "value": 105,
+          "timestamp": "2026-01-24T05:29:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "7bf7cee5-74a5-4dd2-8612-8910648f8f4f",
+          "value": 96,
+          "timestamp": "2026-01-24T05:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "408cbca7-e6ff-4b0a-b114-52da5cd6fd9c",
+          "value": 86,
+          "timestamp": "2026-01-24T05:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "fb8b724a-bb64-4c51-9046-532badbcc39c",
+          "value": 106,
+          "timestamp": "2026-01-24T05:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "58e427ec-235e-4563-87a7-18fed6672acd",
+          "value": 108,
+          "timestamp": "2026-01-24T05:39:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "636c632a-160b-45ac-8afc-76b4cc6a6ed2",
+          "value": 104,
+          "timestamp": "2026-01-24T05:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0b459e41-c385-4a1f-9fd3-be4b20e2f41c",
+          "value": 90,
+          "timestamp": "2026-01-24T05:44:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "2a2f8148-0d34-4b11-b339-f3084671dcc8",
+          "value": 114,
+          "timestamp": "2026-01-24T05:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "32eed3b6-9567-4d71-99a1-6d0700158194",
+          "value": 103,
+          "timestamp": "2026-01-24T05:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e4cdc2e0-d81b-43e8-85a5-8b7a55ff1cb4",
+          "value": 115,
+          "timestamp": "2026-01-24T05:52:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "6033a3b6-a2ab-442a-8560-fc48b33fc9fa",
+          "value": 113,
+          "timestamp": "2026-01-24T05:54:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "90a6d682-4d95-4e41-8cd9-fd7c0fa78186",
+          "value": 93,
+          "timestamp": "2026-01-24T05:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1ac248a1-6083-4ea4-9fe7-1cc4c044be25",
+          "value": 107,
+          "timestamp": "2026-01-24T05:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cde68d43-123c-4602-8ede-05f0ebd049ff",
+          "value": 90,
+          "timestamp": "2026-01-24T06:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1ac30de3-e6dd-4d4a-b89c-5544dbdcdb92",
+          "value": 101,
+          "timestamp": "2026-01-24T06:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f90f35c3-e729-4282-a2a1-47997f6040da",
+          "value": 86,
+          "timestamp": "2026-01-24T06:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c843e7af-af82-4df2-bdbe-11464ffef6bd",
+          "value": 109,
+          "timestamp": "2026-01-24T06:09:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "9be74acb-e859-47b3-9a25-b215a8525d8d",
+          "value": 87,
+          "timestamp": "2026-01-24T06:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f568bc8e-f58c-4830-be44-95073a67911b",
+          "value": 106,
+          "timestamp": "2026-01-24T06:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "10c90ac4-0550-423a-910a-97fc9fb7bc92",
+          "value": 100,
+          "timestamp": "2026-01-24T06:17:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "ea44b68f-7e1d-4e25-a382-4eca5e75d95c",
+          "value": 105,
+          "timestamp": "2026-01-24T06:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f93c7cb6-77af-4b73-8b18-21b5325c8621",
+          "value": 89,
+          "timestamp": "2026-01-24T06:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4e11223e-31f0-489d-9f0d-afa40ea578b7",
+          "value": 107,
+          "timestamp": "2026-01-24T06:24:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "a95d29d3-f766-488e-b160-35639bf22772",
+          "value": 93,
+          "timestamp": "2026-01-24T06:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "587563f4-d9ea-41b2-bd43-96f1edf9441d",
+          "value": 97,
+          "timestamp": "2026-01-24T06:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "78b0f53e-7bda-41e1-a641-23d8b359e619",
+          "value": 88,
+          "timestamp": "2026-01-24T06:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "62cfab3a-c934-4b19-a6a6-f6e1cd9ff901",
+          "value": 85,
+          "timestamp": "2026-01-24T06:34:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "8e97d013-e7aa-4815-8ed3-38f0ffb41a0e",
+          "value": 97,
+          "timestamp": "2026-01-24T06:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5e7e23e8-b5e6-4068-93dd-2f3e09b4631d",
+          "value": 95,
+          "timestamp": "2026-01-24T06:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b27211f4-6ecc-4798-baa4-fb54454d1a73",
+          "value": 100,
+          "timestamp": "2026-01-24T06:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6df04c0d-3840-4381-82f9-0c3c8287201c",
+          "value": 87,
+          "timestamp": "2026-01-24T06:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0813ef05-c0ac-46ee-bcb2-f6e9b55bfa64",
+          "value": 104,
+          "timestamp": "2026-01-24T06:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "721a7e3f-e475-4fc3-a9ee-fec513f50756",
+          "value": 95,
+          "timestamp": "2026-01-24T06:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f649fc11-7494-4d15-82f6-8b250065be1d",
+          "value": 87,
+          "timestamp": "2026-01-24T06:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "05ddf238-8a2b-41cd-b0b5-1c1006fff7ec",
+          "value": 105,
+          "timestamp": "2026-01-24T06:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "62eaa55c-e1fe-4c33-b6ce-d669e04cb3aa",
+          "value": 106,
+          "timestamp": "2026-01-24T06:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9c7096be-2a5c-417b-8399-eb9138a28f84",
+          "value": 91,
+          "timestamp": "2026-01-24T06:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cffed25a-52e7-43e1-8e03-b84494c61d0c",
+          "value": 123,
+          "timestamp": "2026-01-24T07:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "743e28ca-2ae3-41d3-bd49-f4aceec68c02",
+          "value": 117,
+          "timestamp": "2026-01-24T07:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9b3af847-a9f8-46e7-839f-a58d3478078c",
+          "value": 122,
+          "timestamp": "2026-01-24T07:07:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "276198aa-a345-4e35-bfaf-9c676d2cb897",
+          "value": 129,
+          "timestamp": "2026-01-24T07:09:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "3e74cc52-1ee2-4064-9848-d40dc8689a4e",
+          "value": 156,
+          "timestamp": "2026-01-24T07:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0ebccbcd-6238-46f9-8575-335790f9d2c5",
+          "value": 152,
+          "timestamp": "2026-01-24T07:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "da4de9a6-10df-4448-a1c8-6cf6ca4bed86",
+          "value": 137,
+          "timestamp": "2026-01-24T07:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "269ba0b3-d838-4033-b7d9-e0f401fc5f35",
+          "value": 126,
+          "timestamp": "2026-01-24T07:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "18d89cea-274b-44c9-9af8-178e2234bb0f",
+          "value": 154,
+          "timestamp": "2026-01-24T07:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "77783994-44db-40c5-a4b9-f7a4dcf58a68",
+          "value": 122,
+          "timestamp": "2026-01-24T07:24:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "c57dcf4d-16b1-4a85-8cb3-312a00b8c34f",
+          "value": 124,
+          "timestamp": "2026-01-24T07:27:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "87cdf37b-a63a-4099-ac25-d1b53ec89d08",
+          "value": 138,
+          "timestamp": "2026-01-24T07:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ea84d1b9-e1ad-43b7-9e1f-24b422124c58",
+          "value": 124,
+          "timestamp": "2026-01-24T07:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0138badd-83e1-4bc2-bf30-518332479ca6",
+          "value": 115,
+          "timestamp": "2026-01-24T07:34:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "aab682b2-a4b0-4fd5-bc42-8e568647ebad",
+          "value": 152,
+          "timestamp": "2026-01-24T07:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e476f18c-3783-4c8f-9732-a3c04265d33f",
+          "value": 140,
+          "timestamp": "2026-01-24T07:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3a35e803-a956-4895-87f2-7b95a8ffda64",
+          "value": 132,
+          "timestamp": "2026-01-24T07:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2115aee4-3e73-4f93-852b-13d7eac6ddcc",
+          "value": 142,
+          "timestamp": "2026-01-24T07:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cc823fcc-e7e2-4b0f-9051-c3d76e54d825",
+          "value": 111,
+          "timestamp": "2026-01-24T07:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4613dee3-a6f6-412a-a68b-6106842aad4e",
+          "value": 159,
+          "timestamp": "2026-01-24T07:49:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "9f69f6b0-04bd-4cb6-bcda-c91e73456668",
+          "value": 153,
+          "timestamp": "2026-01-24T07:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "13efb4f8-77a5-4309-b52f-7e0687b8216c",
+          "value": 139,
+          "timestamp": "2026-01-24T07:54:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "a5c5ab6a-bca8-49d0-9e62-43ecfd0417ea",
+          "value": 134,
+          "timestamp": "2026-01-24T07:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "82543204-d20c-4d2b-8be8-bb4b12936836",
+          "value": 127,
+          "timestamp": "2026-01-24T07:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "45eea84e-e6d4-49b7-aeea-84b4da99d662",
+          "value": 123,
+          "timestamp": "2026-01-24T08:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "58a2fc62-bb95-4060-b8e3-1d37a8b569a0",
+          "value": 150,
+          "timestamp": "2026-01-24T08:04:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "5914d6d8-2f16-466c-a123-451faa9f6bc0",
+          "value": 140,
+          "timestamp": "2026-01-24T08:07:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "17d27a5d-7d43-45cd-9d35-29bd953d354a",
+          "value": 150,
+          "timestamp": "2026-01-24T08:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "446ed142-4d42-4e89-98f5-89eb8f23d68c",
+          "value": 137,
+          "timestamp": "2026-01-24T08:12:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "d0424e23-6ff9-4852-8f51-6b1d4b6118fc",
+          "value": 125,
+          "timestamp": "2026-01-24T08:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0904867e-132e-4cbb-a142-848696d38e14",
+          "value": 122,
+          "timestamp": "2026-01-24T08:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "29df5d7e-a90b-4e30-b7cd-c8011d420187",
+          "value": 115,
+          "timestamp": "2026-01-24T08:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "31f71076-e04b-4d17-b363-0428108483de",
+          "value": 145,
+          "timestamp": "2026-01-24T08:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4bb407a0-e6fb-46f8-8ffd-6b3c8d6a41fc",
+          "value": 138,
+          "timestamp": "2026-01-24T08:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5cfb46b8-b848-470e-8575-9019944924d0",
+          "value": 128,
+          "timestamp": "2026-01-24T08:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5d15e80b-9100-4ba3-b72e-a89ae1dda160",
+          "value": 148,
+          "timestamp": "2026-01-24T08:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5b9f2c3e-7bc7-4c01-9652-4f4264e6cf86",
+          "value": 151,
+          "timestamp": "2026-01-24T08:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "62f721ee-7094-49d3-a8c9-72e72eeafc55",
+          "value": 135,
+          "timestamp": "2026-01-24T08:34:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "34e1368f-3e4b-47dd-b5cc-80d0dff27bdd",
+          "value": 144,
+          "timestamp": "2026-01-24T08:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8ff56a2c-19c7-4a68-aa11-40e979e29975",
+          "value": 133,
+          "timestamp": "2026-01-24T08:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "0ace923c-2812-438a-9ef2-7b51a36dc552",
+          "value": 125,
+          "timestamp": "2026-01-24T08:42:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "bc385bc6-1311-418d-a600-4917f156385c",
+          "value": 123,
+          "timestamp": "2026-01-24T08:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "fd0a43f7-c083-449c-b3de-573cf6c324d8",
+          "value": 146,
+          "timestamp": "2026-01-24T08:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "17c5c6b1-00bb-4c80-8a1f-796614f5051b",
+          "value": 132,
+          "timestamp": "2026-01-24T08:49:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "95143687-4181-4261-8517-c1f2445beb26",
+          "value": 133,
+          "timestamp": "2026-01-24T08:52:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "9a6701ac-3f77-4c26-b984-e89a20e463e1",
+          "value": 117,
+          "timestamp": "2026-01-24T08:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2567d1b6-d34d-45fa-89dc-a9e0ef82feb6",
+          "value": 141,
+          "timestamp": "2026-01-24T08:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3e8d747f-edf0-4826-984d-abc5ef050891",
+          "value": 154,
+          "timestamp": "2026-01-24T08:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "01a90a50-9adf-40e7-a8dd-1ef85a14d91f",
+          "value": 129,
+          "timestamp": "2026-01-24T09:02:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "6f788872-5ff5-4819-8a72-1a0f8eb41c03",
+          "value": 147,
+          "timestamp": "2026-01-24T09:04:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "2bb2ae44-8b9e-42ad-b8c0-2769fd708be4",
+          "value": 140,
+          "timestamp": "2026-01-24T09:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "30a98dfc-f624-489d-ab20-3d438a40c633",
+          "value": 149,
+          "timestamp": "2026-01-24T09:09:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "10252266-fa4d-49c0-8e71-c75a42794dda",
+          "value": 115,
+          "timestamp": "2026-01-24T09:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9ef43c49-2592-4eab-a590-1ada90d0f5eb",
+          "value": 132,
+          "timestamp": "2026-01-24T09:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a2136dbd-7971-4b01-be05-ca87cee8dcde",
+          "value": 131,
+          "timestamp": "2026-01-24T09:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d6749358-9d15-4e10-bc44-72d8e3478401",
+          "value": 137,
+          "timestamp": "2026-01-24T09:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cd413d7b-0598-42d3-818f-bdd8c778d4f5",
+          "value": 113,
+          "timestamp": "2026-01-24T09:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "5b7ce5c1-d8be-42b8-b2e8-e73376bf145a",
+          "value": 140,
+          "timestamp": "2026-01-24T09:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d8baad65-8daa-4557-b8c7-cf8b0cdfe66f",
+          "value": 119,
+          "timestamp": "2026-01-24T09:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "26ff4c48-419e-43c6-a92b-60eb68421b12",
+          "value": 140,
+          "timestamp": "2026-01-24T09:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8831569e-279a-4992-ab3c-80bac59fa486",
+          "value": 145,
+          "timestamp": "2026-01-24T09:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7a5a0103-df05-4b14-99cc-b4d776734d14",
+          "value": 136,
+          "timestamp": "2026-01-24T09:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "489a5d13-bac9-4130-b160-3d46265eb934",
+          "value": 145,
+          "timestamp": "2026-01-24T09:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d61c6e24-8b0a-4b78-9dd9-4d9111eb8d1c",
+          "value": 130,
+          "timestamp": "2026-01-24T09:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f0a169f9-51b8-4d33-904a-d61b65966eec",
+          "value": 128,
+          "timestamp": "2026-01-24T09:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "288ed216-d6e6-42a6-ad0e-0126ccf64de6",
+          "value": 146,
+          "timestamp": "2026-01-24T09:44:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "31ce7d2d-204b-42e8-af74-180623797d58",
+          "value": 139,
+          "timestamp": "2026-01-24T09:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ad54af32-b1c4-4a53-845d-c6ba5d636c72",
+          "value": 131,
+          "timestamp": "2026-01-24T09:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f27c05e6-9523-4f1c-a5ba-1d3c6848ccae",
+          "value": 129,
+          "timestamp": "2026-01-24T09:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d14147b5-e728-476e-88e1-a092644fac5b",
+          "value": 152,
+          "timestamp": "2026-01-24T09:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7c164b7d-f3a3-42b8-9993-9365f02ad794",
+          "value": 141,
+          "timestamp": "2026-01-24T09:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "fdcce76c-ecdd-4d24-9a92-f5b1c8d75152",
+          "value": 111,
+          "timestamp": "2026-01-24T09:59:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "ae56a070-5550-4d1f-8528-65eb0dabbae5",
+          "value": 97,
+          "timestamp": "2026-01-24T10:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "666917f6-77b2-4c95-a0cb-a6b9f6192dec",
+          "value": 115,
+          "timestamp": "2026-01-24T10:04:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "adcadba7-c4b7-44f6-a8cf-0f969acfdc6d",
+          "value": 91,
+          "timestamp": "2026-01-24T10:07:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "84b15395-1acd-4e3e-85d9-cea941298c93",
+          "value": 101,
+          "timestamp": "2026-01-24T10:09:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "521f376a-7166-4056-9890-461f827e90c7",
+          "value": 88,
+          "timestamp": "2026-01-24T10:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "171cd9c8-307b-48f6-8499-3885b5fc1ad4",
+          "value": 111,
+          "timestamp": "2026-01-24T10:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b686dc2a-3c5c-4621-9bef-0558abf2d557",
+          "value": 106,
+          "timestamp": "2026-01-24T10:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "73765918-6124-43b9-accb-2dcf2fe9b066",
+          "value": 114,
+          "timestamp": "2026-01-24T10:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7a15f3b9-bd0f-427a-aff2-9a5413194cbe",
+          "value": 114,
+          "timestamp": "2026-01-24T10:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "48cc2350-3fb2-438f-9efd-f1ee4bfa9acd",
+          "value": 94,
+          "timestamp": "2026-01-24T10:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "34e1601c-b977-436e-9f28-fa12777ca69e",
+          "value": 88,
+          "timestamp": "2026-01-24T10:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "268d0d7f-3c7f-4828-8cb4-e1679aa83395",
+          "value": 91,
+          "timestamp": "2026-01-24T10:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "379f8e8a-3abb-466b-9c5f-259ccb2a46d1",
+          "value": 90,
+          "timestamp": "2026-01-24T10:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "84743817-1400-4860-a872-6190d0f1c8a3",
+          "value": 115,
+          "timestamp": "2026-01-24T10:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9398dc0e-dd0c-4d80-924f-dba1b7d02dd3",
+          "value": 92,
+          "timestamp": "2026-01-24T10:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1a71ca71-b8dc-4174-830d-4dfadc7c7871",
+          "value": 99,
+          "timestamp": "2026-01-24T10:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a4dcb2c8-304c-48c0-b59e-082f94a4c4dd",
+          "value": 108,
+          "timestamp": "2026-01-24T10:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b88b1652-4c8b-494c-8423-ea874fc558d9",
+          "value": 114,
+          "timestamp": "2026-01-24T10:44:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "81fc1eea-7eaf-477a-a51d-49bee40f6818",
+          "value": 95,
+          "timestamp": "2026-01-24T10:47:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "f78aa661-2df3-493d-adc8-4e7ab632c982",
+          "value": 93,
+          "timestamp": "2026-01-24T10:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f2146253-0a96-4c77-86ac-6b1ae2181699",
+          "value": 102,
+          "timestamp": "2026-01-24T10:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cda2334a-4ad3-4460-83b0-74f5d8e48338",
+          "value": 92,
+          "timestamp": "2026-01-24T10:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b0a294b5-33d9-4fb3-b9dc-34aae1f9cb71",
+          "value": 93,
+          "timestamp": "2026-01-24T10:57:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "3e84d9cf-e04c-4c9a-bd6b-d8f66ebd8180",
+          "value": 104,
+          "timestamp": "2026-01-24T10:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a002f2b7-a886-44f1-99cf-ee3f5ab6c84c",
+          "value": 111,
+          "timestamp": "2026-01-24T11:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "574826d7-e8f1-4aee-8b52-9bae1010e3a2",
+          "value": 99,
+          "timestamp": "2026-01-24T11:04:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "cfc9dd9b-80d5-4797-b73e-bd500c1d268a",
+          "value": 101,
+          "timestamp": "2026-01-24T11:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cc03b23e-594c-4f62-beba-27c11bebb28b",
+          "value": 111,
+          "timestamp": "2026-01-24T11:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1fe14557-1442-44e5-8f17-13044dc850b5",
+          "value": 107,
+          "timestamp": "2026-01-24T11:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3e72970d-12b1-4f1b-95f2-f939b296404a",
+          "value": 86,
+          "timestamp": "2026-01-24T11:14:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "3e263657-0f7d-4202-9d4d-b5d3eff11142",
+          "value": 89,
+          "timestamp": "2026-01-24T11:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ccae5836-fea8-4fe8-b7cf-401a2c06dcf8",
+          "value": 95,
+          "timestamp": "2026-01-24T11:19:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "46d3a2a5-3249-42b1-b66c-24e036fd1575",
+          "value": 113,
+          "timestamp": "2026-01-24T11:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bbb16543-7b97-4024-ab2a-b7417bca060c",
+          "value": 114,
+          "timestamp": "2026-01-24T11:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a247644f-a7b5-4a6a-abe2-4c0b04efa80e",
+          "value": 107,
+          "timestamp": "2026-01-24T11:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b1df6b14-3a87-4c66-bee4-f5fef140de5a",
+          "value": 108,
+          "timestamp": "2026-01-24T11:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "bacdb073-5d9e-4e29-973b-a038bdc138ba",
+          "value": 96,
+          "timestamp": "2026-01-24T11:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2db6189a-870f-47fd-9857-29da49a8b369",
+          "value": 96,
+          "timestamp": "2026-01-24T11:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "404cbfa6-993d-4f5c-974d-6205ec06f41f",
+          "value": 92,
+          "timestamp": "2026-01-24T11:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "08882fd0-8cfe-4195-b2c6-834f7ff9cfd9",
+          "value": 101,
+          "timestamp": "2026-01-24T11:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1d0bce0e-02bd-466f-a7ae-32c32a3872c7",
+          "value": 99,
+          "timestamp": "2026-01-24T11:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1d89cc3f-e58f-4bfb-882a-8cf0b765f909",
+          "value": 94,
+          "timestamp": "2026-01-24T11:44:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "bcd6a115-6753-43af-b0ca-8a0f74561495",
+          "value": 103,
+          "timestamp": "2026-01-24T11:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "be672dc9-a572-4b09-a5ad-36651b60e5db",
+          "value": 99,
+          "timestamp": "2026-01-24T11:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "df0aeed6-4cb0-44ed-873a-ff7ba7cdf50c",
+          "value": 113,
+          "timestamp": "2026-01-24T11:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "cfe5cac5-eb64-4a69-87d5-fd63a44acb27",
+          "value": 91,
+          "timestamp": "2026-01-24T11:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "15f1a326-81af-45ff-9395-69f14ff885e7",
+          "value": 85,
+          "timestamp": "2026-01-24T11:57:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "9d6be1b2-6f5e-45be-bdd9-8ab87275c8e0",
+          "value": 96,
+          "timestamp": "2026-01-24T11:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b0c3be34-f1d9-4ab7-8c50-94cbd2ed2982",
+          "value": 152,
+          "timestamp": "2026-01-24T12:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "42f84c4f-b264-4dc3-af3b-e2b08f144bdb",
+          "value": 128,
+          "timestamp": "2026-01-24T12:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b1183998-2cb3-4d74-a5b7-f5502212e5dc",
+          "value": 135,
+          "timestamp": "2026-01-24T12:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "76f796fc-6b71-4874-8b83-5025cd86c0b1",
+          "value": 159,
+          "timestamp": "2026-01-24T12:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "408185c2-0705-4246-8c72-62c8cbf28b12",
+          "value": 118,
+          "timestamp": "2026-01-24T12:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "77e42be4-add1-4546-ad1e-d428bd148cd1",
+          "value": 158,
+          "timestamp": "2026-01-24T12:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "84981f11-f3d2-41a0-bd5e-d4321b297dd8",
+          "value": 125,
+          "timestamp": "2026-01-24T12:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a135a094-9a58-4061-9ed0-6c84a7729c02",
+          "value": 154,
+          "timestamp": "2026-01-24T12:19:06.162000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "0eb308f2-1bd0-4f54-b20e-1ce4f5cf0b82",
+          "value": 169,
+          "timestamp": "2026-01-24T12:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b486d776-a227-44e0-af46-3669832739b0",
+          "value": 142,
+          "timestamp": "2026-01-24T12:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f8552178-646d-42a4-8f9b-ca5bd21a61e7",
+          "value": 123,
+          "timestamp": "2026-01-24T12:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "dc16b571-97fb-445c-95b3-9d9c0bbc6b6c",
+          "value": 143,
+          "timestamp": "2026-01-24T12:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "28a3d40c-fc90-46b4-acf1-c22cd5661d98",
+          "value": 142,
+          "timestamp": "2026-01-24T12:32:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "9e9f90a9-8ebd-451f-8932-8b7472066abc",
+          "value": 164,
+          "timestamp": "2026-01-24T12:34:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "86bafbc7-d9b8-4016-a260-89bf9d5d0813",
+          "value": 134,
+          "timestamp": "2026-01-24T12:37:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "581a1310-4205-49b7-b8f1-84dfe51b9768",
+          "value": 170,
+          "timestamp": "2026-01-24T12:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "55e0f6ad-d3ab-4557-8f2f-dfded3b4d188",
+          "value": 146,
+          "timestamp": "2026-01-24T12:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "b5e98d11-1161-4068-afd5-add85c6e4bc4",
+          "value": 134,
+          "timestamp": "2026-01-24T12:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "3a84c36b-a677-477f-91c5-8901795c52b7",
+          "value": 147,
+          "timestamp": "2026-01-24T12:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "a03fb5ed-2ae9-4472-9509-1135945957d5",
+          "value": 130,
+          "timestamp": "2026-01-24T12:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "4f5aa0c5-cf22-4550-a0b6-bc1ed289665b",
+          "value": 140,
+          "timestamp": "2026-01-24T12:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "8a657368-775a-4bda-aefb-d265ced4e0da",
+          "value": 168,
+          "timestamp": "2026-01-24T12:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9281e3ee-c20a-47d1-a57e-f45e1bd359ce",
+          "value": 117,
+          "timestamp": "2026-01-24T12:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "6c5ecb6f-711e-47a9-8841-88c68f00cba6",
+          "value": 144,
+          "timestamp": "2026-01-24T12:59:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "820115c0-4504-453d-b749-6dc4be7e039e",
+          "value": 131,
+          "timestamp": "2026-01-24T13:02:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f16dc841-bf84-4dff-af1f-387ae34f3b96",
+          "value": 144,
+          "timestamp": "2026-01-24T13:04:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "58dba6fb-3044-4ae0-b97d-29ea0e0691cb",
+          "value": 133,
+          "timestamp": "2026-01-24T13:07:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "49099614-84f3-4bac-afd2-378948634dc9",
+          "value": 141,
+          "timestamp": "2026-01-24T13:09:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e0965ba1-e390-417a-adc7-c24bb408cee2",
+          "value": 132,
+          "timestamp": "2026-01-24T13:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "7019c4d8-26ce-4ae8-adc9-57c0eea69dbe",
+          "value": 159,
+          "timestamp": "2026-01-24T13:14:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "f5d594e2-4c18-4cf2-a6de-91cf120d1f9f",
+          "value": 156,
+          "timestamp": "2026-01-24T13:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "914423c5-0068-44e6-b6c9-8d0abf323ca0",
+          "value": 132,
+          "timestamp": "2026-01-24T13:19:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "ca3a67e2-9244-4046-8f2b-b1bf754db247",
+          "value": 159,
+          "timestamp": "2026-01-24T13:22:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "54bd3151-a3ab-41ca-b6d0-3d1fa3f063cc",
+          "value": 138,
+          "timestamp": "2026-01-24T13:24:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ae2ffbc4-e4e6-48d7-92ea-55f25da315f8",
+          "value": 154,
+          "timestamp": "2026-01-24T13:27:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "d2c35a97-baa8-404d-9fe6-56c31567d80f",
+          "value": 152,
+          "timestamp": "2026-01-24T13:29:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "517a058b-d225-4904-8aa9-2bc768ead6ca",
+          "value": 146,
+          "timestamp": "2026-01-24T13:32:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "70579d55-b361-4c93-9b7d-08a8b629bcc7",
+          "value": 134,
+          "timestamp": "2026-01-24T13:34:06.162000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "7da0063b-0dd8-4498-851c-44c42a5c664d",
+          "value": 141,
+          "timestamp": "2026-01-24T13:37:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "c9fa65ae-6c84-47c0-a8bf-635544553987",
+          "value": 159,
+          "timestamp": "2026-01-24T13:39:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "24063163-30cd-4ed5-b0cb-1d415a77e9a0",
+          "value": 152,
+          "timestamp": "2026-01-24T13:42:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "2fe206e3-5beb-4508-af33-da3010fb0c42",
+          "value": 157,
+          "timestamp": "2026-01-24T13:44:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "66634cd4-fec3-404d-a8ca-7d7b39c311a2",
+          "value": 137,
+          "timestamp": "2026-01-24T13:47:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "e2808e3d-46c5-4dd6-a6f3-0e2bfc00225f",
+          "value": 133,
+          "timestamp": "2026-01-24T13:49:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ce4b9170-ef38-4386-a472-68088a45733a",
+          "value": 139,
+          "timestamp": "2026-01-24T13:52:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9afcd665-d8a1-40b3-9667-ab63fc3b229d",
+          "value": 121,
+          "timestamp": "2026-01-24T13:54:06.162000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "1c9930cc-f0f0-4f39-880c-40440d67be3a",
+          "value": 145,
+          "timestamp": "2026-01-24T13:57:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "ea7667e2-ae67-4f9b-ac43-87d3e5db1554",
+          "value": 132,
+          "timestamp": "2026-01-24T14:02:18.884000",
+          "trend": "falling",
+          "source": "mock"
+        },
+        {
+          "id": "e996527d-451f-48c2-9776-99e3f4c5cacf",
+          "value": 124,
+          "timestamp": "2026-01-24T14:07:18.884000",
+          "trend": "rising",
+          "source": "mock"
+        },
+        {
+          "id": "9af88abc-aaf4-4b00-ae83-0f699c371834",
+          "value": 146,
+          "timestamp": "2026-01-24T14:12:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "9128b0f1-bd6f-4578-954e-fc5b042d9f2c",
+          "value": 141,
+          "timestamp": "2026-01-24T14:17:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        },
+        {
+          "id": "55a0d874-940a-4ec0-a696-e0a112dc4a9e",
+          "value": 163,
+          "timestamp": "2026-01-24T14:22:18.884000",
+          "trend": "stable",
+          "source": "mock"
+        }
+      ]
+    },
+    {
+      "endpoint": "/cgm/latest",
+      "method": "GET",
+      "status": "PASS",
+      "details": "Latest CGM: 163 mg/dL",
+      "timestamp": "2026-01-24T14:22:19.020047",
+      "response_data": {
+        "id": "55a0d874-940a-4ec0-a696-e0a112dc4a9e",
+        "value": 163,
+        "timestamp": "2026-01-24T14:22:18.884000",
+        "trend": "stable",
+        "source": "mock"
+      }
+    },
+    {
+      "endpoint": "/cgm/readings",
+      "method": "POST",
+      "status": "PASS",
+      "details": "CGM reading added successfully",
+      "timestamp": "2026-01-24T14:22:19.060624",
+      "response_data": {
+        "id": "f4a2bbc6-33b6-4585-8c05-874cd83954f1",
+        "value": 125.0,
+        "timestamp": "2026-01-24T14:22:19.020080",
+        "trend": "stable",
+        "source": "test"
+      }
+    },
+    {
+      "endpoint": "/chat",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Chat response received: 1223 chars",
+      "timestamp": "2026-01-24T14:22:29.295510",
+      "response_data": {
+        "session_id": "4d332512-d12f-4a47-8645-796e69f30af4",
+        "response": "Great question! Evening meals can be a bit different in terms of managing your blood glucose, as your activity level and metabolism can vary compared to other times of the day. Here\u2019s a simple approach:\n\n1. **Watch Your Carb Intake**: Since your body might not be as active in the evening, your carb intake should be managed to prevent overnight glucose spikes. According to your ICR of 1 unit for every 10g of carbs, the carbs you eat in the evening will determine how much insulin might be needed to cover that meal.\n\n2. **Consider Timing**: Eating too close to bedtime without allowing your insulin to adjust can affect your nighttime glucose levels. Therefore, it might be helpful to give yourself a bit of time between your meal and bedtime.\n\n3. **Monitor More Closely Initialy**: If you're trying a new meal or snack, keeping an eye on your glucose trends before bed can help to understand how that food affects your levels.\n\nYou\u2019ve been doing a great job maintaining a consistent two-day streak of monitoring, which is excellent! If you\u2019re considering changes or have specific concerns, checking in with your healthcare provider is always a good idea. Do you often notice changes in your glucose levels after dinner?",
+        "follow_up_suggestions": [
+          "Why was my last insulin suggestion that range?"
+        ],
+        "context": {
+          "time_of_day": "afternoon",
+          "daily_state": "watch",
+          "streak": 2
+        },
+        "timestamp": "2026-01-24T14:22:29.292357"
+      }
+    },
+    {
+      "endpoint": "/explore/articles",
+      "method": "GET",
+      "status": "FAIL",
+      "details": "Articles format incorrect or empty",
+      "timestamp": "2026-01-24T14:22:29.358525",
+      "response_data": {
+        "articles": [
+          {
+            "id": "art-001",
+            "type": "article",
+            "title": "Understanding Carb Counting",
+            "summary": "Master the basics of counting carbohydrates for better glucose control",
+            "content": "Carbohydrate counting is a meal planning approach that helps manage blood glucose levels. The key is knowing that carbs have the biggest impact on blood sugar. Start by reading nutrition labels, measuring portions, and keeping a food diary. Most adults need 45-60g of carbs per meal, but your needs may vary.",
+            "category": "basics",
+            "read_time": 3,
+            "tags": [
+              "carbs",
+              "basics",
+              "meal-planning"
+            ]
+          },
+          {
+            "id": "art-002",
+            "type": "tip",
+            "title": "The Protein Buffer Effect",
+            "summary": "Why adding protein to carbs can smooth out glucose spikes",
+            "content": "Eating protein with carbohydrates slows digestion and can reduce post-meal glucose spikes. Try pairing bread with peanut butter, or pasta with chicken. This doesn't reduce total carbs, but it spreads the glucose release over time.",
+            "category": "tips",
+            "read_time": 2,
+            "tags": [
+              "protein",
+              "spikes",
+              "tips"
+            ]
+          },
+          {
+            "id": "glp1-001",
+            "type": "article",
+            "title": "Eating on GLP-1s: Why Smaller Meals Matter",
+            "summary": "Understanding how GLP-1 medications change your eating patterns",
+            "content": "GLP-1 medications like Ozempic, Wegovy, and Mounjaro slow gastric emptying, meaning food stays in your stomach longer. This is why smaller, more frequent meals often work better than large ones. Listen to your body's new signals\u2014fullness comes faster and lasts longer. Many people find success with 4-5 smaller meals rather than 3 large ones. The key is eating until satisfied, not stuffed.\n\nAlways consult your healthcare provider for personalized guidance.",
+            "category": "glp1",
+            "read_time": 3,
+            "tags": [
+              "glp1",
+              "ozempic",
+              "eating",
+              "portions"
+            ]
+          },
+          {
+            "id": "glp1-002",
+            "type": "article",
+            "title": "Managing Nausea & Low Appetite on GLP-1s",
+            "summary": "Practical strategies for the most common side effects",
+            "content": "Nausea is the most reported GLP-1 side effect, especially in the first weeks. Here's what helps:\n\n\u2022 Eat slowly and stop when slightly full\n\u2022 Avoid high-fat, greasy foods\n\u2022 Stay hydrated with small sips throughout the day\n\u2022 Ginger tea or peppermint can soothe the stomach\n\u2022 Eat bland foods when nausea peaks\n\nMost people find nausea decreases after 4-8 weeks as your body adjusts. If symptoms persist or worsen, talk to your doctor about adjusting your dose.\n\nThis is educational content only. Consult your healthcare provider.",
+            "category": "glp1",
+            "read_time": 4,
+            "tags": [
+              "glp1",
+              "nausea",
+              "side-effects",
+              "tips"
+            ]
+          },
+          {
+            "id": "glp1-003",
+            "type": "article",
+            "title": "Protein-First Strategies on GLP-1 Medications",
+            "summary": "Why prioritizing protein matters more than ever",
+            "content": "When your appetite decreases on GLP-1 medications, every bite counts. Prioritizing protein helps:\n\n\u2022 Preserve muscle mass during weight loss\n\u2022 Keep you fuller longer\n\u2022 Stabilize blood sugar\n\u2022 Support overall nutrition\n\nAim for 20-30g of protein per meal. Start meals with protein before carbs. Good sources: eggs, Greek yogurt, chicken, fish, tofu, cottage cheese.\n\nIf you're struggling to meet protein goals, consider a protein shake between meals. Always discuss major dietary changes with your healthcare team.",
+            "category": "glp1",
+            "read_time": 3,
+            "tags": [
+              "glp1",
+              "protein",
+              "nutrition",
+              "tips"
+            ]
+          },
+          {
+            "id": "glp1-004",
+            "type": "article",
+            "title": "GLP-1s + Insulin: What to Know",
+            "summary": "Educational overview of combination therapy considerations",
+            "content": "Some people use GLP-1 medications alongside insulin. If this applies to you, here's general awareness:\n\n\u2022 GLP-1s can reduce insulin requirements over time\n\u2022 Monitor glucose more frequently during transitions\n\u2022 Hypoglycemia risk may change\n\u2022 Meal timing and portions affect both medications\n\nThis combination requires careful medical supervision. Your insulin doses may need adjustment as GLP-1 effects stabilize. Never adjust insulin doses without guidance from your healthcare provider.\n\nEducational content only. Discuss your specific situation with your doctor.",
+            "category": "glp1",
+            "read_time": 4,
+            "tags": [
+              "glp1",
+              "insulin",
+              "combination",
+              "advanced"
+            ]
+          },
+          {
+            "id": "art-013",
+            "type": "story",
+            "title": "My First Year with Diabetes",
+            "summary": "One person's journey through diagnosis and finding balance",
+            "content": "When I was diagnosed, I felt overwhelmed. The numbers, the calculations, the constant awareness\u2014it was a lot. But here's what I learned: it gets easier. Not because diabetes gets simpler, but because you get better at living with it. Start small. Celebrate small wins. And remember: every day you manage this condition is a victory.",
+            "category": "stories",
+            "read_time": 4,
+            "tags": [
+              "stories",
+              "lived-experience",
+              "encouragement"
+            ]
+          },
+          {
+            "id": "art-014",
+            "type": "article",
+            "title": "Evening Meals: Special Considerations",
+            "summary": "Why dinner requires extra attention and how to handle it",
+            "content": "Evening meals can be tricky for blood sugar management. Activity levels are lower, and you're closer to sleep. A high-carb dinner might mean overnight highs. Consider lighter carbs at dinner, take a short walk after eating, and monitor more closely. Evening meals hit differently\u2014and that's okay to acknowledge.",
+            "category": "tips",
+            "read_time": 3,
+            "tags": [
+              "evening",
+              "dinner",
+              "timing",
+              "tips"
+            ]
+          },
+          {
+            "id": "art-015",
+            "type": "article",
+            "title": "When Your Partner Has Diabetes",
+            "summary": "How to be supportive without being overbearing",
+            "content": "Supporting someone with diabetes means understanding without controlling. Don't police their food choices. Do learn about low blood sugar symptoms. Ask how you can help\u2014and accept their answer. The best support is often just being present, learning the basics, and trusting them to manage their own body.",
+            "category": "family",
+            "read_time": 4,
+            "tags": [
+              "family",
+              "partners",
+              "support"
+            ]
+          },
+          {
+            "id": "art-016",
+            "type": "article",
+            "title": "The Science of Post-Meal Walks",
+            "summary": "How 10 minutes of movement can transform your glucose response",
+            "content": "Research shows that a 10-15 minute walk after meals can reduce glucose spikes by 30% or more. Your muscles use glucose for fuel during movement, reducing the load on insulin. Even light activity helps. The key is timing\u2014start within 60-90 minutes of eating for maximum benefit.",
+            "category": "science",
+            "read_time": 3,
+            "tags": [
+              "exercise",
+              "science",
+              "walking",
+              "tips"
+            ]
+          },
+          {
+            "id": "art-017",
+            "type": "story",
+            "title": "Traveling with Diabetes",
+            "summary": "Real tips from someone who's been there",
+            "content": "I've traveled to 15 countries since my diagnosis. My advice: always pack double supplies, keep insulin in carry-on (never checked bags), carry fast-acting glucose everywhere, and don't stress about time zones\u2014adjust gradually. Most importantly: don't let diabetes stop you from exploring the world.",
+            "category": "stories",
+            "read_time": 4,
+            "tags": [
+              "travel",
+              "stories",
+              "lived-experience"
+            ]
+          },
+          {
+            "id": "art-018",
+            "type": "article",
+            "title": "Understanding Insulin Sensitivity",
+            "summary": "Why the same dose doesn't always work the same way",
+            "content": "Insulin sensitivity varies based on time of day, stress, sleep, exercise, and even the weather. Morning insulin resistance is common (dawn phenomenon). Exercise increases sensitivity for hours afterward. Illness decreases it. Understanding these patterns helps you anticipate rather than just react.",
+            "category": "advanced",
+            "read_time": 5,
+            "tags": [
+              "insulin",
+              "sensitivity",
+              "advanced",
+              "patterns"
+            ]
+          },
+          {
+            "id": "art-019",
+            "type": "recipe",
+            "title": "Evening Snack That Won't Spike",
+            "summary": "A bedtime snack designed for stable overnight glucose",
+            "content": "Greek yogurt (100g, ~6g carbs) with a handful of almonds (1g carb) and a sprinkle of cinnamon. Total: ~8g carbs. The protein and fat slow digestion, the carbs are low, and cinnamon may help insulin sensitivity. Perfect before bed.",
+            "category": "recipes",
+            "read_time": 2,
+            "tags": [
+              "recipe",
+              "evening",
+              "snack",
+              "low-carb"
+            ],
+            "carbs": 8
+          },
+          {
+            "id": "art-020",
+            "type": "article",
+            "title": "Diabetes 2.0: What's Coming",
+            "summary": "Exciting developments in diabetes technology and treatment",
+            "content": "The future is bright. Smart insulin that activates only when glucose is high is in trials. AI-powered closed-loop systems are improving rapidly. Stem cell treatments show promise. Simpler CGMs without fingersticks are here. While we wait for a cure, management tools keep getting better every year.",
+            "category": "future",
+            "read_time": 4,
+            "tags": [
+              "future",
+              "technology",
+              "research",
+              "hope"
+            ]
+          },
+          {
+            "id": "art-021",
+            "type": "article",
+            "title": "The Mental Load of Diabetes",
+            "summary": "Acknowledging the emotional weight of daily management",
+            "content": "Diabetes burnout is real. The constant calculations, monitoring, and decision-making take a toll. It's okay to feel frustrated or exhausted. Take breaks when you can\u2014simplify meals, rely on routines, and remember: you don't have to be perfect to be doing well.",
+            "category": "stories",
+            "read_time": 3,
+            "tags": [
+              "mental-health",
+              "burnout",
+              "stories",
+              "support"
+            ]
+          },
+          {
+            "id": "art-022",
+            "type": "tip",
+            "title": "The 15-15 Rule",
+            "summary": "How to treat low blood sugar effectively",
+            "content": "When your glucose drops below 70 mg/dL: eat 15 grams of fast-acting carbs (glucose tabs, juice, candy), wait 15 minutes, then recheck. If still low, repeat. Avoid over-treating\u2014it's tempting but leads to rebounds.",
+            "category": "basics",
+            "read_time": 2,
+            "tags": [
+              "low-blood-sugar",
+              "basics",
+              "hypoglycemia",
+              "tips"
+            ]
+          },
+          {
+            "id": "art-023",
+            "type": "story",
+            "title": "Finding My Community",
+            "summary": "How connecting with others changed my diabetes journey",
+            "content": "For years, I felt alone with my diabetes. Then I found online communities\u2014people who understood the 3am alarms, the frustration of unexplained highs, the small victories. You're not alone in this. Finding your people makes the journey lighter.",
+            "category": "stories",
+            "read_time": 3,
+            "tags": [
+              "community",
+              "stories",
+              "support",
+              "lived-experience"
+            ]
+          },
+          {
+            "id": "art-003",
+            "type": "article",
+            "title": "Fat Delays Glucose Spikes",
+            "summary": "How dietary fat affects your blood sugar timing",
+            "content": "High-fat meals can delay glucose absorption by 2-4 hours. This is why pizza often causes late-night highs. The fat slows stomach emptying, delaying when carbs hit your bloodstream. Consider this when timing your insulin.",
+            "category": "science",
+            "read_time": 4,
+            "tags": [
+              "fat",
+              "timing",
+              "science"
+            ]
+          },
+          {
+            "id": "art-004",
+            "type": "recipe",
+            "title": "Low-Carb Breakfast Bowl",
+            "summary": "Start your day with stable glucose",
+            "content": "Ingredients: 2 eggs, 1/2 avocado, spinach, cherry tomatoes. Scramble eggs, add veggies. Total carbs: ~8g. High protein and healthy fats keep you full without the spike.",
+            "category": "recipes",
+            "read_time": 2,
+            "tags": [
+              "recipe",
+              "breakfast",
+              "low-carb"
+            ],
+            "carbs": 8
+          },
+          {
+            "id": "art-005",
+            "type": "recipe",
+            "title": "Balanced Lunch Wrap",
+            "summary": "A satisfying lunch with predictable carbs",
+            "content": "Use a low-carb tortilla (6g), add grilled chicken (0g), lettuce, tomato, and a tablespoon of hummus (3g). Total carbs: ~12g. Easy to pack and glucose-friendly.",
+            "category": "recipes",
+            "read_time": 2,
+            "tags": [
+              "recipe",
+              "lunch",
+              "balanced"
+            ],
+            "carbs": 12
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/explore/tutorials",
+      "method": "GET",
+      "status": "FAIL",
+      "details": "Tutorials format incorrect or empty",
+      "timestamp": "2026-01-24T14:22:29.396140",
+      "response_data": {
+        "tutorials": [
+          {
+            "id": "tut-001",
+            "title": "How to Snap Your First Meal",
+            "summary": "Get started with meal capture in 30 seconds",
+            "steps": [
+              "Tap the camera icon in the center of the tab bar",
+              "Point your camera at your plate \u2014 include all foods",
+              "Add a description if you want better accuracy",
+              "Review the carb estimate and insulin range",
+              "Adjust portions if needed, then confirm"
+            ],
+            "duration": "30 sec",
+            "icon": "camera",
+            "category": "basics"
+          },
+          {
+            "id": "tut-002",
+            "title": "Understanding Insulin Ranges",
+            "summary": "Why we show a range, not a single number",
+            "steps": [
+              "Sweet Snap shows insulin as a RANGE (e.g., 4-6 units)",
+              "The range accounts for estimation uncertainty",
+              "Lower end: if portions are smaller or you're more active",
+              "Higher end: if portions are larger or eating on empty stomach",
+              "Always start conservative and adjust based on your experience"
+            ],
+            "duration": "1 min",
+            "icon": "medical",
+            "category": "basics"
+          },
+          {
+            "id": "tut-003",
+            "title": "Evening Meals: What Changes",
+            "summary": "Why dinner needs extra attention",
+            "steps": [
+              "Evening mode activates automatically after 6 PM",
+              "Your body is less active, so glucose may rise more",
+              "Consider slightly lower carb portions at dinner",
+              "A gentle walk after dinner can help significantly",
+              "Monitor glucose before bed to catch late spikes"
+            ],
+            "duration": "1 min",
+            "icon": "moon",
+            "category": "tips"
+          },
+          {
+            "id": "tut-004",
+            "title": "The Protein Buffer Effect",
+            "summary": "Use protein to smooth glucose spikes",
+            "steps": [
+              "Protein slows down carbohydrate digestion",
+              "Eating protein BEFORE carbs can reduce spike intensity",
+              "Good protein sources: eggs, chicken, fish, Greek yogurt",
+              "Aim for 20-30g protein per meal",
+              "This doesn't reduce total carbs, but spreads the glucose release"
+            ],
+            "duration": "1 min",
+            "icon": "nutrition",
+            "category": "tips"
+          },
+          {
+            "id": "tut-005",
+            "title": "Reading Your CGM Overlay",
+            "summary": "How to interpret glucose graphs with meals",
+            "steps": [
+              "Go to Insights tab to see your glucose chart",
+              "Meal markers show when you logged food",
+              "Look for spikes 1-2 hours after eating",
+              "Ideal: return to baseline within 3 hours",
+              "Use patterns to adjust portions and timing"
+            ],
+            "duration": "1 min",
+            "icon": "pulse",
+            "category": "advanced"
+          },
+          {
+            "id": "tut-006",
+            "title": "Talking to Your Doctor About ICR",
+            "summary": "Prepare for your next appointment",
+            "steps": [
+              "ICR = Insulin-to-Carb Ratio (grams per unit)",
+              "Bring 2 weeks of meal and insulin data to your appointment",
+              "Note any patterns: 'I spike more at breakfast'",
+              "Ask: 'Should I adjust my ratio for different meals?'",
+              "Review together and make gradual adjustments"
+            ],
+            "duration": "2 min",
+            "icon": "people",
+            "category": "advanced"
+          },
+          {
+            "id": "tut-007",
+            "title": "GLP-1 Basics: Smaller Meals",
+            "summary": "Adjusting eating habits on GLP-1 medications",
+            "steps": [
+              "GLP-1s slow stomach emptying \u2014 you feel full faster",
+              "Try 4-5 smaller meals instead of 3 large ones",
+              "Eat slowly and stop when satisfied, not stuffed",
+              "Prioritize protein in each meal",
+              "Consult your healthcare provider for personalized guidance"
+            ],
+            "duration": "1 min",
+            "icon": "nutrition",
+            "category": "glp1"
+          },
+          {
+            "id": "tut-008",
+            "title": "Setting Up Partner Mode",
+            "summary": "Share progress with someone who cares",
+            "steps": [
+              "Go to Settings > Partner Mode",
+              "Generate a 6-digit invite code",
+              "Share the code with your partner or family member",
+              "They'll see your progress (not insulin by default)",
+              "You control what's shared \u2014 toggle in settings anytime"
+            ],
+            "duration": "1 min",
+            "icon": "people",
+            "category": "features"
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/explore/personalized",
+      "method": "GET",
+      "status": "FAIL",
+      "details": "Personalized content format incorrect",
+      "timestamp": "2026-01-24T14:22:29.471344",
+      "response_data": {
+        "suggestions": [
+          {
+            "type": "tip",
+            "reason": "Daily tip",
+            "article": {
+              "id": "art-007",
+              "type": "tip",
+              "title": "The Walking Effect",
+              "summary": "A 10-minute walk after meals can lower glucose",
+              "content": "Light activity after eating helps muscles absorb glucose without needing as much insulin. Even a short walk around the block can make a difference. Try it after your largest meal of the day.",
+              "category": "lifestyle",
+              "read_time": 2,
+              "tags": [
+                "exercise",
+                "tips",
+                "lifestyle"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "endpoint": "/partner/generate-code",
+      "method": "POST",
+      "status": "PASS",
+      "details": "Generated partner code: 414901",
+      "timestamp": "2026-01-24T14:22:29.508800",
+      "response_data": {
+        "code": "414901",
+        "expires": "2026-01-31T14:22:29.505589",
+        "expires_in_days": 7,
+        "nickname": null
+      }
+    },
+    {
+      "endpoint": "/partner/verify-code",
+      "method": "POST",
+      "status": "FAIL",
+      "details": "Status: No response",
+      "timestamp": "2026-01-24T14:22:29.543183",
+      "response_data": null
+    },
+    {
+      "endpoint": "/auth/session",
+      "method": "POST",
+      "status": "EXPECTED_MISSING",
+      "details": "Authentication session endpoint - No response (likely not implemented)",
+      "timestamp": "2026-01-24T14:22:29.578976",
+      "response_data": null
+    },
+    {
+      "endpoint": "/auth/me",
+      "method": "GET",
+      "status": "EXPECTED_MISSING",
+      "details": "Get current user endpoint - No response (likely not implemented)",
+      "timestamp": "2026-01-24T14:22:29.614444",
+      "response_data": null
+    },
+    {
+      "endpoint": "/auth/user",
+      "method": "PUT",
+      "status": "EXPECTED_MISSING",
+      "details": "Update user endpoint - No response (likely not implemented)",
+      "timestamp": "2026-01-24T14:22:29.648781",
+      "response_data": null
+    },
+    {
+      "endpoint": "/auth/logout",
+      "method": "POST",
+      "status": "UNEXPECTED",
+      "details": "Logout endpoint - Unexpected response: 200",
+      "timestamp": "2026-01-24T14:22:29.685962",
+      "response_data": null
+    },
+    {
+      "endpoint": "/log-meal",
+      "method": "POST",
+      "status": "EXPECTED_MISSING",
+      "details": "Log meal endpoint (different from /meals) - No response (likely not implemented)",
+      "timestamp": "2026-01-24T14:22:29.723180",
+      "response_data": null
+    },
+    {
+      "endpoint": "/meals/history",
+      "method": "GET",
+      "status": "UNEXPECTED",
+      "details": "Meal history endpoint (different from /meals) - Unexpected response: 200",
+      "timestamp": "2026-01-24T14:22:29.802496",
+      "response_data": null
+    },
+    {
+      "endpoint": "/meals/{meal_id}",
+      "method": "DELETE",
+      "status": "EXPECTED_MISSING",
+      "details": "Delete meal endpoint - No response (likely not implemented)",
+      "timestamp": "2026-01-24T14:22:29.838892",
+      "response_data": null
+    },
+    {
+      "endpoint": "/progress",
+      "method": "GET",
+      "status": "UNEXPECTED",
+      "details": "Progress endpoint (different from /home/overview) - Unexpected response: 200",
+      "timestamp": "2026-01-24T14:22:29.874676",
+      "response_data": null
+    }
+  ]
+}
