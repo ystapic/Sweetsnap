@@ -46,11 +46,11 @@ class BackendTester:
             if method == "GET":
                 response = requests.get(url, headers=self.headers, params=params, timeout=30)
             elif method == "POST":
-                response = requests.post(url, headers=self.headers, json=data, timeout=30)
+                response = requests.post(url, headers=self.headers, json=data, params=params, timeout=30)
             elif method == "PUT":
-                response = requests.put(url, headers=self.headers, json=data, timeout=30)
+                response = requests.put(url, headers=self.headers, json=data, params=params, timeout=30)
             elif method == "DELETE":
-                response = requests.delete(url, headers=self.headers, timeout=30)
+                response = requests.delete(url, headers=self.headers, params=params, timeout=30)
             else:
                 raise ValueError(f"Unsupported method: {method}")
             return response
