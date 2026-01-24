@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useUser, UserProfile } from '../src/context/UserContext';
+import { useAuth } from '../src/context/AuthContext';
 import axios from 'axios';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
@@ -20,6 +21,7 @@ const INSULIN_TYPES = [
 export default function SettingsScreen() {
   const router = useRouter();
   const { profile, saveProfile, setOnboarded } = useUser();
+  const { user, isDemoMode, setDemoMode, logout } = useAuth();
   const [editedProfile, setEditedProfile] = useState<UserProfile>(
     profile || {
       insulin_to_carb_ratio: 10,
@@ -67,6 +69,27 @@ export default function SettingsScreen() {
       { text: 'Cancel', style: 'cancel' },
       { text: 'Reset', style: 'destructive', onPress: async () => { await setOnboarded(false); router.replace('/onboarding'); } },
     ]);
+  };
+
+  const handleLogout = () => {
+    Alert.alert('Sign Out', 'Are you sure you want to sign out?', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Sign Out', style: 'destructive', onPress: async () => { 
+        await logout(); 
+        router.replace('/login'); 
+      }},
+    ]);
+  };
+
+  const toggleDemoMode = async () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    await setDemoMode(!isDemoMode);
+    Alert.alert(
+      isDemoMode ? 'Live Mode' : 'Demo Mode',
+      isDemoMode 
+        ? 'Switched to live mode with your real data.' 
+        : 'Switched to demo mode with sample data.'
+    );
   };
 
   return (
