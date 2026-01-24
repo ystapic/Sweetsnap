@@ -19,16 +19,24 @@ import axios from 'axios';
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
 const { width } = Dimensions.get('window');
 
+interface Food {
+  name: string;
+  carbs?: number;
+  portion?: string;
+}
+
 interface Meal {
   id: string;
   timestamp: string;
   confirmed_at?: string;
-  foods?: string[];
+  foods?: Food[];
   description?: string;
   carbs_min?: number;
   carbs_max?: number;
+  total_carbs?: number;
   insulin_min?: number;
   insulin_max?: number;
+  insulin_dose?: number;
   confidence?: string;
   photo_base64?: string;
   feedback?: string;
