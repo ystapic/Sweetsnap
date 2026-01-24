@@ -143,19 +143,76 @@ export default function SettingsScreen() {
 
           {/* CGM / Apple Health */}
           <Animated.View entering={FadeInDown.delay(400)} style={styles.section}>
-            <Text style={styles.sectionTitle}>CGM / Apple Health</Text>
-            <TouchableOpacity style={[styles.toggleRow, cgmConnected && styles.toggleRowActive]} onPress={() => { Haptics.selectionAsync(); setCgmConnected(!cgmConnected); setHasChanges(true); }}>
-              <View style={styles.toggleIcon}><Ionicons name="fitness" size={24} color={cgmConnected ? '#4CAF50' : '#666'} /></View>
-              <View style={styles.toggleInfo}>
-                <Text style={styles.toggleLabel}>Apple Health Integration</Text>
-                <Text style={styles.toggleHint}>{cgmConnected ? 'Connected - Syncing glucose data' : 'Connect to sync CGM data'}</Text>
+            <Text style={styles.sectionTitle}>Integrations Hub</Text>
+            
+            {/* Apple Health / CGM */}
+            <TouchableOpacity style={[styles.integrationRow, cgmConnected && styles.integrationRowActive]} onPress={() => { Haptics.selectionAsync(); setCgmConnected(!cgmConnected); setHasChanges(true); }}>
+              <View style={[styles.integrationIcon, { backgroundColor: cgmConnected ? 'rgba(76, 175, 80, 0.15)' : '#2A2A2A' }]}>
+                <Ionicons name="fitness" size={22} color={cgmConnected ? '#4CAF50' : '#666'} />
               </View>
-              <Ionicons name={cgmConnected ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={cgmConnected ? '#4CAF50' : '#666'} />
+              <View style={styles.integrationInfo}>
+                <Text style={styles.integrationLabel}>Apple Health</Text>
+                <Text style={styles.integrationHint}>{cgmConnected ? 'Connected • Syncing glucose data' : 'Tap to connect CGM data'}</Text>
+              </View>
+              <Ionicons name={cgmConnected ? 'checkmark-circle' : 'chevron-forward'} size={22} color={cgmConnected ? '#4CAF50' : '#444'} />
             </TouchableOpacity>
-            <TouchableOpacity style={styles.mockButton} onPress={handleGenerateMockCGM}>
-              <Ionicons name="flask" size={20} color="#6C63FF" />
-              <Text style={styles.mockButtonText}>Generate Mock CGM Data (Demo)</Text>
+            
+            {/* Dexcom */}
+            <TouchableOpacity style={styles.integrationRow} onPress={() => Alert.alert('Coming Soon', 'Dexcom integration will be available in a future update.')}>
+              <View style={[styles.integrationIcon, { backgroundColor: '#2A2A2A' }]}>
+                <Ionicons name="pulse" size={22} color="#00A0D6" />
+              </View>
+              <View style={styles.integrationInfo}>
+                <Text style={styles.integrationLabel}>Dexcom</Text>
+                <Text style={styles.integrationHint}>Connect your Dexcom CGM</Text>
+              </View>
+              <View style={styles.comingSoonBadge}><Text style={styles.comingSoonText}>SOON</Text></View>
             </TouchableOpacity>
+            
+            {/* Libre */}
+            <TouchableOpacity style={styles.integrationRow} onPress={() => Alert.alert('Coming Soon', 'Libre integration will be available in a future update.')}>
+              <View style={[styles.integrationIcon, { backgroundColor: '#2A2A2A' }]}>
+                <Ionicons name="speedometer" size={22} color="#00AAE7" />
+              </View>
+              <View style={styles.integrationInfo}>
+                <Text style={styles.integrationLabel}>FreeStyle Libre</Text>
+                <Text style={styles.integrationHint}>Connect your Libre CGM</Text>
+              </View>
+              <View style={styles.comingSoonBadge}><Text style={styles.comingSoonText}>SOON</Text></View>
+            </TouchableOpacity>
+            
+            {/* Nightscout */}
+            <TouchableOpacity style={styles.integrationRow} onPress={() => Alert.alert('Coming Soon', 'Nightscout integration will be available in a future update.')}>
+              <View style={[styles.integrationIcon, { backgroundColor: '#2A2A2A' }]}>
+                <Ionicons name="cloud" size={22} color="#9C88FF" />
+              </View>
+              <View style={styles.integrationInfo}>
+                <Text style={styles.integrationLabel}>Nightscout</Text>
+                <Text style={styles.integrationHint}>Connect your Nightscout server</Text>
+              </View>
+              <View style={styles.comingSoonBadge}><Text style={styles.comingSoonText}>SOON</Text></View>
+            </TouchableOpacity>
+            
+            {/* Demo Data */}
+            <TouchableOpacity style={styles.demoDataButton} onPress={handleGenerateMockCGM}>
+              <Ionicons name="flask" size={18} color="#6C63FF" />
+              <Text style={styles.demoDataText}>Generate Demo CGM Data</Text>
+            </TouchableOpacity>
+          </Animated.View>
+          
+          {/* Notifications */}
+          <Animated.View entering={FadeInDown.delay(450)} style={styles.section}>
+            <Text style={styles.sectionTitle}>Notifications</Text>
+            <View style={styles.notificationRow}>
+              <View style={styles.notificationInfo}>
+                <Text style={styles.settingLabel}>Evening Reminder</Text>
+                <Text style={styles.settingHint}>Remind to log dinner</Text>
+              </View>
+              <View style={styles.notificationTime}>
+                <Text style={styles.notificationTimeText}>7:00 PM</Text>
+              </View>
+            </View>
+            <Text style={styles.notificationNote}>Push notifications require native build. Coming soon.</Text>
           </Animated.View>
 
           {/* Other Actions */}
