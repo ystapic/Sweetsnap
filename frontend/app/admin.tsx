@@ -78,11 +78,13 @@ export default function AdminDashboard() {
   };
 
   const handleLogin = () => {
+    console.log('Password entered:', password, 'Expected:', ADMIN_PASSWORD);
     if (password === ADMIN_PASSWORD) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setIsAuthenticated(true);
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      setPassword(''); // Clear on wrong password
     }
   };
 
