@@ -125,6 +125,7 @@ export default function ProfileTab() {
   const router = useRouter();
   const { state, refreshState } = useAppState();
   const { profile } = useUser();
+  const { user, isDemoMode } = useAuth();
   const [refreshing, setRefreshing] = useState(false);
   const [snapScore, setSnapScore] = useState(0);
   const [scoreBreakdown, setScoreBreakdown] = useState({
@@ -133,6 +134,19 @@ export default function ProfileTab() {
     evening: 0,
     engagement: 0,
   });
+
+  // Streak flame animation
+  const flameScale = useSharedValue(1);
+  useEffect(() => {
+    flameScale.value = withRepeat(
+      withTiming(1.15, { duration: 800, easing: Easing.inOut(Easing.ease) }),
+      -1,
+      true
+    );
+  }, []);
+  const flameStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: flameScale.value }],
+  }));
 
   useFocusEffect(useCallback(() => { 
     refreshState(); 
