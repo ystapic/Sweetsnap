@@ -35,6 +35,7 @@ export default function RootLayout() {
                 <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_bottom', presentation: 'modal' }} />
                 <Stack.Screen name="integrations" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="meal-history" options={{ animation: 'slide_from_right' }} />
+                <Stack.Screen name="healthspan" options={{ animation: 'slide_from_right' }} />
                 <Stack.Screen name="admin" options={{ animation: 'slide_from_bottom', presentation: 'modal' }} />
               </Stack>
             </AppStateProvider>
