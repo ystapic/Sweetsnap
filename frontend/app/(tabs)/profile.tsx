@@ -30,27 +30,18 @@ const SnapScoreRing = ({ score, size = 180, strokeWidth = 14 }: { score: number;
   const circumference = radius * 2 * Math.PI;
   const strokeDashoffset = circumference - (Math.min(100, score) / 100) * circumference;
   
-  // Color based on score
-  const getScoreColor = () => {
-    if (score >= 80) return '#4CAF50';
-    if (score >= 60) return '#6C63FF';
-    if (score >= 40) return '#FF9800';
-    return '#F44336';
-  };
-  
-  const scoreColor = getScoreColor();
-
   return (
     <View style={[snapStyles.ringContainer, { width: size, height: size }]}>
       <Svg width={size} height={size}>
         <Defs>
           <LinearGradient id="snapGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <Stop offset="0%" stopColor={scoreColor} />
-            <Stop offset="100%" stopColor={scoreColor} stopOpacity={0.4} />
+            <Stop offset="0%" stopColor={COLORS.primary} />
+            <Stop offset="50%" stopColor={COLORS.accent} />
+            <Stop offset="100%" stopColor={COLORS.primary} />
           </LinearGradient>
         </Defs>
         <Circle 
-          stroke="#1A1A2E" 
+          stroke={COLORS.surfaceElevated}
           fill="none" 
           cx={size / 2} 
           cy={size / 2} 
@@ -71,7 +62,7 @@ const SnapScoreRing = ({ score, size = 180, strokeWidth = 14 }: { score: number;
         />
       </Svg>
       <View style={snapStyles.ringCenter}>
-        <Text style={[snapStyles.ringLabel, { color: scoreColor }]}>SNAP</Text>
+        <Text style={[snapStyles.ringLabel, { color: COLORS.primary }]}>SNAP</Text>
         <Text style={snapStyles.ringScore}>{Math.round(score)}</Text>
         <Text style={snapStyles.ringUnit}>SCORE™</Text>
       </View>
