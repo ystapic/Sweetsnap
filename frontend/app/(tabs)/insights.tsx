@@ -52,7 +52,7 @@ export default function InsightsTab() {
         .map(([date, data]: [string, any]) => ({
           value: data.carbs || 0,
           label: date.slice(-2),
-          frontColor: '#FF9800',
+          frontColor: '#EC4899',
         }))
     : [];
 
@@ -63,7 +63,7 @@ export default function InsightsTab() {
         .map(([date, data]: [string, any]) => ({
           value: data.insulin || 0,
           label: date.slice(-2),
-          frontColor: '#6C63FF',
+          frontColor: '#8B5CF6',
         }))
     : [];
 
