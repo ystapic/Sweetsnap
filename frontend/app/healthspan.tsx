@@ -385,7 +385,7 @@ export default function HealthspanScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0A0A0F' },
+  container: { flex: 1, backgroundColor: '#0F0F1A' },
   
   header: {
     flexDirection: 'row',
@@ -397,8 +397,8 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 22,
-    backgroundColor: '#1A1A2E',
+    borderRadius: 14,
+    backgroundColor: '#1E1E32',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -406,7 +406,7 @@ const styles = StyleSheet.create({
   infoButton: {
     width: 44,
     height: 44,
-    borderRadius: 22,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -437,7 +437,7 @@ const styles = StyleSheet.create({
   },
   ringUnit: {
     fontSize: 14,
-    color: '#888',
+    color: '#A1A1B5',
     fontWeight: '500',
   },
   ageComparison: { alignItems: 'center', marginBottom: 16 },
@@ -450,13 +450,13 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginBottom: 8,
   },
-  ageBadgePositive: { backgroundColor: 'rgba(76, 175, 80, 0.15)' },
-  ageBadgeNegative: { backgroundColor: 'rgba(244, 67, 54, 0.15)' },
+  ageBadgePositive: { backgroundColor: 'rgba(16, 185, 129, 0.15)' },
+  ageBadgeNegative: { backgroundColor: 'rgba(239, 68, 68, 0.15)' },
   ageBadgeText: { fontSize: 16, fontWeight: '600' },
-  chronoAge: { fontSize: 14, color: '#888' },
+  chronoAge: { fontSize: 14, color: '#A1A1B5' },
   heroMessage: {
     fontSize: 15,
-    color: '#AAA',
+    color: '#A1A1B5',
     textAlign: 'center',
     lineHeight: 22,
     paddingHorizontal: 20,
@@ -464,12 +464,12 @@ const styles = StyleSheet.create({
 
   // Info Card
   infoCard: {
-    backgroundColor: '#12121A',
-    borderRadius: 16,
+    backgroundColor: 'rgba(30, 30, 50, 0.8)',
+    borderRadius: 18,
     padding: 16,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#1A1A2E',
+    borderColor: 'rgba(139, 92, 246, 0.15)',
   },
   infoHeader: {
     flexDirection: 'row',
@@ -478,44 +478,46 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   infoTitle: { fontSize: 14, fontWeight: '600', color: '#FFF' },
-  infoText: { fontSize: 13, color: '#AAA', lineHeight: 20 },
-  infoDisclaimer: { fontSize: 11, color: '#666', marginTop: 10, fontStyle: 'italic' },
+  infoText: { fontSize: 13, color: '#A1A1B5', lineHeight: 20 },
+  infoDisclaimer: { fontSize: 11, color: '#6B6B80', marginTop: 10, fontStyle: 'italic' },
 
   // Drivers Section
   driversSection: { marginBottom: 24 },
   sectionTitle: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#888',
+    color: '#6B6B80',
     letterSpacing: 2,
     marginBottom: 4,
   },
-  sectionSubtitle: { fontSize: 13, color: '#666', marginBottom: 16 },
+  sectionSubtitle: { fontSize: 13, color: '#6B6B80', marginBottom: 16 },
   driverCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#12121A',
+    backgroundColor: 'rgba(30, 30, 50, 0.8)',
     borderRadius: 14,
     padding: 14,
     marginBottom: 10,
     gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.06)',
   },
   driverIcon: {
     width: 44,
     height: 44,
-    borderRadius: 22,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
   },
   driverInfo: { flex: 1 },
   driverLabel: { fontSize: 15, fontWeight: '600', color: '#FFF' },
-  driverDescription: { fontSize: 12, color: '#888', marginTop: 2 },
+  driverDescription: { fontSize: 12, color: '#A1A1B5', marginTop: 2 },
   driverRight: { alignItems: 'flex-end' },
   driverValue: { fontSize: 18, fontWeight: '700' },
   trendBadge: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 4,
@@ -524,9 +526,11 @@ const styles = StyleSheet.create({
   // Trend Section
   trendSection: { marginBottom: 24 },
   trendCard: {
-    backgroundColor: '#12121A',
-    borderRadius: 16,
+    backgroundColor: 'rgba(30, 30, 50, 0.8)',
+    borderRadius: 18,
     padding: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(139, 92, 246, 0.15)',
   },
   trendHeader: {
     flexDirection: 'row',
@@ -539,12 +543,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(76, 175, 80, 0.15)',
+    backgroundColor: 'rgba(16, 185, 129, 0.15)',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 12,
   },
-  trendChangeText: { fontSize: 13, color: '#4CAF50', fontWeight: '600' },
+  trendChangeText: { fontSize: 13, color: '#10B981', fontWeight: '600' },
   trendBars: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -562,29 +566,31 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: 8,
   },
-  trendLabel: { fontSize: 11, color: '#666' },
+  trendLabel: { fontSize: 11, color: '#6B6B80' },
 
   // Tips Section
   tipsSection: { marginBottom: 24 },
   tipCard: {
     flexDirection: 'row',
-    backgroundColor: '#12121A',
+    backgroundColor: 'rgba(30, 30, 50, 0.8)',
     borderRadius: 14,
     padding: 14,
     marginBottom: 10,
     gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.06)',
   },
   tipIcon: {
     width: 40,
     height: 40,
-    borderRadius: 20,
-    backgroundColor: 'rgba(108, 99, 255, 0.15)',
+    borderRadius: 12,
+    backgroundColor: 'rgba(139, 92, 246, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
   },
   tipContent: { flex: 1 },
   tipTitle: { fontSize: 14, fontWeight: '600', color: '#FFF', marginBottom: 2 },
-  tipText: { fontSize: 12, color: '#888', lineHeight: 18 },
+  tipText: { fontSize: 12, color: '#A1A1B5', lineHeight: 18 },
 
   // Disclaimer
   disclaimer: {
@@ -596,7 +602,7 @@ const styles = StyleSheet.create({
   disclaimerText: {
     flex: 1,
     fontSize: 11,
-    color: '#666',
+    color: '#6B6B80',
     lineHeight: 16,
   },
 });
