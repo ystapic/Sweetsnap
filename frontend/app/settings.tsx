@@ -100,21 +100,21 @@ export default function SettingsScreen() {
           <Animated.View entering={FadeInDown.delay(200)} style={styles.section}>
             <Text style={styles.sectionTitle}>Insulin Settings</Text>
             <View style={styles.settingRow}>
-              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Insulin-to-Carb Ratio (ICR)</Text><Text style={styles.settingHint}>Grams per unit</Text></View>
+              <View style={styles.settingInfo}><Text style={styles.settingLabel}>ICR (I:C Ratio)</Text><Text style={styles.settingHint}>Grams per unit</Text></View>
               <View style={styles.settingInputContainer}>
                 <TextInput style={styles.settingInput} value={editedProfile.insulin_to_carb_ratio.toString()} onChangeText={(text) => handleChange('insulin_to_carb_ratio', parseFloat(text) || 0)} keyboardType="numeric" />
                 <Text style={styles.settingUnit}>g</Text>
               </View>
             </View>
             <View style={styles.settingRow}>
-              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Correction Factor (ISF)</Text><Text style={styles.settingHint}>mg/dL per unit</Text></View>
+              <View style={styles.settingInfo}><Text style={styles.settingLabel}>ISF (Correction)</Text><Text style={styles.settingHint}>mg/dL per unit</Text></View>
               <View style={styles.settingInputContainer}>
                 <TextInput style={styles.settingInput} value={editedProfile.correction_factor.toString()} onChangeText={(text) => handleChange('correction_factor', parseFloat(text) || 0)} keyboardType="numeric" />
                 <Text style={styles.settingUnit}>mg/dL</Text>
               </View>
             </View>
             <View style={styles.settingRow}>
-              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Target Glucose</Text><Text style={styles.settingHint}>Your target BG</Text></View>
+              <View style={styles.settingInfo}><Text style={styles.settingLabel}>Target BG</Text><Text style={styles.settingHint}>Your target glucose</Text></View>
               <View style={styles.settingInputContainer}>
                 <TextInput style={styles.settingInput} value={editedProfile.target_glucose.toString()} onChangeText={(text) => handleChange('target_glucose', parseFloat(text) || 0)} keyboardType="numeric" />
                 <Text style={styles.settingUnit}>mg/dL</Text>
