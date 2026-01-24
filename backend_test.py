@@ -439,9 +439,8 @@ class BackendTester:
                 partner_code = data.get("code")
                 self.log_result("/partner/generate-code", "POST", "PASS", f"Generated partner code: {partner_code}", data)
                 
-                # Test validate partner code (correct endpoint name)
-                verify_data = {"code": partner_code}
-                verify_response = self.make_request("POST", "/partner/validate-code", verify_data)
+                # Test validate partner code (with query parameter)
+                verify_response = self.make_request("POST", "/partner/validate-code", params={"code": partner_code})
                 if verify_response and verify_response.status_code == 200:
                     verify_result = verify_response.json()
                     if verify_result.get("valid"):
