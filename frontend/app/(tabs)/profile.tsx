@@ -238,26 +238,42 @@ export default function ProfileTab() {
 
         {/* Profile Card with Avatar */}
         <Animated.View entering={FadeInDown.delay(100)} style={styles.profileCard}>
-          <View style={styles.avatarSection}>
-            <View style={styles.avatar}>
-              <Ionicons name="person" size={44} color="#6C63FF" />
-            </View>
+          <TouchableOpacity style={styles.avatarSection} onPress={() => router.push('/edit-profile')}>
+            {user?.picture ? (
+              <Image source={{ uri: user.picture }} style={styles.avatarImage} />
+            ) : (
+              <View style={styles.avatar}>
+                <Ionicons name="person" size={44} color="#6C63FF" />
+              </View>
+            )}
             <View style={[styles.statusBadge, { backgroundColor: stateColor }]}>
               <Text style={styles.statusBadgeText}>{stateLabel}</Text>
             </View>
-          </View>
+            <View style={styles.editBadge}>
+              <Ionicons name="pencil" size={12} color="#FFF" />
+            </View>
+          </TouchableOpacity>
           <View style={styles.profileInfo}>
-            <Text style={styles.profileGreeting}>{greeting}</Text>
+            <Text style={styles.profileGreeting}>{user?.full_name || user?.name || greeting}</Text>
             <Text style={styles.profileStats}>
               {state.userProgress.daysActive} days active • {state.userProgress.totalMealsLogged} meals logged
             </Text>
             {state.userProgress.streak > 0 && (
-              <View style={styles.streakRow}>
-                <Ionicons name="flame" size={16} color="#FF9800" />
+              <Animated.View style={[styles.streakRow, flameStyle]}>
+                <Ionicons name="flame" size={18} color="#FF9800" />
                 <Text style={styles.streakText}>{state.userProgress.streak} day streak!</Text>
+              </Animated.View>
+            )}
+            {isDemoMode && (
+              <View style={styles.demoBadge}>
+                <Ionicons name="flask" size={12} color="#FF9800" />
+                <Text style={styles.demoBadgeText}>DEMO MODE</Text>
               </View>
             )}
           </View>
+          <TouchableOpacity style={styles.editProfileButton} onPress={() => router.push('/edit-profile')}>
+            <Ionicons name="create-outline" size={18} color="#6C63FF" />
+          </TouchableOpacity>
         </Animated.View>
 
         {/* SnapScore™ Card - THE HERO */}
