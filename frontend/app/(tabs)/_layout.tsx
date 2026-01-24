@@ -6,9 +6,8 @@ import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { useAppState, getStateColor } from '../../src/context/AppStateContext';
 
-// Tab bar height
 const TAB_BAR_HEIGHT = Platform.OS === 'ios' ? 88 : 70;
-const CAPTURE_BUTTON_SIZE = 64;
+const CAPTURE_BUTTON_SIZE = 60;
 
 export default function TabLayout() {
   const { state } = useAppState();
@@ -20,10 +19,10 @@ export default function TabLayout() {
         headerShown: false,
         tabBarStyle: styles.tabBar,
         tabBarBackground: () => (
-          <BlurView intensity={80} tint="dark" style={StyleSheet.absoluteFill} />
+          <BlurView intensity={90} tint="dark" style={StyleSheet.absoluteFill} />
         ),
         tabBarActiveTintColor: '#FFF',
-        tabBarInactiveTintColor: '#666',
+        tabBarInactiveTintColor: '#555',
         tabBarLabelStyle: styles.tabLabel,
         tabBarIconStyle: styles.tabIcon,
       }}
@@ -36,7 +35,7 @@ export default function TabLayout() {
             <View style={styles.tabIconContainer}>
               <Ionicons 
                 name={focused ? 'home' : 'home-outline'} 
-                size={24} 
+                size={22} 
                 color={focused ? stateColor : color} 
               />
               {focused && <View style={[styles.activeIndicator, { backgroundColor: stateColor }]} />}
@@ -52,8 +51,8 @@ export default function TabLayout() {
             <View style={styles.tabIconContainer}>
               <Ionicons 
                 name={focused ? 'stats-chart' : 'stats-chart-outline'} 
-                size={24} 
-                color={color} 
+                size={22} 
+                color={focused ? '#6C63FF' : color} 
               />
               {focused && <View style={[styles.activeIndicator, { backgroundColor: '#6C63FF' }]} />}
             </View>
@@ -69,9 +68,11 @@ export default function TabLayout() {
               <TouchableOpacity 
                 style={[styles.captureButton, focused && styles.captureButtonFocused]}
                 onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
-                activeOpacity={0.9}
+                activeOpacity={0.85}
               >
-                <Ionicons name="camera" size={28} color="#FFF" />
+                <View style={styles.captureButtonInner}>
+                  <Ionicons name="camera" size={26} color="#FFF" />
+                </View>
               </TouchableOpacity>
             </View>
           ),
@@ -82,6 +83,22 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="explore"
+        options={{
+          title: 'Explore',
+          tabBarIcon: ({ focused, color }) => (
+            <View style={styles.tabIconContainer}>
+              <Ionicons 
+                name={focused ? 'compass' : 'compass-outline'} 
+                size={22} 
+                color={focused ? '#4CAF50' : color} 
+              />
+              {focused && <View style={[styles.activeIndicator, { backgroundColor: '#4CAF50' }]} />}
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="chat"
         options={{
           title: 'Coach',
@@ -89,35 +106,19 @@ export default function TabLayout() {
             <View style={styles.tabIconContainer}>
               <Ionicons 
                 name={focused ? 'chatbubbles' : 'chatbubbles-outline'} 
-                size={24} 
-                color={color} 
+                size={22} 
+                color={focused ? '#FF9800' : color} 
               />
               {focused && <View style={[styles.activeIndicator, { backgroundColor: '#FF9800' }]} />}
             </View>
           ),
         }}
       />
+      {/* Profile is NOT a tab - accessed via header avatar */}
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
-          tabBarIcon: ({ focused, color }) => (
-            <View style={styles.tabIconContainer}>
-              <Ionicons 
-                name={focused ? 'person' : 'person-outline'} 
-                size={24} 
-                color={color} 
-              />
-              {focused && <View style={[styles.activeIndicator, { backgroundColor: '#9C88FF' }]} />}
-            </View>
-          ),
-        }}
-      />
-      {/* Hidden screens that shouldn't show in tab bar */}
-      <Tabs.Screen
-        name="explore"
-        options={{
-          href: null, // Hide from tab bar - content lives inside Insights/Profile
+          href: null, // Hidden from tab bar
         }}
       />
     </Tabs>
@@ -131,35 +132,36 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: TAB_BAR_HEIGHT,
-    backgroundColor: 'rgba(10, 10, 15, 0.95)',
+    backgroundColor: 'rgba(10, 10, 15, 0.92)',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.08)',
+    borderTopColor: 'rgba(255, 255, 255, 0.06)',
     paddingBottom: Platform.OS === 'ios' ? 24 : 10,
-    paddingTop: 10,
+    paddingTop: 8,
   },
   tabLabel: {
     fontSize: 10,
     fontWeight: '600',
-    marginTop: 4,
+    marginTop: 2,
   },
   tabIcon: {
-    marginTop: 4,
+    marginTop: 2,
   },
   tabIconContainer: {
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
+    height: 32,
   },
   activeIndicator: {
     position: 'absolute',
-    bottom: -8,
+    bottom: -6,
     width: 4,
     height: 4,
     borderRadius: 2,
   },
   captureButtonWrapper: {
     position: 'absolute',
-    top: -20,
+    top: -24,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -172,14 +174,22 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     shadowColor: '#6C63FF',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 12,
-    elevation: 8,
-    borderWidth: 3,
-    borderColor: '#0A0A0F',
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
+    elevation: 10,
   },
   captureButtonFocused: {
     backgroundColor: '#5A52E0',
-    transform: [{ scale: 1.05 }],
+    transform: [{ scale: 1.08 }],
+  },
+  captureButtonInner: {
+    width: CAPTURE_BUTTON_SIZE - 6,
+    height: CAPTURE_BUTTON_SIZE - 6,
+    borderRadius: (CAPTURE_BUTTON_SIZE - 6) / 2,
+    backgroundColor: '#6C63FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: 'rgba(255, 255, 255, 0.2)',
   },
 });
