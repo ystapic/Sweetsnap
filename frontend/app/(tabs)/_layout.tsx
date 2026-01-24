@@ -13,21 +13,24 @@ import Animated, {
   Easing 
 } from 'react-native-reanimated';
 import { useAppState, getStateColor } from '../../src/context/AppStateContext';
+import { COLORS, RADIUS } from '../../src/components/ui';
 
-const TAB_BAR_HEIGHT = Platform.OS === 'ios' ? 88 : 70;
-const CAPTURE_BUTTON_SIZE = 60;
+const TAB_BAR_HEIGHT = Platform.OS === 'ios' ? 88 : 72;
+const CAPTURE_BUTTON_SIZE = 64;
 
-// Animated Capture Button with breathing effect
+// ========================================
+// ANIMATED CAPTURE BUTTON (Breathing Effect)
+// ========================================
 const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
   const scale = useSharedValue(1);
-  const glowOpacity = useSharedValue(0.5);
+  const glowOpacity = useSharedValue(0.3);
 
   useEffect(() => {
     // Breathing animation
     scale.value = withRepeat(
       withSequence(
-        withTiming(1.05, { duration: 1500, easing: Easing.inOut(Easing.ease) }),
-        withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.ease) })
+        withTiming(1.06, { duration: 1800, easing: Easing.inOut(Easing.ease) }),
+        withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.ease) })
       ),
       -1,
       false
@@ -35,8 +38,8 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
     
     glowOpacity.value = withRepeat(
       withSequence(
-        withTiming(0.8, { duration: 1500, easing: Easing.inOut(Easing.ease) }),
-        withTiming(0.4, { duration: 1500, easing: Easing.inOut(Easing.ease) })
+        withTiming(0.6, { duration: 1800, easing: Easing.inOut(Easing.ease) }),
+        withTiming(0.25, { duration: 1800, easing: Easing.inOut(Easing.ease) })
       ),
       -1,
       false
@@ -44,7 +47,7 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
   }, []);
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: focused ? 1.1 : scale.value }],
+    transform: [{ scale: focused ? 1.12 : scale.value }],
   }));
 
   const glowStyle = useAnimatedStyle(() => ({
@@ -53,7 +56,10 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
 
   return (
     <View style={styles.captureButtonWrapper}>
+      {/* Outer Glow */}
       <Animated.View style={[styles.captureGlow, glowStyle]} />
+      
+      {/* Button */}
       <Animated.View style={animatedStyle}>
         <TouchableOpacity 
           style={[styles.captureButton, focused && styles.captureButtonFocused]}
@@ -61,7 +67,7 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
           activeOpacity={0.85}
         >
           <View style={styles.captureButtonInner}>
-            <Ionicons name="camera" size={26} color="#FFF" />
+            <Ionicons name="camera" size={28} color="#FFF" />
           </View>
         </TouchableOpacity>
       </Animated.View>
@@ -69,6 +75,33 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
   );
 };
 
+// ========================================
+// TAB ICON COMPONENT
+// ========================================
+const TabIcon = ({ 
+  name, 
+  focused, 
+  color 
+}: { 
+  name: string; 
+  focused: boolean; 
+  color: string;
+}) => (
+  <View style={styles.tabIconContainer}>
+    <Ionicons 
+      name={name as any} 
+      size={24} 
+      color={focused ? COLORS.primary : color} 
+    />
+    {focused && (
+      <View style={[styles.activeIndicator, { backgroundColor: COLORS.primary }]} />
+    )}
+  </View>
+);
+
+// ========================================
+// MAIN TAB LAYOUT
+// ========================================
 export default function TabLayout() {
   const { state } = useAppState();
   const stateColor = getStateColor(state.dailyState);
@@ -79,10 +112,12 @@ export default function TabLayout() {
         headerShown: false,
         tabBarStyle: styles.tabBar,
         tabBarBackground: () => (
-          <BlurView intensity={90} tint="dark" style={StyleSheet.absoluteFill} />
+          <View style={styles.tabBarBg}>
+            <BlurView intensity={80} tint="dark" style={StyleSheet.absoluteFill} />
+          </View>
         ),
-        tabBarActiveTintColor: '#FFF',
-        tabBarInactiveTintColor: '#555',
+        tabBarActiveTintColor: COLORS.textPrimary,
+        tabBarInactiveTintColor: COLORS.textMuted,
         tabBarLabelStyle: styles.tabLabel,
         tabBarIconStyle: styles.tabIcon,
       }}
@@ -92,14 +127,7 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ focused, color }) => (
-            <View style={styles.tabIconContainer}>
-              <Ionicons 
-                name={focused ? 'home' : 'home-outline'} 
-                size={22} 
-                color={focused ? stateColor : color} 
-              />
-              {focused && <View style={[styles.activeIndicator, { backgroundColor: stateColor }]} />}
-            </View>
+            <TabIcon name={focused ? 'home' : 'home-outline'} focused={focused} color={color} />
           ),
         }}
       />
@@ -108,14 +136,7 @@ export default function TabLayout() {
         options={{
           title: 'Insights',
           tabBarIcon: ({ focused, color }) => (
-            <View style={styles.tabIconContainer}>
-              <Ionicons 
-                name={focused ? 'stats-chart' : 'stats-chart-outline'} 
-                size={22} 
-                color={focused ? '#6C63FF' : color} 
-              />
-              {focused && <View style={[styles.activeIndicator, { backgroundColor: '#6C63FF' }]} />}
-            </View>
+            <TabIcon name={focused ? 'stats-chart' : 'stats-chart-outline'} focused={focused} color={color} />
           ),
         }}
       />
@@ -135,14 +156,7 @@ export default function TabLayout() {
         options={{
           title: 'Explore',
           tabBarIcon: ({ focused, color }) => (
-            <View style={styles.tabIconContainer}>
-              <Ionicons 
-                name={focused ? 'compass' : 'compass-outline'} 
-                size={22} 
-                color={focused ? '#4CAF50' : color} 
-              />
-              {focused && <View style={[styles.activeIndicator, { backgroundColor: '#4CAF50' }]} />}
-            </View>
+            <TabIcon name={focused ? 'compass' : 'compass-outline'} focused={focused} color={color} />
           ),
         }}
       />
@@ -151,31 +165,16 @@ export default function TabLayout() {
         options={{
           title: 'Coach',
           tabBarIcon: ({ focused, color }) => (
-            <View style={styles.tabIconContainer}>
-              <Ionicons 
-                name={focused ? 'chatbubbles' : 'chatbubbles-outline'} 
-                size={22} 
-                color={focused ? '#FF9800' : color} 
-              />
-              {focused && <View style={[styles.activeIndicator, { backgroundColor: '#FF9800' }]} />}
-            </View>
+            <TabIcon name={focused ? 'chatbubbles' : 'chatbubbles-outline'} focused={focused} color={color} />
           ),
         }}
       />
-      {/* Profile is accessible as BOTH tab and header avatar */}
       <Tabs.Screen
         name="profile"
         options={{
           title: 'Profile',
           tabBarIcon: ({ focused, color }) => (
-            <View style={styles.tabIconContainer}>
-              <Ionicons 
-                name={focused ? 'person' : 'person-outline'} 
-                size={22} 
-                color={focused ? '#6C63FF' : color} 
-              />
-              {focused && <View style={[styles.activeIndicator, { backgroundColor: '#6C63FF' }]} />}
-            </View>
+            <TabIcon name={focused ? 'person' : 'person-outline'} focused={focused} color={color} />
           ),
         }}
       />
@@ -183,6 +182,9 @@ export default function TabLayout() {
   );
 }
 
+// ========================================
+// STYLES
+// ========================================
 const styles = StyleSheet.create({
   tabBar: {
     position: 'absolute',
@@ -190,11 +192,17 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: TAB_BAR_HEIGHT,
-    backgroundColor: 'rgba(10, 10, 15, 0.92)',
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.06)',
+    backgroundColor: 'transparent',
+    borderTopWidth: 0,
     paddingBottom: Platform.OS === 'ios' ? 24 : 10,
-    paddingTop: 8,
+    paddingTop: 10,
+    elevation: 0,
+  },
+  tabBarBg: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(15, 15, 26, 0.92)',
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
   },
   tabLabel: {
     fontSize: 10,
@@ -208,54 +216,55 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
-    height: 32,
+    height: 36,
+    width: 36,
   },
   activeIndicator: {
     position: 'absolute',
     bottom: -6,
-    width: 4,
-    height: 4,
-    borderRadius: 2,
+    width: 5,
+    height: 5,
+    borderRadius: 3,
   },
+
+  // Capture Button
   captureButtonWrapper: {
     position: 'absolute',
-    top: -24,
+    top: -26,
     alignItems: 'center',
     justifyContent: 'center',
   },
   captureGlow: {
     position: 'absolute',
-    width: CAPTURE_BUTTON_SIZE + 30,
-    height: CAPTURE_BUTTON_SIZE + 30,
-    borderRadius: (CAPTURE_BUTTON_SIZE + 30) / 2,
-    backgroundColor: '#6C63FF',
-    opacity: 0.3,
+    width: CAPTURE_BUTTON_SIZE + 36,
+    height: CAPTURE_BUTTON_SIZE + 36,
+    borderRadius: (CAPTURE_BUTTON_SIZE + 36) / 2,
+    backgroundColor: COLORS.primary,
   },
   captureButton: {
     width: CAPTURE_BUTTON_SIZE,
     height: CAPTURE_BUTTON_SIZE,
     borderRadius: CAPTURE_BUTTON_SIZE / 2,
-    backgroundColor: '#6C63FF',
+    backgroundColor: COLORS.primary,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#6C63FF',
-    shadowOffset: { width: 0, height: 4 },
+    shadowColor: COLORS.primary,
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.5,
-    shadowRadius: 16,
-    elevation: 10,
+    shadowRadius: 20,
+    elevation: 12,
   },
   captureButtonFocused: {
-    backgroundColor: '#5A52E0',
-    transform: [{ scale: 1.08 }],
+    backgroundColor: COLORS.primaryDark,
   },
   captureButtonInner: {
-    width: CAPTURE_BUTTON_SIZE - 6,
-    height: CAPTURE_BUTTON_SIZE - 6,
-    borderRadius: (CAPTURE_BUTTON_SIZE - 6) / 2,
-    backgroundColor: '#6C63FF',
+    width: CAPTURE_BUTTON_SIZE - 8,
+    height: CAPTURE_BUTTON_SIZE - 8,
+    borderRadius: (CAPTURE_BUTTON_SIZE - 8) / 2,
+    backgroundColor: COLORS.primary,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: 'rgba(255, 255, 255, 0.2)',
+    borderColor: 'rgba(255, 255, 255, 0.25)',
   },
 });
