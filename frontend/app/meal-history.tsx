@@ -209,16 +209,20 @@ export default function MealHistoryScreen() {
                         <View style={styles.mealStat}>
                           <Ionicons name="nutrition" size={14} color="#6C63FF" />
                           <Text style={styles.mealStatText}>
-                            {meal.carbs_min && meal.carbs_max 
-                              ? `${meal.carbs_min}-${meal.carbs_max}g` 
-                              : 'N/A'}
+                            {meal.total_carbs 
+                              ? `${meal.total_carbs}g` 
+                              : (meal.carbs_min && meal.carbs_max 
+                                ? `${meal.carbs_min}-${meal.carbs_max}g` 
+                                : 'N/A')}
                           </Text>
                         </View>
-                        {meal.insulin_min && meal.insulin_max && (
+                        {(meal.insulin_dose || (meal.insulin_min && meal.insulin_max)) && (
                           <View style={styles.mealStat}>
                             <Ionicons name="medical" size={14} color="#FF9800" />
                             <Text style={styles.mealStatText}>
-                              {meal.insulin_min}-{meal.insulin_max}u
+                              {meal.insulin_dose 
+                                ? `${meal.insulin_dose}u`
+                                : `${meal.insulin_min}-${meal.insulin_max}u`}
                             </Text>
                           </View>
                         )}
