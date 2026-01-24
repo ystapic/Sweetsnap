@@ -238,11 +238,45 @@ export default function SettingsScreen() {
             <Text style={styles.notificationNote}>Push notifications require native build. Coming soon.</Text>
           </Animated.View>
 
-          {/* Other Actions */}
+          {/* Demo Mode Toggle */}
+          <Animated.View entering={FadeInDown.delay(480)} style={styles.section}>
+            <Text style={styles.sectionTitle}>Data Mode</Text>
+            <TouchableOpacity style={[styles.integrationRow, isDemoMode && styles.integrationRowActive]} onPress={toggleDemoMode}>
+              <View style={[styles.integrationIcon, { backgroundColor: isDemoMode ? 'rgba(255, 152, 0, 0.15)' : '#2A2A2A' }]}>
+                <Ionicons name="flask" size={22} color={isDemoMode ? '#FF9800' : '#666'} />
+              </View>
+              <View style={styles.integrationInfo}>
+                <Text style={styles.integrationLabel}>Demo Mode</Text>
+                <Text style={styles.integrationHint}>{isDemoMode ? 'Using sample data • Tap to switch to live' : 'Tap to explore with sample data'}</Text>
+              </View>
+              <View style={[styles.toggleSwitch, isDemoMode && styles.toggleSwitchActive]}>
+                <View style={[styles.toggleKnob, isDemoMode && styles.toggleKnobActive]} />
+              </View>
+            </TouchableOpacity>
+            {isDemoMode && (
+              <Text style={styles.demoModeNote}>Demo mode shows simulated data. Switch off to use your real data.</Text>
+            )}
+          </Animated.View>
+
+          {/* Account Actions */}
           <Animated.View entering={FadeInDown.delay(500)} style={styles.section}>
+            <Text style={styles.sectionTitle}>Account</Text>
+            {user && (
+              <View style={styles.accountInfo}>
+                <Ionicons name="person-circle" size={40} color="#6C63FF" />
+                <View style={styles.accountDetails}>
+                  <Text style={styles.accountName}>{user.name || user.email}</Text>
+                  <Text style={styles.accountEmail}>{user.email}</Text>
+                </View>
+              </View>
+            )}
             <TouchableOpacity style={styles.resetButton} onPress={handleReset}>
-              <Ionicons name="refresh" size={20} color="#F44336" />
-              <Text style={styles.resetButtonText}>Reset Onboarding</Text>
+              <Ionicons name="refresh" size={20} color="#FF9800" />
+              <Text style={[styles.resetButtonText, { color: '#FF9800' }]}>Reset Onboarding</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.resetButton, styles.logoutButton]} onPress={handleLogout}>
+              <Ionicons name="log-out-outline" size={20} color="#F44336" />
+              <Text style={styles.resetButtonText}>Sign Out</Text>
             </TouchableOpacity>
           </Animated.View>
 
