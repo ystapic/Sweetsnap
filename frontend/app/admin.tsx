@@ -266,7 +266,7 @@ const StatusRow = ({ label, status }: { label: string; status: 'online' | 'offli
 );
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#0A0A0F' },
+  container: { flex: 1, backgroundColor: '#0F0F1A' },
   
   // Login
   loginContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
@@ -274,22 +274,24 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: 'rgba(108, 99, 255, 0.15)',
+    backgroundColor: 'rgba(139, 92, 246, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,
   },
   loginTitle: { fontSize: 24, fontWeight: '700', color: '#FFF', marginBottom: 8 },
-  loginSubtitle: { fontSize: 14, color: '#888', marginBottom: 32 },
+  loginSubtitle: { fontSize: 14, color: '#A1A1B5', marginBottom: 32 },
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1A1A2E',
-    borderRadius: 12,
+    backgroundColor: '#1E1E32',
+    borderRadius: 14,
     padding: 16,
     width: '100%',
     marginBottom: 24,
     gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(139, 92, 246, 0.2)',
   },
   passwordInput: { flex: 1 },
   passwordText: { fontSize: 24, color: '#FFF', letterSpacing: 8 },
@@ -304,16 +306,21 @@ const styles = StyleSheet.create({
   keypadButton: {
     width: 70,
     height: 50,
-    borderRadius: 12,
-    backgroundColor: '#1A1A2E',
+    borderRadius: 14,
+    backgroundColor: '#1E1E32',
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.06)',
   },
-  keypadButtonPrimary: { backgroundColor: '#6C63FF' },
+  keypadButtonPrimary: { 
+    backgroundColor: '#8B5CF6',
+    borderColor: '#8B5CF6',
+  },
   keypadText: { fontSize: 20, fontWeight: '600', color: '#FFF' },
   keypadTextPrimary: { color: '#FFF' },
   backLink: { marginTop: 32 },
-  backLinkText: { fontSize: 14, color: '#6C63FF' },
+  backLinkText: { fontSize: 14, color: '#8B5CF6' },
 
   // Header
   header: {
@@ -326,8 +333,8 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 22,
-    backgroundColor: '#1A1A2E',
+    borderRadius: 14,
+    backgroundColor: '#1E1E32',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -335,8 +342,8 @@ const styles = StyleSheet.create({
   logoutButton: {
     width: 44,
     height: 44,
-    borderRadius: 22,
-    backgroundColor: 'rgba(244, 67, 54, 0.15)',
+    borderRadius: 14,
+    backgroundColor: 'rgba(239, 68, 68, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -352,29 +359,29 @@ const styles = StyleSheet.create({
   },
   statCard: {
     width: (width - 52) / 2,
-    backgroundColor: '#12121A',
-    borderRadius: 16,
+    backgroundColor: 'rgba(30, 30, 50, 0.8)',
+    borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#1A1A2E',
+    borderColor: 'rgba(139, 92, 246, 0.15)',
   },
   statIcon: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
   },
   statValue: { fontSize: 28, fontWeight: '700', color: '#FFF' },
-  statLabel: { fontSize: 12, color: '#888', marginTop: 4 },
+  statLabel: { fontSize: 12, color: '#A1A1B5', marginTop: 4 },
 
   // Section
   section: { marginBottom: 24 },
   sectionTitle: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#888',
+    color: '#6B6B80',
     letterSpacing: 2,
     marginBottom: 12,
   },
@@ -383,30 +390,32 @@ const styles = StyleSheet.create({
   actionCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#12121A',
-    borderRadius: 12,
+    backgroundColor: 'rgba(30, 30, 50, 0.8)',
+    borderRadius: 14,
     padding: 14,
     marginBottom: 8,
     gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.06)',
   },
   actionIcon: {
     width: 44,
     height: 44,
-    borderRadius: 22,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
   },
   actionInfo: { flex: 1 },
   actionTitle: { fontSize: 15, fontWeight: '600', color: '#FFF' },
-  actionSubtitle: { fontSize: 12, color: '#888', marginTop: 2 },
+  actionSubtitle: { fontSize: 12, color: '#A1A1B5', marginTop: 2 },
 
   // Status
   statusCard: {
-    backgroundColor: '#12121A',
-    borderRadius: 16,
+    backgroundColor: 'rgba(30, 30, 50, 0.8)',
+    borderRadius: 18,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#1A1A2E',
+    borderColor: 'rgba(139, 92, 246, 0.15)',
   },
   statusRow: {
     flexDirection: 'row',
@@ -414,7 +423,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#1A1A2E',
+    borderBottomColor: 'rgba(255, 255, 255, 0.06)',
   },
   statusLabel: { fontSize: 14, color: '#FFF' },
   statusBadge: {
@@ -431,7 +440,7 @@ const styles = StyleSheet.create({
   footer: {
     textAlign: 'center',
     fontSize: 12,
-    color: '#666',
+    color: '#6B6B80',
     marginTop: 24,
   },
 });
