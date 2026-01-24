@@ -2,24 +2,32 @@ import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useUser } from '../src/context/UserContext';
+import { useAuth } from '../src/context/AuthContext';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
 export default function SplashScreen() {
   const router = useRouter();
-  const { isLoading, isOnboarded, profile } = useUser();
+  const { isLoading: userLoading, isOnboarded, profile } = useUser();
+  const { isLoading: authLoading, isAuthenticated, isDemoMode } = useAuth();
 
   useEffect(() => {
-    if (!isLoading) {
+    // Wait for both auth and user context to finish loading
+    if (!authLoading && !userLoading) {
       const timer = setTimeout(() => {
-        if (!isOnboarded || !profile) {
+        if (!isAuthenticated && !isDemoMode) {
+          // Not authenticated, go to login
+          router.replace('/login');
+        } else if (!isOnboarded || !profile) {
+          // Authenticated but not onboarded
           router.replace('/onboarding');
         } else {
+          // Fully set up, go to home
           router.replace('/(tabs)/home');
         }
       }, 1500);
       return () => clearTimeout(timer);
     }
-  }, [isLoading, isOnboarded, profile]);
+  }, [authLoading, userLoading, isAuthenticated, isDemoMode, isOnboarded, profile]);
 
   return (
     <View style={styles.container}>
