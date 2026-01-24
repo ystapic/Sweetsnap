@@ -52,22 +52,29 @@ export default function AdminDashboard() {
 
   const fetchStats = async () => {
     try {
-      // Fetch real stats from backend
-      const [mealsRes, profileRes] = await Promise.all([
-        axios.get(`${API_URL}/api/meals/history?limit=1000`).catch(() => ({ data: { meals: [], total: 0 } })),
-        axios.get(`${API_URL}/api/progress`).catch(() => ({ data: {} })),
-      ]);
-
+      // Fetch real stats from new admin endpoint
+      const res = await axios.get(`${API_URL}/api/admin/stats`);
+      const data = res.data;
+      
       setStats({
-        totalUsers: 1, // Demo - single user
-        activeUsers: 1,
-        totalMeals: mealsRes.data.total || mealsRes.data.meals?.length || 0,
-        avgSnapScore: profileRes.data.streak ? 60 + profileRes.data.streak * 5 : 45,
-        totalChats: 12, // Mock
-        cgmConnected: 0,
+        totalUsers: data.total_users || 1,
+        activeUsers: data.active_users || 0,
+        totalMeals: data.total_meals || 0,
+        avgSnapScore: data.avg_snap_score || 45,
+        totalChats: data.total_chats || 0,
+        cgmConnected: data.cgm_connected || 0,
       });
     } catch (error) {
       console.log('Error fetching admin stats:', error);
+      // Fallback to local data
+      setStats({
+        totalUsers: 1,
+        activeUsers: 1,
+        totalMeals: 0,
+        avgSnapScore: 45,
+        totalChats: 0,
+        cgmConnected: 0,
+      });
     }
   };
 
