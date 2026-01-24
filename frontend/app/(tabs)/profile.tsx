@@ -7,15 +7,17 @@ import {
   TouchableOpacity,
   RefreshControl,
   Dimensions,
+  Image,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import Animated, { FadeIn, FadeInDown, FadeInRight } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeInRight, useSharedValue, useAnimatedStyle, withRepeat, withTiming, Easing } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { useAppState, getStateColor, getStateLabel, getGreeting } from '../../src/context/AppStateContext';
 import { useUser } from '../../src/context/UserContext';
+import { useAuth } from '../../src/context/AuthContext';
 import { Card, Badge, SectionHeader, CTAButton, COLORS } from '../../src/components/ui';
 import axios from 'axios';
 
