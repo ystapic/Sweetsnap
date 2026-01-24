@@ -273,6 +273,16 @@ const styles = StyleSheet.create({
   greeting: { fontSize: 12, color: '#888', letterSpacing: 2, textTransform: 'uppercase' },
   heroTitle: { fontSize: 36, fontWeight: '800', color: '#FFF', fontStyle: 'italic', letterSpacing: -1, marginTop: 4 },
   profileButton: {},
+  avatarCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(108, 99, 255, 0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: '#6C63FF',
+  },
 
   // Primary Status Card
   statusCard: { backgroundColor: '#12121A', borderRadius: 28, padding: 28, marginBottom: 20, borderWidth: 1, borderColor: '#1A1A2E' },
