@@ -70,13 +70,6 @@
         {
           "photosPermission": "Choose meal photos from your library"
         }
-      ],
-      [
-        "expo-notifications",
-        {
-          "icon": "./assets/images/notification-icon.png",
-          "color": "#8B5CF6"
-        }
       ]
     ],
     "experiments": {
