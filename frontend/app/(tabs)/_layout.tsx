@@ -1,13 +1,73 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Tabs } from 'expo-router';
 import { View, StyleSheet, Platform, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
+import Animated, { 
+  useSharedValue, 
+  useAnimatedStyle, 
+  withRepeat, 
+  withTiming, 
+  withSequence,
+  Easing 
+} from 'react-native-reanimated';
 import { useAppState, getStateColor } from '../../src/context/AppStateContext';
 
 const TAB_BAR_HEIGHT = Platform.OS === 'ios' ? 88 : 70;
 const CAPTURE_BUTTON_SIZE = 60;
+
+// Animated Capture Button with breathing effect
+const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
+  const scale = useSharedValue(1);
+  const glowOpacity = useSharedValue(0.5);
+
+  useEffect(() => {
+    // Breathing animation
+    scale.value = withRepeat(
+      withSequence(
+        withTiming(1.05, { duration: 1500, easing: Easing.inOut(Easing.ease) }),
+        withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.ease) })
+      ),
+      -1,
+      false
+    );
+    
+    glowOpacity.value = withRepeat(
+      withSequence(
+        withTiming(0.8, { duration: 1500, easing: Easing.inOut(Easing.ease) }),
+        withTiming(0.4, { duration: 1500, easing: Easing.inOut(Easing.ease) })
+      ),
+      -1,
+      false
+    );
+  }, []);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: focused ? 1.1 : scale.value }],
+  }));
+
+  const glowStyle = useAnimatedStyle(() => ({
+    opacity: glowOpacity.value,
+  }));
+
+  return (
+    <View style={styles.captureButtonWrapper}>
+      <Animated.View style={[styles.captureGlow, glowStyle]} />
+      <Animated.View style={animatedStyle}>
+        <TouchableOpacity 
+          style={[styles.captureButton, focused && styles.captureButtonFocused]}
+          onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
+          activeOpacity={0.85}
+        >
+          <View style={styles.captureButtonInner}>
+            <Ionicons name="camera" size={26} color="#FFF" />
+          </View>
+        </TouchableOpacity>
+      </Animated.View>
+    </View>
+  );
+};
 
 export default function TabLayout() {
   const { state } = useAppState();
