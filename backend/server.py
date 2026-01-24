@@ -1187,6 +1187,19 @@ async def get_meals(limit: int = 50):
     meals = await db.meals.find().sort("confirmed_at", -1).limit(limit).to_list(limit)
     return [{k: v for k, v in m.items() if k != "_id"} for m in meals]
 
+@api_router.get("/meals/history")
+async def get_meals_history_alt(limit: int = 50, offset: int = 0):
+    """Get meal history with pagination (alternative route)."""
+    meals = await db.meals.find().sort("confirmed_at", -1).skip(offset).limit(limit).to_list(limit)
+    total = await db.meals.count_documents({})
+    return {
+        "meals": [{k: v for k, v in m.items() if k != "_id"} for m in meals],
+        "total": total,
+        "limit": limit,
+        "offset": offset,
+        "has_more": total > offset + limit
+    }
+
 @api_router.get("/meals/{meal_id}")
 async def get_meal(meal_id: str):
     meal = await db.meals.find_one({"id": meal_id})
