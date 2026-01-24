@@ -19,7 +19,7 @@ const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
 const { width } = Dimensions.get('window');
 
 // Simple password protection for demo
-const ADMIN_PASSWORD = 'sweetsnap2025';
+const ADMIN_PASSWORD = '2025';
 
 interface Stats {
   totalUsers: number;
