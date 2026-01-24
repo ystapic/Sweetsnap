@@ -123,19 +123,7 @@ export default function TabLayout() {
         name="capture"
         options={{
           title: '',
-          tabBarIcon: ({ focused }) => (
-            <View style={styles.captureButtonWrapper}>
-              <TouchableOpacity 
-                style={[styles.captureButton, focused && styles.captureButtonFocused]}
-                onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)}
-                activeOpacity={0.85}
-              >
-                <View style={styles.captureButtonInner}>
-                  <Ionicons name="camera" size={26} color="#FFF" />
-                </View>
-              </TouchableOpacity>
-            </View>
-          ),
+          tabBarIcon: ({ focused }) => <AnimatedCaptureButton focused={focused} />,
           tabBarLabel: () => null,
         }}
         listeners={{
