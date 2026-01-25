@@ -85,7 +85,7 @@ export default function ResultsScreen() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     if (!analysis) return;
     try {
-      await axios.post(`${API_URL}/api/meals`, {
+      const response = await axios.post(`${API_URL}/api/meals`, {
         meal_analysis_id: analysis.id,
         foods: analysis.foods,
         total_carbs: (adjustedCarbs.min + adjustedCarbs.max) / 2,
@@ -93,12 +93,28 @@ export default function ResultsScreen() {
         current_glucose: currentGlucose ? parseFloat(currentGlucose) : null,
         notes: emptyStomach ? 'Empty stomach' : null,
       });
-      Alert.alert('Logged!', 'Your meal has been saved.', [{ text: 'OK', onPress: () => router.replace('/(tabs)/home') }]);
+      
+      // Get the meal ID from response for feedback
+      const mealId = response.data?.meal?.id || response.data?.id || analysis.id;
+      setLoggedMealId(mealId);
+      
+      // Show feedback modal after successful log
+      setShowFeedbackModal(true);
     } catch (error) {
       console.error('Error logging meal:', error);
       Alert.alert('Saved locally', 'Your meal has been recorded.');
       router.replace('/(tabs)/home');
     }
+  };
+
+  const handleFeedbackClose = () => {
+    setShowFeedbackModal(false);
+    router.replace('/(tabs)/home');
+  };
+
+  const handleFeedbackSuccess = () => {
+    // Feedback submitted successfully, navigate home
+    router.replace('/(tabs)/home');
   };
 
   const getConfidenceColor = (level: string) => level === 'high' ? '#4CAF50' : level === 'medium' ? '#FF9800' : '#F44336';
