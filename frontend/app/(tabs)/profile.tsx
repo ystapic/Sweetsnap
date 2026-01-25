@@ -389,6 +389,17 @@ export default function ProfileTab() {
 
         {/* Quick Links */}
         <Animated.View entering={FadeInDown.delay(350)} style={styles.quickLinks}>
+          <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/body')}>
+            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(139, 92, 246, 0.15)' }]}>
+              <Ionicons name="body-outline" size={20} color="#8B5CF6" />
+            </View>
+            <Text style={styles.quickLinkText}>Your Body</Text>
+            <View style={styles.newBadge}>
+              <Text style={styles.newBadgeText}>NEW</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color="#444" />
+          </TouchableOpacity>
+          
           <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/meal-history')}>
             <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(156, 136, 255, 0.15)' }]}>
               <Ionicons name="restaurant-outline" size={20} color="#9C88FF" />
@@ -402,6 +413,14 @@ export default function ProfileTab() {
               <Ionicons name="fitness-outline" size={20} color="#6C63FF" />
             </View>
             <Text style={styles.quickLinkText}>CGM & Integrations</Text>
+            <Ionicons name="chevron-forward" size={18} color="#444" />
+          </TouchableOpacity>
+          
+          <TouchableOpacity style={styles.quickLink} onPress={() => router.push('/healthspan')}>
+            <View style={[styles.quickLinkIcon, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]}>
+              <Ionicons name="heart-outline" size={20} color="#10B981" />
+            </View>
+            <Text style={styles.quickLinkText}>Healthspan</Text>
             <Ionicons name="chevron-forward" size={18} color="#444" />
           </TouchableOpacity>
           
