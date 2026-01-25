@@ -1751,6 +1751,11 @@ async def chat(request: ChatRequest):
     last_analysis = await db.meal_analyses.find_one(sort=[("_timestamp", -1)])
     recent_cgm = await db.cgm_readings.find().sort("timestamp", -1).limit(12).to_list(12)
     
+    # Get body stats for personalized responses
+    body_stats = await db.body_stats.find_one({"user_id": "default_user"})
+    if body_stats and "_id" in body_stats:
+        del body_stats["_id"]
+    
     # Calculate state
     hour = datetime.utcnow().hour
     time_of_day = "morning" if hour < 12 else "afternoon" if hour < 18 else "evening"
@@ -1779,7 +1784,7 @@ async def chat(request: ChatRequest):
     else:
         daily_state = "learning"
     
-    # Build system prompt
+    # Build system prompt with body stats
     system_message = build_coach_system_prompt(
         profile=profile,
         recent_meals=recent_meals,
@@ -1787,7 +1792,8 @@ async def chat(request: ChatRequest):
         recent_cgm=recent_cgm,
         daily_state=daily_state,
         time_of_day=time_of_day,
-        streak=streak
+        streak=streak,
+        body_stats=body_stats
     )
     
     # Get chat history
