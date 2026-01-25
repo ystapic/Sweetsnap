@@ -12,8 +12,7 @@ import Animated, {
   withSequence,
   Easing 
 } from 'react-native-reanimated';
-import { useAppState, getStateColor } from '../../src/context/AppStateContext';
-import { COLORS, RADIUS } from '../../src/components/ui';
+import { COLORS } from '../../src/components/ui';
 
 const TAB_BAR_HEIGHT = Platform.OS === 'ios' ? 88 : 72;
 const CAPTURE_BUTTON_SIZE = 64;
@@ -26,7 +25,6 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
   const glowOpacity = useSharedValue(0.3);
 
   useEffect(() => {
-    // Breathing animation
     scale.value = withRepeat(
       withSequence(
         withTiming(1.06, { duration: 1800, easing: Easing.inOut(Easing.ease) }),
@@ -56,10 +54,7 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
 
   return (
     <View style={styles.captureButtonWrapper}>
-      {/* Outer Glow */}
       <Animated.View style={[styles.captureGlow, glowStyle]} />
-      
-      {/* Button */}
       <Animated.View style={animatedStyle}>
         <TouchableOpacity 
           style={[styles.captureButton, focused && styles.captureButtonFocused]}
@@ -81,31 +76,27 @@ const AnimatedCaptureButton = ({ focused }: { focused: boolean }) => {
 const TabIcon = ({ 
   name, 
   focused, 
-  color 
+  label
 }: { 
   name: string; 
   focused: boolean; 
-  color: string;
+  label: string;
 }) => (
   <View style={styles.tabIconContainer}>
-    <Ionicons 
-      name={name as any} 
-      size={24} 
-      color={focused ? COLORS.primary : color} 
-    />
-    {focused && (
-      <View style={[styles.activeIndicator, { backgroundColor: COLORS.primary }]} />
-    )}
+    <View style={[styles.iconWrapper, focused && styles.iconWrapperActive]}>
+      <Ionicons 
+        name={name as any} 
+        size={22} 
+        color={focused ? COLORS.primary : COLORS.textMuted} 
+      />
+    </View>
   </View>
 );
 
 // ========================================
-// MAIN TAB LAYOUT
+// MAIN TAB LAYOUT - 5 TABS
 // ========================================
 export default function TabLayout() {
-  const { state } = useAppState();
-  const stateColor = getStateColor(state.dailyState);
-
   return (
     <Tabs
       screenOptions={{
@@ -116,30 +107,34 @@ export default function TabLayout() {
             <BlurView intensity={80} tint="dark" style={StyleSheet.absoluteFill} />
           </View>
         ),
-        tabBarActiveTintColor: COLORS.textPrimary,
+        tabBarActiveTintColor: COLORS.primary,
         tabBarInactiveTintColor: COLORS.textMuted,
         tabBarLabelStyle: styles.tabLabel,
-        tabBarIconStyle: styles.tabIcon,
       }}
     >
+      {/* TAB 1: HOME - Daily Dashboard */}
       <Tabs.Screen
         name="home"
         options={{
           title: 'Home',
-          tabBarIcon: ({ focused, color }) => (
-            <TabIcon name={focused ? 'home' : 'home-outline'} focused={focused} color={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name={focused ? 'home' : 'home-outline'} focused={focused} label="Home" />
           ),
         }}
       />
+
+      {/* TAB 2: INSIGHTS - Data & Trends */}
       <Tabs.Screen
         name="insights"
         options={{
           title: 'Insights',
-          tabBarIcon: ({ focused, color }) => (
-            <TabIcon name={focused ? 'stats-chart' : 'stats-chart-outline'} focused={focused} color={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name={focused ? 'stats-chart' : 'stats-chart-outline'} focused={focused} label="Insights" />
           ),
         }}
       />
+
+      {/* TAB 3: CAPTURE - Central Action */}
       <Tabs.Screen
         name="capture"
         options={{
@@ -151,33 +146,33 @@ export default function TabLayout() {
           tabPress: () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium),
         }}
       />
+
+      {/* TAB 4: COACH - AI + Content */}
       <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ focused, color }) => (
-            <TabIcon name={focused ? 'compass' : 'compass-outline'} focused={focused} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="chat"
+        name="coach"
         options={{
           title: 'Coach',
-          tabBarIcon: ({ focused, color }) => (
-            <TabIcon name={focused ? 'chatbubbles' : 'chatbubbles-outline'} focused={focused} color={color} />
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name={focused ? 'chatbubbles' : 'chatbubbles-outline'} focused={focused} label="Coach" />
           ),
         }}
       />
+
+      {/* TAB 5: YOU - Profile & Settings */}
       <Tabs.Screen
-        name="profile"
+        name="you"
         options={{
-          title: 'Profile',
-          tabBarIcon: ({ focused, color }) => (
-            <TabIcon name={focused ? 'person' : 'person-outline'} focused={focused} color={color} />
+          title: 'You',
+          tabBarIcon: ({ focused }) => (
+            <TabIcon name={focused ? 'person-circle' : 'person-circle-outline'} focused={focused} label="You" />
           ),
         }}
       />
+
+      {/* HIDDEN: Keep old tabs but hide them */}
+      <Tabs.Screen name="profile" options={{ href: null }} />
+      <Tabs.Screen name="explore" options={{ href: null }} />
+      <Tabs.Screen name="chat" options={{ href: null }} />
     </Tabs>
   );
 }
@@ -200,7 +195,7 @@ const styles = StyleSheet.create({
   },
   tabBarBg: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(15, 15, 26, 0.92)',
+    backgroundColor: 'rgba(15, 15, 26, 0.95)',
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
   },
@@ -209,22 +204,19 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 2,
   },
-  tabIcon: {
-    marginTop: 2,
-  },
   tabIconContainer: {
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'relative',
-    height: 36,
-    width: 36,
   },
-  activeIndicator: {
-    position: 'absolute',
-    bottom: -6,
-    width: 5,
-    height: 5,
-    borderRadius: 3,
+  iconWrapper: {
+    width: 40,
+    height: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+  },
+  iconWrapperActive: {
+    backgroundColor: `${COLORS.primary}15`,
   },
 
   // Capture Button
