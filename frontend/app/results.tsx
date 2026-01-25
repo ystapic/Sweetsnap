@@ -369,6 +369,14 @@ export default function ResultsScreen() {
           </Animated.View>
         )}
       </KeyboardAvoidingView>
+      
+      {/* Meal Feedback Modal */}
+      <MealFeedbackModal
+        visible={showFeedbackModal}
+        mealId={loggedMealId || ''}
+        onClose={handleFeedbackClose}
+        onSuccess={handleFeedbackSuccess}
+      />
     </SafeAreaView>
   );
 }
