@@ -1622,7 +1622,8 @@ def build_coach_system_prompt(
     recent_cgm: list,
     daily_state: str,
     time_of_day: str,
-    streak: int
+    streak: int,
+    body_stats: dict = None
 ) -> str:
     """Build context-aware system prompt for the AI Coach."""
     
@@ -1652,6 +1653,23 @@ def build_coach_system_prompt(
     if streak > 0:
         prompt_parts.append(f"- Current streak: {streak} days (acknowledge their consistency!)")
     
+    # Personal Body Stats (NEW - Core Differentiator)
+    if body_stats:
+        prompt_parts.append("")
+        prompt_parts.append("## USER'S PERSONAL BODY PROFILE (Use this to personalize responses!)")
+        prompt_parts.append(f"- Carb Sensitivity: {body_stats.get('carb_sensitivity', 50):.0f}/100 {'(HIGH - their body reacts strongly to carbs)' if body_stats.get('carb_sensitivity', 50) > 65 else '(moderate)' if body_stats.get('carb_sensitivity', 50) > 35 else '(LOW - handles carbs well)'}")
+        prompt_parts.append(f"- Evening Tolerance: {body_stats.get('evening_tolerance', 50):.0f}/100 {'(GOOD - evenings work well)' if body_stats.get('evening_tolerance', 50) > 60 else '(CHALLENGING - evenings are harder for them)'}")
+        prompt_parts.append(f"- Insulin Responsiveness: {body_stats.get('insulin_responsiveness', 50):.0f}/100 {'(HIGH - insulin works effectively)' if body_stats.get('insulin_responsiveness', 50) > 60 else '(moderate)'}")
+        prompt_parts.append(f"- Activity Impact: {body_stats.get('activity_impact', 50):.0f}/100 {'(HIGH - walking really helps them)' if body_stats.get('activity_impact', 50) > 60 else '(moderate)'}")
+        prompt_parts.append(f"- Recovery Speed: {body_stats.get('recovery_speed', 50):.0f}/100 {'(FAST - glucose stabilizes quickly)' if body_stats.get('recovery_speed', 50) > 60 else '(SLOW - glucose takes time to stabilize)'}")
+        
+        # Add body-based insights
+        if body_stats.get('insights'):
+            prompt_parts.append("")
+            prompt_parts.append("Key insights about this user:")
+            for insight in body_stats.get('insights', [])[:3]:
+                prompt_parts.append(f"  • {insight}")
+    
     # Evening-specific guidance
     if time_of_day == "evening":
         prompt_parts.append("")
@@ -1660,6 +1678,8 @@ def build_coach_system_prompt(
         prompt_parts.append("- Slower activity means glucose may rise more")
         prompt_parts.append("- Overnight glucose stability matters")
         prompt_parts.append("- Suggest lighter carbs, post-dinner walks, monitoring before bed")
+        if body_stats and body_stats.get('evening_tolerance', 50) < 50:
+            prompt_parts.append("- ⚠️ This user specifically struggles with evenings - be extra supportive")
     
     # User settings
     if profile:
@@ -1711,10 +1731,11 @@ def build_coach_system_prompt(
     prompt_parts.append("")
     prompt_parts.append("## HOW TO RESPOND")
     prompt_parts.append("1. Acknowledge their question directly")
-    prompt_parts.append("2. Reference specific context (their meals, settings, time of day)")
-    prompt_parts.append("3. Explain your reasoning simply")
-    prompt_parts.append("4. End with a follow-up question OR actionable suggestion")
-    prompt_parts.append("5. Keep responses concise (2-4 paragraphs max)")
+    prompt_parts.append("2. Reference their PERSONAL BODY PROFILE when relevant (e.g., 'Since your body responds strongly to carbs...')")
+    prompt_parts.append("3. Reference specific context (their meals, settings, time of day)")
+    prompt_parts.append("4. Explain your reasoning simply")
+    prompt_parts.append("5. End with a follow-up question OR actionable suggestion")
+    prompt_parts.append("6. Keep responses concise (2-4 paragraphs max)")
     
     return "\n".join(prompt_parts)
 
