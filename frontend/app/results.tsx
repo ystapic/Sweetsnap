@@ -7,6 +7,7 @@ import * as Haptics from 'expo-haptics';
 import Animated, { FadeIn, FadeInDown, SlideInRight } from 'react-native-reanimated';
 import { useUser } from '../src/context/UserContext';
 import { calculateInsulin, InsulinCalculation } from '../src/utils/insulinCalculator';
+import { MealFeedbackModal } from '../src/components/MealFeedbackModal';
 import axios from 'axios';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
