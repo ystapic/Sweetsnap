@@ -13,7 +13,7 @@ from typing import Dict, List, Any
 import uuid
 
 # Configuration
-BASE_URL = "https://insulin-iq.preview.emergentagent.com/api"
+BASE_URL = "https://metabolic-buddy-1.preview.emergentagent.com/api"
 HEADERS = {"Content-Type": "application/json"}
 
 class BackendTester:
