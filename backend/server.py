@@ -2556,6 +2556,89 @@ async def recalculate_body_stats():
         logger.error(f"Error recalculating body stats: {e}")
         raise HTTPException(status_code=500, detail="Failed to recalculate body stats")
 
+
+@api_router.get("/snapscore/history")
+async def get_snapscore_history(days: int = 7):
+    """Get SnapScore history for the past N days."""
+    try:
+        history = []
+        today = datetime.utcnow().date()
+        
+        # Get all meals for date calculations
+        all_meals = await db.meals.find().to_list(length=1000)
+        all_feedback = await db.meal_feedback.find().to_list(length=500)
+        
+        for i in range(days):
+            check_date = today - timedelta(days=i)
+            date_str = check_date.strftime("%Y-%m-%d")
+            day_label = check_date.strftime("%a")  # Mon, Tue, etc.
+            
+            # Count meals for this day
+            day_meals = [m for m in all_meals if m.get("confirmed_at") and m["confirmed_at"].date() == check_date]
+            meals_count = len(day_meals)
+            
+            # Count feedback for this day
+            day_feedback = [f for f in all_feedback if f.get("created_at") and isinstance(f.get("created_at"), str) and f["created_at"].startswith(date_str)]
+            feedback_count = len(day_feedback)
+            
+            # Calculate score for this day
+            # Base: 30 points for logging any meal
+            # +20 for 2+ meals
+            # +15 for 3+ meals
+            # +10 for giving feedback
+            # +5 per additional feedback
+            # +20 for being part of streak
+            
+            score = 0
+            if meals_count >= 1:
+                score += 30
+            if meals_count >= 2:
+                score += 20
+            if meals_count >= 3:
+                score += 15
+            if feedback_count >= 1:
+                score += 10
+            score += min(15, feedback_count * 5)
+            
+            # Streak bonus (if this day was part of continuous logging)
+            if meals_count > 0 and i > 0:
+                prev_date = check_date + timedelta(days=1)
+                prev_meals = [m for m in all_meals if m.get("confirmed_at") and m["confirmed_at"].date() == prev_date]
+                if len(prev_meals) > 0:
+                    score += 10  # Streak bonus
+            
+            score = min(100, score)
+            
+            history.append({
+                "date": date_str,
+                "day": day_label,
+                "score": score,
+                "meals": meals_count,
+                "feedback": feedback_count
+            })
+        
+        # Reverse so oldest is first
+        history.reverse()
+        
+        # Calculate average
+        scores = [h["score"] for h in history if h["score"] > 0]
+        avg_score = sum(scores) / len(scores) if scores else 0
+        
+        return {
+            "history": history,
+            "average": round(avg_score, 1),
+            "days": days,
+            "trend": "up" if len(scores) >= 2 and scores[-1] > scores[0] else "down" if len(scores) >= 2 and scores[-1] < scores[0] else "stable"
+        }
+    except Exception as e:
+        logger.error(f"Error getting SnapScore history: {e}")
+        return {
+            "history": [],
+            "average": 0,
+            "days": days,
+            "trend": "stable"
+        }
+
 async def calculate_body_stats() -> dict:
     """Calculate body stats from meals, feedback, and CGM data."""
     try:
