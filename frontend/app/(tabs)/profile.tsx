@@ -846,6 +846,19 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontWeight: '500',
   },
+  newBadge: {
+    backgroundColor: 'rgba(139, 92, 246, 0.2)',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+    marginRight: 4,
+  },
+  newBadgeText: {
+    fontSize: 9,
+    fontWeight: '700',
+    color: '#8B5CF6',
+    letterSpacing: 0.5,
+  },
 
   // App Info
   appInfo: { 
