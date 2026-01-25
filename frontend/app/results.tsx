@@ -36,6 +36,8 @@ export default function ResultsScreen() {
   const [emptyStomach, setEmptyStomach] = useState(false);
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [showQuickPick, setShowQuickPick] = useState(false);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [loggedMealId, setLoggedMealId] = useState<string | null>(null);
 
   useEffect(() => {
     if (params.analysisData) {
