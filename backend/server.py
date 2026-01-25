@@ -716,6 +716,72 @@ class ProgressBadge(BaseModel):
 
 
 # ========================
+# PERSONAL BODY STATS MODELS (P0 Feature)
+# ========================
+
+class MealFeedback(BaseModel):
+    """Post-meal feedback from user."""
+    feedback_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    meal_id: str
+    user_id: str = "default_user"
+    outcome: str  # "too_low", "just_right", "too_high"
+    walked_after: bool = False
+    exercised: bool = False
+    stressed: bool = False
+    notes: Optional[str] = None
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+
+class MealFeedbackCreate(BaseModel):
+    """Request model for creating meal feedback."""
+    meal_id: str
+    outcome: str  # "too_low", "just_right", "too_high"
+    walked_after: bool = False
+    exercised: bool = False
+    stressed: bool = False
+    notes: Optional[str] = None
+
+class PersonalBodyStats(BaseModel):
+    """User's personal metabolism stats - the core differentiator."""
+    user_id: str = "default_user"
+    
+    # Carb Sensitivity (how strongly carbs affect glucose)
+    carb_sensitivity: float = 50.0  # 0-100, higher = more sensitive
+    carb_sensitivity_confidence: float = 0.3  # How confident we are
+    carb_sensitivity_trend: str = "stable"  # "improving", "stable", "worsening"
+    
+    # Evening Tolerance (how well body handles evening meals)
+    evening_tolerance: float = 50.0  # 0-100, higher = better tolerance
+    evening_tolerance_confidence: float = 0.3
+    evening_tolerance_trend: str = "stable"
+    
+    # Insulin Responsiveness (how well insulin works)
+    insulin_responsiveness: float = 50.0  # 0-100, higher = more responsive
+    insulin_responsiveness_confidence: float = 0.3
+    insulin_responsiveness_trend: str = "stable"
+    
+    # Activity Impact (how much activity helps)
+    activity_impact: float = 50.0  # 0-100, higher = more impact
+    activity_impact_confidence: float = 0.3
+    activity_impact_trend: str = "stable"
+    
+    # Recovery Speed (how quickly glucose returns to normal)
+    recovery_speed: float = 50.0  # 0-100, higher = faster recovery
+    recovery_speed_confidence: float = 0.3
+    recovery_speed_trend: str = "stable"
+    
+    # Insights (plain language explanations)
+    insights: List[str] = []
+    
+    # Metadata
+    total_meals_analyzed: int = 0
+    total_feedback_received: int = 0
+    last_updated: datetime = Field(default_factory=datetime.utcnow)
+    
+    # History for trends (last 30 calculations)
+    history: List[Dict[str, Any]] = []
+
+
+# ========================
 # HELPER FUNCTIONS
 # ========================
 
