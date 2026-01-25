@@ -2494,6 +2494,287 @@ async def get_admin_stats():
         }
 
 
+# ========================
+# ROUTES - PERSONAL BODY STATS (P0 Feature)
+# ========================
+
+@api_router.get("/body-stats")
+async def get_body_stats():
+    """Get user's personal body stats - the core differentiator."""
+    try:
+        # Get existing stats or create default
+        stats = await db.body_stats.find_one({"user_id": "default_user"})
+        
+        if not stats:
+            # Calculate initial stats from existing data
+            stats = await calculate_body_stats()
+        else:
+            # Remove MongoDB _id field
+            if "_id" in stats:
+                del stats["_id"]
+        
+        return stats
+    except Exception as e:
+        logger.error(f"Error getting body stats: {e}")
+        # Return default stats
+        return PersonalBodyStats().model_dump()
+
+@api_router.post("/body-stats/recalculate")
+async def recalculate_body_stats():
+    """Force recalculation of body stats based on all available data."""
+    try:
+        stats = await calculate_body_stats()
+        return stats
+    except Exception as e:
+        logger.error(f"Error recalculating body stats: {e}")
+        raise HTTPException(status_code=500, detail="Failed to recalculate body stats")
+
+async def calculate_body_stats() -> dict:
+    """Calculate body stats from meals, feedback, and CGM data."""
+    try:
+        # Get all meals
+        meals = await db.meals.find({}).to_list(length=1000)
+        total_meals = len(meals)
+        
+        # Get all feedback
+        feedback_list = await db.meal_feedback.find({}).to_list(length=1000)
+        total_feedback = len(feedback_list)
+        
+        # Get CGM readings
+        cgm_readings = await db.cgm_readings.find({}).to_list(length=500)
+        
+        # Initialize stats
+        carb_sensitivity = 50.0
+        evening_tolerance = 50.0
+        insulin_responsiveness = 50.0
+        activity_impact = 50.0
+        recovery_speed = 50.0
+        
+        # Calculate from feedback
+        if total_feedback > 0:
+            too_high_count = sum(1 for f in feedback_list if f.get("outcome") == "too_high")
+            too_low_count = sum(1 for f in feedback_list if f.get("outcome") == "too_low")
+            just_right_count = sum(1 for f in feedback_list if f.get("outcome") == "just_right")
+            
+            # Carb sensitivity - higher too_high means more sensitive
+            if too_high_count > just_right_count:
+                carb_sensitivity = min(85, 50 + (too_high_count / total_feedback) * 50)
+            elif too_low_count > just_right_count:
+                carb_sensitivity = max(15, 50 - (too_low_count / total_feedback) * 50)
+            else:
+                carb_sensitivity = 50 + (just_right_count / total_feedback) * 20
+            
+            # Insulin responsiveness
+            insulin_responsiveness = 50 + (just_right_count / total_feedback) * 40
+            
+            # Activity impact (from walked_after feedback)
+            walked_and_good = sum(1 for f in feedback_list if f.get("walked_after") and f.get("outcome") == "just_right")
+            walked_total = sum(1 for f in feedback_list if f.get("walked_after"))
+            if walked_total > 0:
+                activity_impact = 50 + (walked_and_good / walked_total) * 40
+        
+        # Calculate evening tolerance from evening meals
+        evening_meals = [m for m in meals if m.get("is_evening") or m.get("tags", []) and "evening" in m.get("tags", [])]
+        evening_feedback = [f for f in feedback_list if any(m.get("meal_id") == f.get("meal_id") and m.get("is_evening") for m in meals)]
+        
+        if len(evening_feedback) > 0:
+            evening_good = sum(1 for f in evening_feedback if f.get("outcome") == "just_right")
+            evening_tolerance = 30 + (evening_good / len(evening_feedback)) * 60
+        elif len(evening_meals) > 5:
+            evening_tolerance = 55  # Neutral if we have evening meals but no feedback
+        
+        # Calculate recovery speed from CGM data
+        if len(cgm_readings) > 10:
+            # Look at glucose variability - lower variability = faster recovery
+            values = [r.get("value", 100) for r in cgm_readings]
+            if len(values) > 1:
+                import statistics
+                stdev = statistics.stdev(values)
+                # Lower stdev = better recovery (less variability)
+                recovery_speed = max(20, min(90, 80 - stdev / 2))
+        
+        # Calculate confidence based on data volume
+        data_confidence = min(1.0, (total_meals + total_feedback * 2) / 50)
+        
+        # Generate insights
+        insights = []
+        if carb_sensitivity > 65:
+            insights.append("Your body responds strongly to carbs — consider smaller portions")
+        elif carb_sensitivity < 35:
+            insights.append("You handle carbs well — but still track to stay consistent")
+        
+        if evening_tolerance < 40:
+            insights.append("Evenings are harder for you — try lighter dinner carbs")
+        elif evening_tolerance > 70:
+            insights.append("You handle evening meals well — keep it up!")
+        
+        if activity_impact > 60:
+            insights.append("Walking after meals really helps you — make it a habit")
+        
+        if insulin_responsiveness > 70:
+            insights.append("Your insulin is working effectively")
+        elif insulin_responsiveness < 40:
+            insights.append("You might need to review your insulin ratios with your doctor")
+        
+        if recovery_speed > 70:
+            insights.append("Your glucose recovers quickly after meals")
+        elif recovery_speed < 40:
+            insights.append("Your glucose takes time to stabilize — patience is key")
+        
+        if not insights:
+            insights.append("Keep logging to unlock personalized insights!")
+        
+        # Build stats object
+        stats_dict = {
+            "user_id": "default_user",
+            "carb_sensitivity": round(carb_sensitivity, 1),
+            "carb_sensitivity_confidence": round(data_confidence, 2),
+            "carb_sensitivity_trend": "stable",
+            "evening_tolerance": round(evening_tolerance, 1),
+            "evening_tolerance_confidence": round(data_confidence, 2),
+            "evening_tolerance_trend": "stable",
+            "insulin_responsiveness": round(insulin_responsiveness, 1),
+            "insulin_responsiveness_confidence": round(data_confidence, 2),
+            "insulin_responsiveness_trend": "stable",
+            "activity_impact": round(activity_impact, 1),
+            "activity_impact_confidence": round(data_confidence, 2),
+            "activity_impact_trend": "stable",
+            "recovery_speed": round(recovery_speed, 1),
+            "recovery_speed_confidence": round(data_confidence, 2),
+            "recovery_speed_trend": "stable",
+            "insights": insights,
+            "total_meals_analyzed": total_meals,
+            "total_feedback_received": total_feedback,
+            "last_updated": datetime.utcnow().isoformat(),
+            "history": []
+        }
+        
+        # Save to database
+        await db.body_stats.update_one(
+            {"user_id": "default_user"},
+            {"$set": stats_dict},
+            upsert=True
+        )
+        
+        return stats_dict
+    except Exception as e:
+        logger.error(f"Error calculating body stats: {e}")
+        return PersonalBodyStats().model_dump()
+
+
+# ========================
+# ROUTES - MEAL FEEDBACK (P0 Feature)
+# ========================
+
+@api_router.post("/meals/{meal_id}/feedback")
+async def create_meal_feedback(meal_id: str, feedback: MealFeedbackCreate):
+    """Submit feedback for a meal outcome."""
+    try:
+        # Verify meal exists
+        meal = await db.meals.find_one({"$or": [{"meal_id": meal_id}, {"id": meal_id}]})
+        if not meal:
+            raise HTTPException(status_code=404, detail="Meal not found")
+        
+        # Create feedback record
+        feedback_record = {
+            "feedback_id": str(uuid.uuid4()),
+            "meal_id": meal_id,
+            "user_id": "default_user",
+            "outcome": feedback.outcome,
+            "walked_after": feedback.walked_after,
+            "exercised": feedback.exercised,
+            "stressed": feedback.stressed,
+            "notes": feedback.notes,
+            "created_at": datetime.utcnow().isoformat()
+        }
+        
+        await db.meal_feedback.insert_one(feedback_record)
+        
+        # Update meal with feedback reference
+        await db.meals.update_one(
+            {"$or": [{"meal_id": meal_id}, {"id": meal_id}]},
+            {"$set": {"has_feedback": True, "feedback_outcome": feedback.outcome}}
+        )
+        
+        # Recalculate body stats with new feedback
+        await calculate_body_stats()
+        
+        # Remove MongoDB _id
+        if "_id" in feedback_record:
+            del feedback_record["_id"]
+        
+        return {
+            "status": "success",
+            "feedback": feedback_record,
+            "message": "Thank you! Your feedback helps improve future suggestions."
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error creating meal feedback: {e}")
+        raise HTTPException(status_code=500, detail="Failed to save feedback")
+
+@api_router.get("/meals/{meal_id}/feedback")
+async def get_meal_feedback(meal_id: str):
+    """Get feedback for a specific meal."""
+    feedback = await db.meal_feedback.find_one({"meal_id": meal_id})
+    if not feedback:
+        return None
+    
+    if "_id" in feedback:
+        del feedback["_id"]
+    
+    return feedback
+
+@api_router.get("/feedback/recent")
+async def get_recent_feedback(limit: int = 10):
+    """Get recent meal feedback."""
+    feedback_list = await db.meal_feedback.find({}).sort("created_at", -1).to_list(length=limit)
+    
+    for f in feedback_list:
+        if "_id" in f:
+            del f["_id"]
+    
+    return {"feedback": feedback_list, "total": len(feedback_list)}
+
+@api_router.get("/feedback/stats")
+async def get_feedback_stats():
+    """Get aggregated feedback statistics."""
+    try:
+        all_feedback = await db.meal_feedback.find({}).to_list(length=1000)
+        
+        if not all_feedback:
+            return {
+                "total": 0,
+                "outcomes": {"too_low": 0, "just_right": 0, "too_high": 0},
+                "walked_after_rate": 0,
+                "exercise_rate": 0,
+                "stress_rate": 0
+            }
+        
+        total = len(all_feedback)
+        outcomes = {
+            "too_low": sum(1 for f in all_feedback if f.get("outcome") == "too_low"),
+            "just_right": sum(1 for f in all_feedback if f.get("outcome") == "just_right"),
+            "too_high": sum(1 for f in all_feedback if f.get("outcome") == "too_high")
+        }
+        
+        walked_after = sum(1 for f in all_feedback if f.get("walked_after"))
+        exercised = sum(1 for f in all_feedback if f.get("exercised"))
+        stressed = sum(1 for f in all_feedback if f.get("stressed"))
+        
+        return {
+            "total": total,
+            "outcomes": outcomes,
+            "walked_after_rate": round(walked_after / total * 100, 1) if total > 0 else 0,
+            "exercise_rate": round(exercised / total * 100, 1) if total > 0 else 0,
+            "stress_rate": round(stressed / total * 100, 1) if total > 0 else 0
+        }
+    except Exception as e:
+        logger.error(f"Error getting feedback stats: {e}")
+        return {"total": 0, "outcomes": {}, "walked_after_rate": 0, "exercise_rate": 0, "stress_rate": 0}
+
+
 # Include router and configure CORS
 app.include_router(api_router)
 
