@@ -2571,10 +2571,16 @@ async def get_snapscore_history(days: int = 7):
     try:
         history = []
         today = datetime.utcnow().date()
+        start_date = datetime.utcnow() - timedelta(days=days + 1)
         
-        # Get all meals for date calculations
-        all_meals = await db.meals.find().to_list(length=1000)
-        all_feedback = await db.meal_feedback.find().to_list(length=500)
+        # Get meals and feedback only for the requested time period
+        all_meals = await db.meals.find(
+            {"confirmed_at": {"$gte": start_date}},
+            {"confirmed_at": 1, "total_carbs": 1}
+        ).to_list(length=500)
+        all_feedback = await db.meal_feedback.find(
+            {"timestamp": {"$gte": start_date}}
+        ).to_list(length=200)
         
         for i in range(days):
             check_date = today - timedelta(days=i)
