@@ -2874,7 +2874,11 @@ async def get_recent_feedback(limit: int = 10):
 async def get_feedback_stats():
     """Get aggregated feedback statistics."""
     try:
-        all_feedback = await db.meal_feedback.find({}).to_list(length=1000)
+        # Get feedback from last 90 days for stats
+        ninety_days_ago = datetime.utcnow() - timedelta(days=90)
+        all_feedback = await db.meal_feedback.find(
+            {"timestamp": {"$gte": ninety_days_ago}}
+        ).to_list(length=500)
         
         if not all_feedback:
             return {
