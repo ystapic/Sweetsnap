@@ -2175,8 +2175,12 @@ async def get_partner_view(code: str):
     
     allow_insulin = profile.get("sharing_prefs", {}).get("allow_insulin_visibility", False)
     
-    # Get progress data (safe to share)
-    meals = await db.meals.find().sort("confirmed_at", -1).to_list(1000)
+    # Get progress data (safe to share) - only fetch last 90 days
+    ninety_days_ago = datetime.utcnow() - timedelta(days=90)
+    meals = await db.meals.find(
+        {"confirmed_at": {"$gte": ninety_days_ago}},
+        {"confirmed_at": 1, "total_carbs": 1}
+    ).sort("confirmed_at", -1).to_list(500)
     
     # Calculate streak
     streak_days = 0
