@@ -9,7 +9,6 @@
     "scheme": "sweetsnap",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "owner": "your-expo-username",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.sweetsnap.app",
