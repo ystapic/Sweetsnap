@@ -2656,16 +2656,25 @@ async def get_snapscore_history(days: int = 7):
 async def calculate_body_stats() -> dict:
     """Calculate body stats from meals, feedback, and CGM data."""
     try:
-        # Get all meals
-        meals = await db.meals.find({}).to_list(length=1000)
+        # Get meals from last 90 days only
+        ninety_days_ago = datetime.utcnow() - timedelta(days=90)
+        meals = await db.meals.find(
+            {"confirmed_at": {"$gte": ninety_days_ago}},
+            {"confirmed_at": 1, "total_carbs": 1, "foods": 1}
+        ).to_list(length=500)
         total_meals = len(meals)
         
-        # Get all feedback
-        feedback_list = await db.meal_feedback.find({}).to_list(length=1000)
+        # Get feedback from last 90 days
+        feedback_list = await db.meal_feedback.find(
+            {"timestamp": {"$gte": ninety_days_ago}}
+        ).to_list(length=500)
         total_feedback = len(feedback_list)
         
-        # Get CGM readings
-        cgm_readings = await db.cgm_readings.find({}).to_list(length=500)
+        # Get CGM readings from last 30 days
+        thirty_days_ago = datetime.utcnow() - timedelta(days=30)
+        cgm_readings = await db.cgm_readings.find(
+            {"timestamp": {"$gte": thirty_days_ago}}
+        ).to_list(length=300)
         
         # Initialize stats
         carb_sensitivity = 50.0
