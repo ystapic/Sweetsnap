@@ -1960,8 +1960,12 @@ async def get_personalized_content():
 @api_router.get("/progress")
 async def get_progress():
     """Get user progress and achievements."""
-    # Calculate streaks
-    meals = await db.meals.find().sort("confirmed_at", -1).to_list(1000)
+    # Calculate streaks - only fetch meals from last 90 days for efficiency
+    ninety_days_ago = datetime.utcnow() - timedelta(days=90)
+    meals = await db.meals.find(
+        {"confirmed_at": {"$gte": ninety_days_ago}},
+        {"confirmed_at": 1, "total_carbs": 1, "foods": 1}  # Only fetch needed fields
+    ).sort("confirmed_at", -1).to_list(500)
     
     # Logging streak
     streak_days = 0
