@@ -168,11 +168,6 @@ export default function TabLayout() {
           ),
         }}
       />
-
-      {/* HIDDEN: Keep old tabs but hide them */}
-      <Tabs.Screen name="profile" options={{ href: null }} />
-      <Tabs.Screen name="explore" options={{ href: null }} />
-      <Tabs.Screen name="chat" options={{ href: null }} />
     </Tabs>
   );
 }
