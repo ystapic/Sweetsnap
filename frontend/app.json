@@ -3,34 +3,29 @@
     "name": "SweetSnap",
     "slug": "sweetsnap",
     "version": "1.0.0",
-    "runtimeVersion": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "sweetsnap",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.sweetsnap.app",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "infoPlist": {
         "NSCameraUsageDescription": "Snap meals to get instant carb estimates",
         "NSPhotoLibraryUsageDescription": "Choose meal photos from your library",
-        "NSHealthShareUsageDescription": "Sync glucose data for better insights",
-        "NSHealthUpdateUsageDescription": "Log meal data to Apple Health",
         "ITSAppUsesNonExemptEncryption": false
       },
       "config": {
         "usesNonExemptEncryption": false
-      },
-      "associatedDomains": ["applinks:sweetsnap.app"]
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#0F0F1A"
       },
-      "edgeToEdgeEnabled": true,
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.READ_EXTERNAL_STORAGE",
@@ -39,8 +34,7 @@
         "android.permission.VIBRATE"
       ],
       "package": "com.sweetsnap.app",
-      "versionCode": 1,
-      "googleServicesFile": "./google-services.json"
+      "versionCode": 2
     },
     "web": {
       "bundler": "metro",
@@ -49,15 +43,6 @@
     },
     "plugins": [
       "expo-router",
-      [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
-          "resizeMode": "contain",
-          "backgroundColor": "#0F0F1A"
-        }
-      ],
       [
         "expo-camera",
         {
@@ -73,14 +58,6 @@
     ],
     "experiments": {
       "typedRoutes": true
-    },
-    "extra": {
-      "eas": {
-        "projectId": "your-eas-project-id"
-      }
-    },
-    "updates": {
-      "url": "https://u.expo.dev/your-eas-project-id"
     }
   }
 }
