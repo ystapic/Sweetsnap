@@ -368,7 +368,7 @@ export default function HomeTab() {
             style={styles.profileButton} 
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-              router.push('/(tabs)/profile');
+              router.push('/(tabs)/you');
             }}
           >
             <View style={styles.avatarGlow} />
