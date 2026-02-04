@@ -239,7 +239,7 @@ export default function ResultsScreen() {
               </View>
               
               {/* Ask Coach Link */}
-              <TouchableOpacity style={styles.askCoachLink} onPress={() => router.push('/(tabs)/chat')}>
+              <TouchableOpacity style={styles.askCoachLink} onPress={() => router.push('/(tabs)/coach')}>
                 <Ionicons name="chatbubbles-outline" size={16} color="#6C63FF" />
                 <Text style={styles.askCoachText}>Ask Coach about this meal</Text>
               </TouchableOpacity>
