@@ -462,7 +462,7 @@ export default function HomeTab() {
             <Ionicons name="trophy" size={18} color="#FFD700" />
           </View>
           <Text style={styles.sectionTitle}>Streak Badges</Text>
-          <TouchableOpacity onPress={() => router.push('/(tabs)/profile')}>
+          <TouchableOpacity onPress={() => router.push('/(tabs)/you')}>
             <Ionicons name="chevron-forward" size={20} color={COLORS.textMuted} />
           </TouchableOpacity>
         </Animated.View>
