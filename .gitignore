@@ -83,3 +83,7 @@ android-sdk/
 # Actual .env files with secrets should not be committed
 .env.local
 .env.*.local
+-e 
+# Environment files
+*.env
+*.env.*
