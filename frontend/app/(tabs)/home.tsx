@@ -498,7 +498,7 @@ export default function HomeTab() {
             title="Tips"
             subtitle="Better Sleep"
             color="#FFD93D"
-            onPress={() => router.push('/(tabs)/explore')}
+            onPress={() => router.push('/(tabs)/coach')}
           />
         </Animated.View>
 
@@ -509,7 +509,7 @@ export default function HomeTab() {
               <Ionicons name="compass" size={18} color={COLORS.success} />
             </View>
             <Text style={styles.sectionTitle}>Explore Hub</Text>
-            <TouchableOpacity onPress={() => router.push('/(tabs)/explore')}>
+            <TouchableOpacity onPress={() => router.push('/(tabs)/coach')}>
               <Ionicons name="chevron-forward" size={20} color={COLORS.textMuted} />
             </TouchableOpacity>
           </View>
