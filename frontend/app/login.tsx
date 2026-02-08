@@ -268,7 +268,24 @@ export default function LoginScreen() {
           )}
         </TouchableOpacity>
 
-        {/* Apple Sign-In removed for initial TestFlight - will add when fully implemented */}
+        {/* Apple Sign-In Button - iOS only */}
+        {Platform.OS === 'ios' && (
+          <TouchableOpacity
+            style={styles.appleButton}
+            onPress={handleAppleLogin}
+            disabled={isLoading}
+            activeOpacity={0.85}
+          >
+            {loadingType === 'apple' ? (
+              <ActivityIndicator color="#FFF" size="small" />
+            ) : (
+              <>
+                <Ionicons name="logo-apple" size={22} color="#FFF" />
+                <Text style={styles.appleButtonText}>Continue with Apple</Text>
+              </>
+            )}
+          </TouchableOpacity>
+        )}
 
         {/* Divider */}
         <View style={styles.divider}>
