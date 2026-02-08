@@ -182,11 +182,25 @@ export default function LoginScreen() {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       setIsLoading(true);
       setLoadingType('apple');
-      // Apple Sign-In would go here
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Real Apple Sign-In
+      const credential = await AppleAuthentication.signInAsync({
+        requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
+      });
+      
+      // Successfully authenticated
+      console.log('Apple Sign-In successful:', credential.user);
       router.replace('/onboarding');
-    } catch (error) {
-      console.error('Apple login failed:', error);
+    } catch (error: any) {
+      if (error.code === 'ERR_REQUEST_CANCELED') {
+        // User canceled the sign-in flow
+        console.log('User canceled Apple Sign-In');
+      } else {
+        console.error('Apple login failed:', error);
+      }
     } finally {
       setIsLoading(false);
       setLoadingType(null);
