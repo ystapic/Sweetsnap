@@ -10,6 +10,8 @@
     "lint": "expo lint"
   },
   "dependencies": {
+    "@babel/preset-env": "^7.29.0",
+    "@babel/runtime": "^7.28.6",
     "@expo/ngrok": "^4.1.3",
     "@expo/vector-icons": "^14.0.2",
     "@react-native-async-storage/async-storage": "1.23.1",
@@ -47,6 +49,7 @@
     "react-native-svg": "15.8.0",
     "react-native-web": "~0.19.13",
     "react-native-webview": "13.12.2",
+    "web-streams-polyfill": "^4.2.0",
     "zustand": "^5.0.0"
   },
   "devDependencies": {
