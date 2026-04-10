@@ -17,6 +17,10 @@ import random
 # Import emergent integrations
 from emergentintegrations.llm.chat import LlmChat, UserMessage, ImageContent
 
+# Import new Gemini + USDA modules
+from gemini_analyzer import analyze_food_image
+from usda_lookup import lookup_multiple_foods
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
@@ -25,8 +29,10 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# LLM API Key
+# API Keys
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
+USDA_API_KEY = os.environ.get('USDA_API_KEY', '')
 
 # Create the main app
 app = FastAPI(title="Sweet Snap API v2")
@@ -1113,8 +1119,129 @@ async def get_profile():
 
 @api_router.post("/analyze-meal")
 async def analyze_meal(request: MealAnalysisRequest):
+    """
+    NEW PIPELINE: Photo → Gemini AI (food detection) → USDA (carb validation) → Insulin calc
+    
+    AI only detects foods + portions.
+    USDA provides validated carb values.
+    Insulin calculated via deterministic logic.
+    """
     profile = await db.profiles.find_one({})
-    analysis = await analyze_food_image_safe(request.image_base64, request.text_description)
+    
+    # ===== STEP 1: AI Food Detection (Gemini) =====
+    if GEMINI_API_KEY and request.image_base64:
+        try:
+            ai_detection = await analyze_food_image(
+                image_base64=request.image_base64,
+                api_key=GEMINI_API_KEY,
+                text_description=request.text_description,
+            )
+            logger.info(f"Gemini detected {len(ai_detection.get('foods', []))} foods")
+        except Exception as e:
+            logger.warning(f"Gemini analysis failed, falling back to Emergent LLM: {e}")
+            # Fallback to Emergent LLM when Gemini quota exceeded or fails
+            ai_detection = None
+    else:
+        ai_detection = None
+    
+    # Fallback: use old LLM analysis if Gemini didn't work
+    if ai_detection is None or not ai_detection.get("foods"):
+        try:
+            analysis = await analyze_food_image_safe(request.image_base64, request.text_description)
+            ai_detection = {
+                "foods": [{"name": f.get("name", "Unknown"), "estimated_grams": f.get("portion_grams", 100),
+                           "portion_description": f.get("portion", "1 serving"), "category": f.get("category", "unknown")}
+                          for f in analysis.get("foods", [])],
+                "confidence": analysis.get("overall_confidence", 0.5),
+                "needs_clarification": analysis.get("needs_user_input", False),
+                "clarification_question": analysis.get("user_prompt"),
+                "meal_description": "AI analysis"
+            }
+        except Exception as e2:
+            logger.error(f"Both AI backends failed: {e2}")
+            ai_detection = {"foods": [], "confidence": 0.0, "needs_clarification": True,
+                          "clarification_question": "Could not analyze image. Please describe your meal.",
+                          "meal_description": request.text_description or "Analysis failed"}
+    
+    # ===== STEP 2: USDA Nutrition Validation =====
+    usda_foods = []
+    total_carbs = 0
+    
+    if USDA_API_KEY and ai_detection.get("foods"):
+        try:
+            usda_results = await lookup_multiple_foods(
+                foods=ai_detection["foods"],
+                api_key=USDA_API_KEY,
+            )
+            
+            for usda_food in usda_results:
+                carbs = usda_food.get("carbs_total", 0)
+                total_carbs += carbs
+                
+                usda_foods.append({
+                    "name": usda_food.get("ai_detected_name", usda_food.get("food_name", "Unknown")),
+                    "usda_name": usda_food.get("usda_description", ""),
+                    "usda_fdc_id": usda_food.get("usda_fdc_id"),
+                    "usda_data_type": usda_food.get("usda_data_type", ""),
+                    "usda_matched": usda_food.get("matched", False),
+                    "category": usda_food.get("category", "unknown"),
+                    "portion": usda_food.get("portion_description", "1 serving"),
+                    "portion_grams": usda_food.get("serving_size_grams", 100),
+                    "carbs_total": round(carbs, 1),
+                    "carbs_per_100g": usda_food.get("carbs_per_100g", 0),
+                    "protein_total": usda_food.get("protein_total", 0),
+                    "fat_total": usda_food.get("fat_total", 0),
+                    "calories_total": usda_food.get("calories_total", 0),
+                    "fiber_total": usda_food.get("fiber_total", 0),
+                    # Keep legacy fields for frontend compatibility
+                    "short_description": f"USDA: {usda_food.get('usda_description', '')}",
+                    "carbs_min": round(carbs * 0.85, 1),  # ±15% range for uncertainty
+                    "carbs_max": round(carbs * 1.15, 1),
+                    "confidence": ai_detection.get("confidence", 0.5),
+                    "needs_confirmation": not usda_food.get("matched", False),
+                })
+            
+            logger.info(f"USDA validated {len(usda_foods)} foods, total carbs: {total_carbs:.1f}g")
+        except Exception as e:
+            logger.error(f"USDA lookup failed: {e}")
+    
+    # Fallback: if USDA failed, use AI detection with estimated carbs
+    if not usda_foods and ai_detection.get("foods"):
+        for food in ai_detection["foods"]:
+            category = food.get("category", "unknown")
+            typical_carbs = FOOD_CATEGORIES.get(category, {}).get("typical_carbs_per_100g", 15)
+            grams = food.get("estimated_grams", 100)
+            est_carbs = round(typical_carbs * grams / 100, 1)
+            total_carbs += est_carbs
+            
+            usda_foods.append({
+                "name": food.get("name", "Unknown"),
+                "usda_name": "Estimated (USDA unavailable)",
+                "usda_fdc_id": None,
+                "usda_matched": False,
+                "category": category,
+                "portion": food.get("portion_description", "1 serving"),
+                "portion_grams": grams,
+                "carbs_total": est_carbs,
+                "carbs_per_100g": typical_carbs,
+                "short_description": f"Estimated from {category} category",
+                "carbs_min": round(est_carbs * 0.7, 1),
+                "carbs_max": round(est_carbs * 1.3, 1),
+                "confidence": 0.3,
+                "needs_confirmation": True,
+            })
+    
+    # Calculate carb range (±15% for USDA-matched, ±30% for estimated)
+    has_usda = any(f.get("usda_matched") for f in usda_foods)
+    uncertainty = 0.15 if has_usda else 0.30
+    total_carbs_min = round(total_carbs * (1 - uncertainty), 1)
+    total_carbs_max = round(total_carbs * (1 + uncertainty), 1)
+    
+    # Determine confidence level
+    ai_confidence = ai_detection.get("confidence", 0.5)
+    usda_match_rate = sum(1 for f in usda_foods if f.get("usda_matched")) / max(len(usda_foods), 1)
+    overall_confidence = (ai_confidence * 0.4) + (usda_match_rate * 0.6)  # USDA match weighs more
+    confidence_level = "high" if overall_confidence >= 0.7 else "medium" if overall_confidence >= 0.4 else "low"
     
     # Build context flags
     context_flags = []
@@ -1122,47 +1249,51 @@ async def analyze_meal(request: MealAnalysisRequest):
         context_flags.append("evening")
     if request.is_empty_stomach:
         context_flags.append("empty_stomach")
-    if analysis.get("overall_confidence", 0.5) < 0.6:
+    if overall_confidence < 0.4:
         context_flags.append("low_confidence")
     
     result = {
         "id": str(uuid.uuid4()),
-        "status": analysis.get("status", "success"),
-        "foods": analysis.get("foods", []),
-        "total_carbs_min": analysis.get("total_carbs_min", 20),
-        "total_carbs_max": analysis.get("total_carbs_max", 40),
-        "confidence": analysis.get("overall_confidence", 0.5),
-        "confidence_level": analysis.get("confidence_level", "medium"),
+        "status": "success" if usda_foods else "needs_input",
+        "foods": usda_foods,
+        "total_carbs": round(total_carbs, 1),
+        "total_carbs_min": total_carbs_min,
+        "total_carbs_max": total_carbs_max,
+        "confidence": round(overall_confidence, 2),
+        "confidence_level": confidence_level,
         "timestamp": datetime.utcnow().isoformat(),
         "is_example": False,
-        "needs_user_input": analysis.get("needs_user_input", False),
-        "user_prompt": analysis.get("user_prompt"),
-        "quick_pick_options": analysis.get("quick_pick_options", []),
+        "needs_user_input": ai_detection.get("needs_clarification", False),
+        "user_prompt": ai_detection.get("clarification_question"),
+        "meal_description": ai_detection.get("meal_description", ""),
         "is_evening": request.is_evening,
         "is_empty_stomach": request.is_empty_stomach,
         "context_flags": context_flags,
+        "data_source": "USDA FoodData Central" if has_usda else "Estimated",
+        "quick_pick_options": [],
     }
     
+    # ===== STEP 3: Deterministic Insulin Calculation =====
     if profile:
         glp1_enabled = profile.get("glp1_enabled", False)
         if glp1_enabled:
             context_flags.append("glp1")
         
         insulin_calc = calculate_insulin(
-            carbs_min=result["total_carbs_min"],
-            carbs_max=result["total_carbs_max"],
+            carbs_min=total_carbs_min,
+            carbs_max=total_carbs_max,
             icr=profile["insulin_to_carb_ratio"],
             isf=profile["correction_factor"],
             target_glucose=profile["target_glucose"],
             max_bolus=profile["max_bolus"],
             current_glucose=request.current_glucose,
-            confidence=result["confidence"]
+            confidence=overall_confidence
         )
         result.update(insulin_calc)
         result["current_glucose"] = request.current_glucose
         
         # Build human-readable explanation
-        avg_carbs = (result["total_carbs_min"] + result["total_carbs_max"]) / 2
+        avg_carbs = total_carbs
         result["explanation"] = build_insulin_explanation(
             carbs=avg_carbs,
             insulin_min=result.get("insulin_min", 0),
@@ -1175,6 +1306,8 @@ async def analyze_meal(request: MealAnalysisRequest):
         
         # Safety notes
         safety_notes = ["Always confirm with your healthcare provider before dosing."]
+        if not has_usda:
+            safety_notes.insert(0, "⚠️ Carb values are estimated — USDA data unavailable for some items.")
         if request.is_evening:
             safety_notes.append("Evening meals may affect overnight glucose - monitor before bed.")
         if request.is_empty_stomach:
@@ -1189,6 +1322,30 @@ async def analyze_meal(request: MealAnalysisRequest):
         logger.error(f"Error saving analysis: {e}")
     
     return result
+
+
+# ========================
+# ROUTES - USDA LOOKUP (standalone)
+# ========================
+
+class USDALookupRequest(BaseModel):
+    food_name: str
+    portion_grams: float = 100.0
+
+@api_router.post("/usda-lookup")
+async def usda_lookup(request: USDALookupRequest):
+    """Standalone USDA lookup for a single food item."""
+    if not USDA_API_KEY:
+        raise HTTPException(status_code=500, detail="USDA API key not configured")
+    
+    from usda_lookup import lookup_food_nutrition
+    result = await lookup_food_nutrition(
+        food_name=request.food_name,
+        api_key=USDA_API_KEY,
+        estimated_grams=request.portion_grams,
+    )
+    return result
+
 
 @api_router.get("/example-meal")
 async def get_example_meal():
