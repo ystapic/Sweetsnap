@@ -10,7 +10,7 @@ import sys
 from datetime import datetime
 
 # Backend URL from frontend .env
-BACKEND_URL = "https://metabolic-buddy-1.preview.emergentagent.com/api"
+BACKEND_URL = "https://sweet-snap-metabolic.preview.emergentagent.com/api"
 
 def test_critical_endpoints():
     """Test the critical endpoints for TestFlight readiness."""

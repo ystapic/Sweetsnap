@@ -56,7 +56,9 @@
         {
           "photosPermission": "Choose meal photos from your library"
         }
-      ]
+      ],
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true
