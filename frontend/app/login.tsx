@@ -7,6 +7,10 @@ import {
   ActivityIndicator,
   Dimensions,
   Platform,
+  TextInput,
+  KeyboardAvoidingView,
+  ScrollView,
+  Alert,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -33,41 +37,34 @@ const { width, height } = Dimensions.get('window');
 // ========================================
 // ANIMATED LOGO RING
 // ========================================
-const LogoRing = ({ size = 100 }: { size?: number }) => {
+const LogoRing = ({ size = 80 }: { size?: number }) => {
   const rotation = useSharedValue(0);
   const glowOpacity = useSharedValue(0.3);
   
   useEffect(() => {
     rotation.value = withRepeat(
-      withTiming(360, { duration: 8000, easing: Easing.linear }),
-      -1,
-      false
+      withTiming(360, { duration: 8000, easing: Easing.linear }), -1, false
     );
     glowOpacity.value = withRepeat(
       withSequence(
         withTiming(0.6, { duration: 2000, easing: Easing.inOut(Easing.ease) }),
         withTiming(0.3, { duration: 2000, easing: Easing.inOut(Easing.ease) })
-      ),
-      -1,
-      false
+      ), -1, false
     );
   }, []);
   
   const rotationStyle = useAnimatedStyle(() => ({
     transform: [{ rotate: `${rotation.value}deg` }],
   }));
-  
-  const glowStyle = useAnimatedStyle(() => ({
-    opacity: glowOpacity.value,
-  }));
+  const glowStyle = useAnimatedStyle(() => ({ opacity: glowOpacity.value }));
 
-  const strokeWidth = 4;
+  const strokeWidth = 3;
   const radius = (size - strokeWidth) / 2;
   const circumference = radius * 2 * Math.PI;
 
   return (
-    <View style={[logoRingStyles.container, { width: size, height: size }]}>
-      <Animated.View style={[logoRingStyles.glow, { width: size + 30, height: size + 30 }, glowStyle]} />
+    <View style={[{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }]}>
+      <Animated.View style={[{ position: 'absolute', width: size + 20, height: size + 20, borderRadius: 999, backgroundColor: COLORS.primary }, glowStyle]} />
       <Animated.View style={rotationStyle}>
         <Svg width={size} height={size}>
           <Defs>
@@ -77,109 +74,80 @@ const LogoRing = ({ size = 100 }: { size?: number }) => {
               <Stop offset="100%" stopColor={COLORS.primary} />
             </LinearGradient>
           </Defs>
-          <Circle
-            stroke="url(#logoGradient)"
-            fill="none"
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            strokeWidth={strokeWidth}
-            strokeDasharray={`${circumference * 0.25} ${circumference * 0.05}`}
-            strokeLinecap="round"
-          />
+          <Circle stroke="url(#logoGradient)" fill="none" cx={size / 2} cy={size / 2} r={radius}
+            strokeWidth={strokeWidth} strokeDasharray={`${circumference * 0.25} ${circumference * 0.05}`} strokeLinecap="round" />
         </Svg>
       </Animated.View>
-      <View style={logoRingStyles.iconContainer}>
-        <Ionicons name="camera" size={40} color={COLORS.primary} />
+      <View style={{ position: 'absolute', alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name="camera" size={32} color={COLORS.primary} />
       </View>
     </View>
   );
 };
-
-const logoRingStyles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  glow: {
-    position: 'absolute',
-    borderRadius: 999,
-    backgroundColor: COLORS.primary,
-  },
-  iconContainer: {
-    position: 'absolute',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
-
-// ========================================
-// FEATURE ITEM
-// ========================================
-function FeatureItem({ icon, text, delay }: { icon: string; text: string; delay: number }) {
-  return (
-    <Animated.View entering={FadeInDown.delay(delay).duration(500)} style={featureStyles.container}>
-      <View style={featureStyles.iconBg}>
-        <Ionicons name={icon as any} size={18} color={COLORS.primary} />
-      </View>
-      <Text style={featureStyles.text}>{text}</Text>
-    </Animated.View>
-  );
-}
-
-const featureStyles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 16,
-    gap: 14,
-  },
-  iconBg: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: COLORS.primarySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: COLORS.cardBorder,
-  },
-  text: {
-    fontSize: 14,
-    color: COLORS.textSecondary,
-    flex: 1,
-    lineHeight: 20,
-  },
-});
 
 // ========================================
 // MAIN LOGIN SCREEN
 // ========================================
 export default function LoginScreen() {
   const router = useRouter();
-  const { login, continueAsGuest } = useAuth();
+  const { login, loginWithEmail, signupWithEmail, continueAsGuest, checkProfile } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
-  const [loadingType, setLoadingType] = useState<'google' | 'apple' | 'guest' | null>(null);
+  const [loadingType, setLoadingType] = useState<string | null>(null);
+  const [mode, setMode] = useState<'main' | 'login' | 'signup'>('main');
+  
+  // Form fields
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState('');
 
-  // Check if user has a profile already (existing user = skip onboarding)
   const navigateAfterLogin = async () => {
     try {
-      const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
-      const response = await fetch(`${API_URL}/api/profile`);
-      const profile = await response.json();
-      
-      if (profile && profile.insulin_to_carb_ratio) {
-        // Existing user with completed profile → go to home
+      const hasExistingProfile = await checkProfile();
+      if (hasExistingProfile) {
         router.replace('/(tabs)/home');
       } else {
-        // New user or incomplete profile → go to onboarding
         router.replace('/onboarding');
       }
-    } catch (error) {
-      // If profile check fails, default to onboarding
+    } catch {
       router.replace('/onboarding');
     }
+  };
+
+  const handleEmailLogin = async () => {
+    if (!email || !password) { setError('Please fill in all fields'); return; }
+    setError('');
+    setIsLoading(true);
+    setLoadingType('email');
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    
+    const result = await loginWithEmail(email, password);
+    if (result.success) {
+      await navigateAfterLogin();
+    } else {
+      setError(result.error || 'Login failed');
+    }
+    setIsLoading(false);
+    setLoadingType(null);
+  };
+
+  const handleEmailSignup = async () => {
+    if (!email || !password || !name) { setError('Please fill in all fields'); return; }
+    if (password.length < 6) { setError('Password must be at least 6 characters'); return; }
+    setError('');
+    setIsLoading(true);
+    setLoadingType('signup');
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    
+    const result = await signupWithEmail(email, password, name);
+    if (result.success) {
+      await navigateAfterLogin();
+    } else {
+      setError(result.error || 'Signup failed');
+    }
+    setIsLoading(false);
+    setLoadingType(null);
   };
 
   const handleGoogleLogin = async () => {
@@ -202,23 +170,16 @@ export default function LoginScreen() {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       setIsLoading(true);
       setLoadingType('apple');
-      
-      // Real Apple Sign-In
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      
-      // Successfully authenticated
       console.log('Apple Sign-In successful:', credential.user);
       await navigateAfterLogin();
     } catch (error: any) {
-      if (error.code === 'ERR_REQUEST_CANCELED') {
-        // User canceled the sign-in flow
-        console.log('User canceled Apple Sign-In');
-      } else {
+      if (error.code !== 'ERR_REQUEST_CANCELED') {
         console.error('Apple login failed:', error);
       }
     } finally {
@@ -242,105 +203,211 @@ export default function LoginScreen() {
     }
   };
 
+  // ========================================
+  // EMAIL LOGIN / SIGNUP FORM
+  // ========================================
+  if (mode === 'login' || mode === 'signup') {
+    const isSignup = mode === 'signup';
+    return (
+      <SafeAreaView style={styles.container}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
+          <ScrollView contentContainerStyle={styles.formContainer} keyboardShouldPersistTaps="handled">
+            {/* Back button */}
+            <TouchableOpacity style={styles.backBtn} onPress={() => { setMode('main'); setError(''); }}>
+              <Ionicons name="arrow-back" size={24} color={COLORS.textPrimary} />
+            </TouchableOpacity>
+
+            <Animated.View entering={FadeIn} style={styles.formHeader}>
+              <LogoRing size={60} />
+              <Text style={styles.formTitle}>{isSignup ? 'Create Account' : 'Welcome Back'}</Text>
+              <Text style={styles.formSubtitle}>
+                {isSignup ? 'Start tracking your meals' : 'Sign in to your account'}
+              </Text>
+            </Animated.View>
+
+            {/* Error */}
+            {error ? (
+              <Animated.View entering={FadeInDown} style={styles.errorBox}>
+                <Ionicons name="alert-circle" size={18} color={COLORS.error} />
+                <Text style={styles.errorText}>{error}</Text>
+              </Animated.View>
+            ) : null}
+
+            {/* Name (signup only) */}
+            {isSignup && (
+              <Animated.View entering={FadeInDown.delay(100)} style={styles.inputGroup}>
+                <Text style={styles.inputLabel}>Full Name</Text>
+                <View style={styles.inputWrapper}>
+                  <Ionicons name="person-outline" size={20} color={COLORS.textMuted} />
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Your name"
+                    placeholderTextColor={COLORS.textMuted}
+                    value={name}
+                    onChangeText={setName}
+                    autoCapitalize="words"
+                  />
+                </View>
+              </Animated.View>
+            )}
+
+            {/* Email */}
+            <Animated.View entering={FadeInDown.delay(isSignup ? 200 : 100)} style={styles.inputGroup}>
+              <Text style={styles.inputLabel}>Email</Text>
+              <View style={styles.inputWrapper}>
+                <Ionicons name="mail-outline" size={20} color={COLORS.textMuted} />
+                <TextInput
+                  style={styles.input}
+                  placeholder="your@email.com"
+                  placeholderTextColor={COLORS.textMuted}
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                />
+              </View>
+            </Animated.View>
+
+            {/* Password */}
+            <Animated.View entering={FadeInDown.delay(isSignup ? 300 : 200)} style={styles.inputGroup}>
+              <Text style={styles.inputLabel}>Password</Text>
+              <View style={styles.inputWrapper}>
+                <Ionicons name="lock-closed-outline" size={20} color={COLORS.textMuted} />
+                <TextInput
+                  style={styles.input}
+                  placeholder={isSignup ? 'Min 6 characters' : 'Your password'}
+                  placeholderTextColor={COLORS.textMuted}
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showPassword}
+                  autoCapitalize="none"
+                />
+                <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
+                  <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={20} color={COLORS.textMuted} />
+                </TouchableOpacity>
+              </View>
+            </Animated.View>
+
+            {/* Submit Button */}
+            <Animated.View entering={FadeInDown.delay(isSignup ? 400 : 300)}>
+              <TouchableOpacity
+                style={styles.submitBtn}
+                onPress={isSignup ? handleEmailSignup : handleEmailLogin}
+                disabled={isLoading}
+              >
+                {isLoading ? (
+                  <ActivityIndicator color="#FFF" size="small" />
+                ) : (
+                  <Text style={styles.submitBtnText}>{isSignup ? 'Create Account' : 'Sign In'}</Text>
+                )}
+              </TouchableOpacity>
+            </Animated.View>
+
+            {/* Toggle */}
+            <TouchableOpacity style={styles.toggleMode} onPress={() => { setMode(isSignup ? 'login' : 'signup'); setError(''); }}>
+              <Text style={styles.toggleText}>
+                {isSignup ? 'Already have an account? ' : "Don't have an account? "}
+                <Text style={styles.toggleLink}>{isSignup ? 'Sign In' : 'Sign Up'}</Text>
+              </Text>
+            </TouchableOpacity>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    );
+  }
+
+  // ========================================
+  // MAIN LOGIN SCREEN
+  // ========================================
   return (
     <SafeAreaView style={styles.container}>
-      {/* Background Decorations */}
-      <View style={styles.bgDecoration}>
-        <View style={[styles.bgCircle, styles.bgCircle1]} />
-        <View style={[styles.bgCircle, styles.bgCircle2]} />
-        <View style={[styles.bgCircle, styles.bgCircle3]} />
-      </View>
-
-      {/* Logo Section */}
+      {/* Logo */}
       <Animated.View entering={FadeIn.delay(100).duration(800)} style={styles.logoSection}>
-        <LogoRing size={100} />
+        <LogoRing size={90} />
         <View style={styles.logoTextContainer}>
           <Text style={styles.logoText}>Sweet</Text>
           <Text style={styles.logoAccent}>Snap</Text>
         </View>
-        <Text style={styles.tagline}>Your Intelligent Diabetes Companion</Text>
+        <Text style={styles.tagline}>Your Personal Metabolism Companion</Text>
       </Animated.View>
 
-      {/* Features Preview */}
-      <Animated.View entering={FadeInDown.delay(300).duration(600)} style={styles.featuresSection}>
-        <FeatureItem icon="camera" text="Snap meals for instant carb estimates" delay={400} />
-        <FeatureItem icon="analytics" text="Track your metabolic health trends" delay={500} />
-        <FeatureItem icon="chatbubbles" text="AI coach for personalized guidance" delay={600} />
-        <FeatureItem icon="trophy" text="Earn rewards with SnapScore™" delay={700} />
+      {/* Features */}
+      <Animated.View entering={FadeInDown.delay(300)} style={styles.featuresSection}>
+        {[
+          { icon: 'camera', text: 'Snap meals for USDA-backed carb estimates' },
+          { icon: 'analytics', text: 'AI-powered food detection' },
+          { icon: 'medical', text: 'Personalized insulin ranges' },
+          { icon: 'shield-checkmark', text: 'Your data, your control' },
+        ].map((f, i) => (
+          <Animated.View key={i} entering={FadeInDown.delay(400 + i * 80)} style={styles.featureRow}>
+            <View style={styles.featureIcon}>
+              <Ionicons name={f.icon as any} size={18} color={COLORS.primary} />
+            </View>
+            <Text style={styles.featureText}>{f.text}</Text>
+          </Animated.View>
+        ))}
       </Animated.View>
 
       {/* Auth Buttons */}
-      <Animated.View entering={FadeInUp.delay(600).duration(600)} style={styles.authSection}>
-        {/* Google Button */}
-        <TouchableOpacity
-          style={styles.primaryButton}
-          onPress={handleGoogleLogin}
-          disabled={isLoading}
-          activeOpacity={0.85}
-        >
-          {loadingType === 'google' ? (
-            <ActivityIndicator color="#FFF" size="small" />
-          ) : (
-            <>
-              <Ionicons name="logo-google" size={20} color="#FFF" />
-              <Text style={styles.primaryButtonText}>Continue with Google</Text>
-            </>
-          )}
+      <Animated.View entering={FadeInUp.delay(600)} style={styles.authSection}>
+        {/* Email Sign Up */}
+        <TouchableOpacity style={styles.primaryButton} onPress={() => setMode('signup')} disabled={isLoading}>
+          <Ionicons name="mail" size={20} color="#FFF" />
+          <Text style={styles.primaryButtonText}>Create Account</Text>
         </TouchableOpacity>
 
-        {/* Apple Sign-In Button - iOS only */}
-        {Platform.OS === 'ios' && (
-          <TouchableOpacity
-            style={styles.appleButton}
-            onPress={handleAppleLogin}
-            disabled={isLoading}
-            activeOpacity={0.85}
-          >
-            {loadingType === 'apple' ? (
-              <ActivityIndicator color="#FFF" size="small" />
-            ) : (
-              <>
-                <Ionicons name="logo-apple" size={22} color="#FFF" />
-                <Text style={styles.appleButtonText}>Continue with Apple</Text>
-              </>
-            )}
-          </TouchableOpacity>
-        )}
+        {/* Email Sign In */}
+        <TouchableOpacity style={styles.secondaryButton} onPress={() => setMode('login')} disabled={isLoading}>
+          <Text style={styles.secondaryButtonText}>I already have an account</Text>
+        </TouchableOpacity>
 
         {/* Divider */}
         <View style={styles.divider}>
           <View style={styles.dividerLine} />
-          <Text style={styles.dividerText}>or</Text>
+          <Text style={styles.dividerText}>or continue with</Text>
           <View style={styles.dividerLine} />
         </View>
 
-        {/* Demo Mode Button */}
-        <TouchableOpacity
-          style={styles.outlineButton}
-          onPress={handleGuestMode}
-          disabled={isLoading}
-          activeOpacity={0.85}
-        >
+        {/* Social Buttons Row */}
+        <View style={styles.socialRow}>
+          {/* Google */}
+          <TouchableOpacity style={styles.socialButton} onPress={handleGoogleLogin} disabled={isLoading}>
+            {loadingType === 'google' ? (
+              <ActivityIndicator color={COLORS.primary} size="small" />
+            ) : (
+              <Ionicons name="logo-google" size={22} color="#FFF" />
+            )}
+          </TouchableOpacity>
+
+          {/* Apple (iOS only) */}
+          {Platform.OS === 'ios' && (
+            <TouchableOpacity style={styles.socialButton} onPress={handleAppleLogin} disabled={isLoading}>
+              {loadingType === 'apple' ? (
+                <ActivityIndicator color={COLORS.primary} size="small" />
+              ) : (
+                <Ionicons name="logo-apple" size={22} color="#FFF" />
+              )}
+            </TouchableOpacity>
+          )}
+        </View>
+
+        {/* Demo Mode */}
+        <TouchableOpacity style={styles.demoButton} onPress={handleGuestMode} disabled={isLoading}>
           {loadingType === 'guest' ? (
             <ActivityIndicator color={COLORS.primary} size="small" />
           ) : (
             <>
-              <Ionicons name="flask" size={20} color={COLORS.primary} />
-              <Text style={styles.outlineButtonText}>Try Demo Mode</Text>
+              <Ionicons name="flask" size={18} color={COLORS.primary} />
+              <Text style={styles.demoButtonText}>Try Demo Mode</Text>
             </>
           )}
         </TouchableOpacity>
-
-        <Text style={styles.demoNote}>
-          Explore all features with sample data. No account needed.
-        </Text>
       </Animated.View>
 
       {/* Footer */}
-      <Animated.View entering={FadeIn.delay(900).duration(500)} style={styles.footer}>
-        <Text style={styles.footerText}>
-          By continuing, you agree to our Terms of Service and Privacy Policy
-        </Text>
+      <Animated.View entering={FadeIn.delay(900)} style={styles.footer}>
+        <Text style={styles.footerText}>By continuing, you agree to our Terms of Service and Privacy Policy</Text>
       </Animated.View>
     </SafeAreaView>
   );
@@ -350,171 +417,61 @@ export default function LoginScreen() {
 // STYLES
 // ========================================
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-    paddingHorizontal: SPACING.lg,
-  },
+  container: { flex: 1, backgroundColor: COLORS.background, paddingHorizontal: SPACING.lg },
 
-  // Background
-  bgDecoration: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: height * 0.5,
-  },
-  bgCircle: {
-    position: 'absolute',
-    borderRadius: 999,
-  },
-  bgCircle1: {
-    width: 350,
-    height: 350,
-    backgroundColor: COLORS.primaryGlow,
-    opacity: 0.15,
-    top: -150,
-    right: -100,
-  },
-  bgCircle2: {
-    width: 250,
-    height: 250,
-    backgroundColor: COLORS.accentGlow,
-    opacity: 0.1,
-    top: 100,
-    left: -80,
-  },
-  bgCircle3: {
-    width: 150,
-    height: 150,
-    backgroundColor: COLORS.primaryGlow,
-    opacity: 0.08,
-    top: 250,
-    right: 50,
-  },
+  // Logo
+  logoSection: { alignItems: 'center', marginTop: 40, marginBottom: 24 },
+  logoTextContainer: { flexDirection: 'row', marginTop: 16 },
+  logoText: { fontSize: 36, fontWeight: '800', color: COLORS.textPrimary, letterSpacing: -1 },
+  logoAccent: { fontSize: 36, fontWeight: '800', color: COLORS.primary, letterSpacing: -1 },
+  tagline: { fontSize: 13, color: COLORS.textMuted, marginTop: 8 },
 
-  // Logo Section
-  logoSection: {
-    alignItems: 'center',
-    marginTop: 50,
-    marginBottom: 36,
-  },
-  logoTextContainer: {
-    flexDirection: 'row',
-    marginTop: 20,
-  },
-  logoText: {
-    fontSize: 42,
-    fontWeight: '800',
-    color: COLORS.textPrimary,
-    letterSpacing: -1,
-  },
-  logoAccent: {
-    fontSize: 42,
-    fontWeight: '800',
-    color: COLORS.primary,
-    letterSpacing: -1,
-  },
-  tagline: {
-    fontSize: 14,
-    color: COLORS.textMuted,
-    marginTop: 10,
-    letterSpacing: 0.5,
-  },
-
-  // Features Section
-  featuresSection: {
-    marginBottom: 32,
-  },
+  // Features
+  featuresSection: { marginBottom: 20 },
+  featureRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 12 },
+  featureIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: COLORS.primarySoft, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: COLORS.cardBorder },
+  featureText: { fontSize: 13, color: COLORS.textSecondary, flex: 1 },
 
   // Auth Section
-  authSection: {
-    marginTop: 'auto',
-    marginBottom: 16,
-  },
-  primaryButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
-    backgroundColor: COLORS.primary,
-    paddingVertical: 16,
-    borderRadius: RADIUS.lg,
-    marginBottom: 12,
-    shadowColor: COLORS.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.35,
-    shadowRadius: 16,
-    elevation: 8,
-  },
-  primaryButtonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  appleButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
-    backgroundColor: '#000',
-    paddingVertical: 16,
-    borderRadius: RADIUS.lg,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-  },
-  appleButtonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 16,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: COLORS.border,
-  },
-  dividerText: {
-    color: COLORS.textMuted,
-    paddingHorizontal: 16,
-    fontSize: 13,
-  },
-  outlineButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 12,
-    backgroundColor: 'transparent',
-    paddingVertical: 16,
-    borderRadius: RADIUS.lg,
-    borderWidth: 2,
-    borderColor: COLORS.primary,
-  },
-  outlineButtonText: {
-    color: COLORS.primary,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  demoNote: {
-    fontSize: 12,
-    color: COLORS.textMuted,
-    textAlign: 'center',
-    marginTop: 12,
-  },
+  authSection: { marginTop: 'auto', marginBottom: 8 },
+  primaryButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: COLORS.primary, paddingVertical: 15, borderRadius: RADIUS.lg, marginBottom: 10 },
+  primaryButtonText: { color: '#FFF', fontSize: 16, fontWeight: '600' },
+  secondaryButton: { alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRadius: RADIUS.lg, marginBottom: 12, borderWidth: 1.5, borderColor: COLORS.borderLight },
+  secondaryButtonText: { color: COLORS.textSecondary, fontSize: 15, fontWeight: '500' },
+
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 12 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: COLORS.border },
+  dividerText: { color: COLORS.textMuted, paddingHorizontal: 12, fontSize: 12 },
+
+  socialRow: { flexDirection: 'row', justifyContent: 'center', gap: 16, marginBottom: 12 },
+  socialButton: { width: 56, height: 56, borderRadius: 16, backgroundColor: COLORS.surfaceElevated, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: COLORS.borderLight },
+
+  demoButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 12 },
+  demoButtonText: { color: COLORS.primary, fontSize: 14, fontWeight: '500' },
 
   // Footer
-  footer: {
-    paddingVertical: 16,
-  },
-  footerText: {
-    fontSize: 11,
-    color: COLORS.textMuted,
-    textAlign: 'center',
-    lineHeight: 16,
-  },
+  footer: { paddingVertical: 12 },
+  footerText: { fontSize: 11, color: COLORS.textMuted, textAlign: 'center', lineHeight: 16 },
+
+  // Form Styles
+  formContainer: { flexGrow: 1, padding: 4, justifyContent: 'center' },
+  backBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: COLORS.surfaceElevated, justifyContent: 'center', alignItems: 'center', marginBottom: 16 },
+  formHeader: { alignItems: 'center', marginBottom: 28 },
+  formTitle: { fontSize: 28, fontWeight: '700', color: COLORS.textPrimary, marginTop: 16 },
+  formSubtitle: { fontSize: 14, color: COLORS.textMuted, marginTop: 6 },
+
+  errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: COLORS.errorGlow, borderRadius: 12, padding: 12, marginBottom: 16 },
+  errorText: { color: COLORS.error, fontSize: 13, flex: 1 },
+
+  inputGroup: { marginBottom: 16 },
+  inputLabel: { fontSize: 13, fontWeight: '600', color: COLORS.textSecondary, marginBottom: 6 },
+  inputWrapper: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: COLORS.surfaceElevated, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 14, borderWidth: 1, borderColor: COLORS.borderLight },
+  input: { flex: 1, fontSize: 16, color: COLORS.textPrimary },
+
+  submitBtn: { backgroundColor: COLORS.primary, paddingVertical: 16, borderRadius: RADIUS.lg, alignItems: 'center', justifyContent: 'center', marginTop: 8 },
+  submitBtnText: { color: '#FFF', fontSize: 17, fontWeight: '600' },
+
+  toggleMode: { alignItems: 'center', marginTop: 20 },
+  toggleText: { fontSize: 14, color: COLORS.textMuted },
+  toggleLink: { color: COLORS.primary, fontWeight: '600' },
 });

@@ -107,7 +107,7 @@ user_problem_statement: Build Sweet Snap - an iOS app that takes meal photos, es
 backend:
   - task: "Supabase Auth Endpoints (signup/login)"
     implemented: true
-    working: false
+    working: true
     file: "server.py, supabase_db.py"
     stuck_count: 0
     priority: "high"
@@ -116,6 +116,9 @@ backend:
       - working: false
         agent: "testing"
         comment: "❌ TESTED: Auth endpoints exist but blocked by Supabase email confirmation requirement. POST /api/auth/signup works (creates user) but POST /api/auth/login fails with 'Email not confirmed' error. This is expected Supabase behavior - requires email verification before login. In production, users would confirm email via link before accessing app."
+      - working: true
+        agent: "testing"
+        comment: "✅ RE-TESTED: Auth endpoints now working perfectly! POST /api/auth/signup creates user successfully (returns user_id, email, success: true). POST /api/auth/login now works without email confirmation requirement (returns user_id, email, access_token, refresh_token, success: true). Supabase configuration has been updated to allow immediate login. Full auth flow operational."
 
   - task: "Profile API (create/get user insulin settings)"
     implemented: true
@@ -529,3 +532,5 @@ agent_communication:
     message: "NEW GEMINI + USDA PIPELINE TESTING COMPLETE - Comprehensive testing of the new AI-powered food analysis system with USDA validation. ✅ POST /api/usda-lookup (single food): Chicken breast (150g) returns 1.6g carbs with USDA ID 2187885, matched: true. ✅ POST /api/usda-lookup (multiple foods): White rice (200g): 160.0g carbs, Broccoli (100g): 6.3g carbs, Banana (120g): 38.9g carbs - all matched with real USDA data. ✅ POST /api/analyze-meal: Full pipeline working with Gemini AI food detection + USDA carb validation, returns structured response with foods array, total_carbs, insulin_min/max, confidence, and data_source='USDA FoodData Central'. ✅ GET /api/example-meal: Returns 3 foods with 71-89g carbs range. ✅ GET /api/health: 200 OK with healthy status. ✅ GET /api/profile: Returns profile with ICR 10.0. All 6/6 tests passed. USDA data quality excellent with real FDC IDs, accurate carb values, and 100% match rate. Pipeline successfully integrates Gemini AI detection with USDA nutrition validation for production-ready diabetes management."
   - agent: "testing"
     message: "SUPABASE AUTH & PROFILE TESTING COMPLETE - Tested exact sequence from review request. ✅ POST /api/auth/signup: Creates user successfully (returns user_id, email, success: true). ❌ POST /api/auth/login: Blocked by Supabase email confirmation requirement ('Email not confirmed' error). This is expected behavior - Supabase requires email verification before login by default. ✅ Profile endpoints working perfectly: POST /api/profile creates profile with insulin settings (ICR: 10.0, correction factor: 50.0, target glucose: 100.0, insulin type: rapid_acting), GET /api/profile retrieves same data successfully. Data persistence verified through MongoDB fallback. Auth infrastructure exists but requires production email confirmation setup."
+  - agent: "testing"
+    message: "REVIEW REQUEST VERIFICATION COMPLETE - Tested all 6 specific endpoints mentioned in review request with 100% success rate. ✅ GET /api/health (200 OK) - Health check working perfectly. ✅ POST /api/auth/signup (200 OK) - User creation successful with user_id and email returned. ✅ POST /api/auth/login (200 OK) - Login now working without email confirmation, returns access_token and refresh_token. ✅ POST /api/usda-lookup (200 OK) - USDA food lookup working perfectly, banana (120g) returns 38.9g carbs with real USDA data (FDC ID: 2709225). ✅ GET /api/example-meal (200 OK) - Returns 3 foods with 71-89g carbs range and insulin calculations. ✅ GET /api/profile (200 OK) - Profile retrieval working with ICR 10.0 and all insulin settings. Auth issue has been resolved - Supabase configuration updated to allow immediate login. All backend endpoints production-ready."
