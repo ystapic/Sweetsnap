@@ -91,7 +91,7 @@ async def analyze_food_image(
     image_base64: str,
     api_key: str,
     text_description: str = None,
-    model_name: str = "gemini-2.0-flash"
+    model_name: str = "gemini-2.5-flash"
 ) -> dict:
     """
     Analyze a food image using Gemini Flash.
@@ -109,8 +109,12 @@ async def analyze_food_image(
         
         prompt = FOOD_DETECTION_PROMPT.format(text_description=extra_context)
         
-        # Prepare image data
-        image_bytes = base64.b64decode(image_base64)
+        # Prepare image data - fix base64 padding if needed
+        padded_base64 = image_base64
+        padding_needed = len(padded_base64) % 4
+        if padding_needed:
+            padded_base64 += '=' * (4 - padding_needed)
+        image_bytes = base64.b64decode(padded_base64)
         image_part = types.Part.from_bytes(data=image_bytes, mime_type="image/jpeg")
         
         # Configure structured JSON output

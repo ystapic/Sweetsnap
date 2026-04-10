@@ -162,13 +162,33 @@ export default function LoginScreen() {
   const [isLoading, setIsLoading] = useState(false);
   const [loadingType, setLoadingType] = useState<'google' | 'apple' | 'guest' | null>(null);
 
+  // Check if user has a profile already (existing user = skip onboarding)
+  const navigateAfterLogin = async () => {
+    try {
+      const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
+      const response = await fetch(`${API_URL}/api/profile`);
+      const profile = await response.json();
+      
+      if (profile && profile.insulin_to_carb_ratio) {
+        // Existing user with completed profile → go to home
+        router.replace('/(tabs)/home');
+      } else {
+        // New user or incomplete profile → go to onboarding
+        router.replace('/onboarding');
+      }
+    } catch (error) {
+      // If profile check fails, default to onboarding
+      router.replace('/onboarding');
+    }
+  };
+
   const handleGoogleLogin = async () => {
     try {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       setIsLoading(true);
       setLoadingType('google');
       await login();
-      router.replace('/onboarding');
+      await navigateAfterLogin();
     } catch (error) {
       console.error('Login failed:', error);
     } finally {
@@ -193,7 +213,7 @@ export default function LoginScreen() {
       
       // Successfully authenticated
       console.log('Apple Sign-In successful:', credential.user);
-      router.replace('/onboarding');
+      await navigateAfterLogin();
     } catch (error: any) {
       if (error.code === 'ERR_REQUEST_CANCELED') {
         // User canceled the sign-in flow
@@ -213,7 +233,7 @@ export default function LoginScreen() {
       setIsLoading(true);
       setLoadingType('guest');
       await continueAsGuest();
-      router.replace('/onboarding');
+      await navigateAfterLogin();
     } catch (error) {
       console.error('Guest mode failed:', error);
     } finally {
