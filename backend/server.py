@@ -21,10 +21,13 @@ from emergentintegrations.llm.chat import LlmChat, UserMessage, ImageContent
 from gemini_analyzer import analyze_food_image
 from usda_lookup import lookup_multiple_foods
 
+# Import Supabase database module
+import supabase_db
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
+# MongoDB connection (kept as fallback)
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
@@ -33,6 +36,12 @@ db = client[os.environ['DB_NAME']]
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
 USDA_API_KEY = os.environ.get('USDA_API_KEY', '')
+
+# Supabase config
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
+SUPABASE_ANON_KEY = os.environ.get('SUPABASE_ANON_KEY', '')
+SUPABASE_SERVICE_ROLE_KEY = os.environ.get('SUPABASE_SERVICE_ROLE_KEY', '')
+USE_SUPABASE = bool(SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY)
 
 # Create the main app
 app = FastAPI(title="Sweet Snap API v2")
@@ -1083,13 +1092,66 @@ async def get_food_categories():
 
 
 # ========================
-# ROUTES - PROFILE
+# ROUTES - AUTH (Supabase)
+# ========================
+
+class SignupRequest(BaseModel):
+    email: str
+    password: str
+    name: Optional[str] = None
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+@api_router.post("/auth/signup")
+async def signup(request: SignupRequest):
+    """Create a new user account via Supabase Auth."""
+    if not USE_SUPABASE:
+        raise HTTPException(status_code=500, detail="Supabase not configured")
+    
+    result = await supabase_db.signup_user(request.email, request.password)
+    if not result.get("success"):
+        raise HTTPException(status_code=400, detail=result.get("error", "Signup failed"))
+    
+    # Create default profile for the user
+    if result.get("user_id"):
+        await supabase_db.upsert_profile(result["user_id"], {
+            "name": request.name or "",
+            "email": request.email,
+        })
+    
+    return result
+
+@api_router.post("/auth/login") 
+async def login_supabase(request: LoginRequest):
+    """Login via Supabase Auth. Returns access_token for future requests."""
+    if not USE_SUPABASE:
+        raise HTTPException(status_code=500, detail="Supabase not configured")
+    
+    result = await supabase_db.login_user(request.email, request.password)
+    if not result.get("success"):
+        raise HTTPException(status_code=401, detail=result.get("error", "Login failed"))
+    
+    return result
+
+
+# ========================
+# ROUTES - PROFILE (Supabase + MongoDB fallback)
 # ========================
 
 @api_router.post("/profile")
-async def create_or_update_profile(profile: UserProfileCreate):
-    existing = await db.profiles.find_one({})
+async def create_or_update_profile(profile: UserProfileCreate, user_id: Optional[str] = None):
+    """Create or update user profile. Uses Supabase if available."""
     profile_dict = profile.model_dump()
+    
+    if USE_SUPABASE and user_id:
+        # Use Supabase
+        result = await supabase_db.upsert_profile(user_id, profile_dict)
+        return result if result else profile_dict
+    
+    # Fallback to MongoDB
+    existing = await db.profiles.find_one({})
     profile_dict["updated_at"] = datetime.utcnow()
     
     if existing:
@@ -1105,7 +1167,14 @@ async def create_or_update_profile(profile: UserProfileCreate):
     return profile_dict
 
 @api_router.get("/profile")
-async def get_profile():
+async def get_profile(user_id: Optional[str] = None):
+    """Get user profile. Uses Supabase if available."""
+    if USE_SUPABASE and user_id:
+        profile = await supabase_db.get_profile(user_id)
+        if profile:
+            return profile
+    
+    # Fallback to MongoDB
     profile = await db.profiles.find_one({})
     if profile:
         profile.pop("_id", None)

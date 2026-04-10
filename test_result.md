@@ -105,6 +105,18 @@
 user_problem_statement: Build Sweet Snap - an iOS app that takes meal photos, estimates carbs, and recommends insulin dose ranges
 
 backend:
+  - task: "Supabase Auth Endpoints (signup/login)"
+    implemented: true
+    working: false
+    file: "server.py, supabase_db.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: false
+        agent: "testing"
+        comment: "❌ TESTED: Auth endpoints exist but blocked by Supabase email confirmation requirement. POST /api/auth/signup works (creates user) but POST /api/auth/login fails with 'Email not confirmed' error. This is expected Supabase behavior - requires email verification before login. In production, users would confirm email via link before accessing app."
+
   - task: "Profile API (create/get user insulin settings)"
     implemented: true
     working: true
@@ -116,6 +128,9 @@ backend:
       - working: true
         agent: "testing"
         comment: "✅ TESTED: Profile endpoints working correctly - GET/POST profile creation and retrieval successful"
+      - working: true
+        agent: "testing"
+        comment: "✅ RE-TESTED: Profile endpoints working correctly with MongoDB fallback. POST /api/profile creates profile with insulin settings (ICR: 10.0, correction factor: 50.0, target glucose: 100.0, insulin type: rapid_acting). GET /api/profile retrieves same data successfully. Data persistence verified."
 
   - task: "Example Meal API (deterministic demo results)"
     implemented: true
@@ -512,3 +527,5 @@ agent_communication:
     message: "CRITICAL BACKEND ENDPOINTS VERIFICATION COMPLETE - Tested all 8 specific endpoints mentioned in review request with 100% success rate. ✅ GET /api/health (200 OK) - Health check working. ✅ GET /api/profile (200 OK) - Profile retrieval functional. ✅ GET /api/example-meal (200 OK) - Returns 3 foods with 71+ carbs total. ✅ POST /api/analyze-meal (200 OK) - Meal analysis with image processing working. ✅ GET /api/home/overview (200 OK) - Dashboard data available. ✅ GET /api/body-stats (200 OK) - Body stats endpoint working. ✅ POST /api/meals (200 OK) - Meal logging successful with proper meal_analysis_id format. ✅ GET /api/progress (200 OK) - Progress data endpoint working. All endpoints return valid JSON responses. Backend is fully operational and ready for production deployment."
   - agent: "testing"
     message: "NEW GEMINI + USDA PIPELINE TESTING COMPLETE - Comprehensive testing of the new AI-powered food analysis system with USDA validation. ✅ POST /api/usda-lookup (single food): Chicken breast (150g) returns 1.6g carbs with USDA ID 2187885, matched: true. ✅ POST /api/usda-lookup (multiple foods): White rice (200g): 160.0g carbs, Broccoli (100g): 6.3g carbs, Banana (120g): 38.9g carbs - all matched with real USDA data. ✅ POST /api/analyze-meal: Full pipeline working with Gemini AI food detection + USDA carb validation, returns structured response with foods array, total_carbs, insulin_min/max, confidence, and data_source='USDA FoodData Central'. ✅ GET /api/example-meal: Returns 3 foods with 71-89g carbs range. ✅ GET /api/health: 200 OK with healthy status. ✅ GET /api/profile: Returns profile with ICR 10.0. All 6/6 tests passed. USDA data quality excellent with real FDC IDs, accurate carb values, and 100% match rate. Pipeline successfully integrates Gemini AI detection with USDA nutrition validation for production-ready diabetes management."
+  - agent: "testing"
+    message: "SUPABASE AUTH & PROFILE TESTING COMPLETE - Tested exact sequence from review request. ✅ POST /api/auth/signup: Creates user successfully (returns user_id, email, success: true). ❌ POST /api/auth/login: Blocked by Supabase email confirmation requirement ('Email not confirmed' error). This is expected behavior - Supabase requires email verification before login by default. ✅ Profile endpoints working perfectly: POST /api/profile creates profile with insulin settings (ICR: 10.0, correction factor: 50.0, target glucose: 100.0, insulin type: rapid_acting), GET /api/profile retrieves same data successfully. Data persistence verified through MongoDB fallback. Auth infrastructure exists but requires production email confirmation setup."
