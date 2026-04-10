@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
+import { useCaptureStore } from '../src/store/captureStore';
 
 export default function CameraScreen() {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function CameraScreen() {
   const [emptyStomach, setEmptyStomach] = useState(false);
   const cameraRef = useRef<CameraView>(null);
   const flashScale = useSharedValue(1);
+  const { setImageBase64, setTextDescription: setStoreDescription, setEmptyStomach: setStoreEmptyStomach } = useCaptureStore();
 
   useEffect(() => {
     if (!permission?.granted) {
@@ -69,14 +71,11 @@ export default function CameraScreen() {
 
   const handleAnalyze = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.push({
-      pathname: '/analysis',
-      params: {
-        imageBase64: capturedImage,
-        textDescription,
-        emptyStomach: emptyStomach.toString(),
-      },
-    });
+    // Store image data in Zustand store (avoids URL param size limits)
+    setImageBase64(capturedImage);
+    setStoreDescription(textDescription);
+    setStoreEmptyStomach(emptyStomach);
+    router.push('/analysis');
   };
 
   const handleRetake = () => {

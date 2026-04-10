@@ -8,6 +8,7 @@ import Animated, { FadeIn, FadeInDown, SlideInRight } from 'react-native-reanima
 import { useUser } from '../src/context/UserContext';
 import { calculateInsulin, InsulinCalculation } from '../src/utils/insulinCalculator';
 import { MealFeedbackModal } from '../src/components/MealFeedbackModal';
+import { useCaptureStore } from '../src/store/captureStore';
 import axios from 'axios';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
@@ -27,8 +28,9 @@ const CATEGORY_CONFIG: Record<string, { icon: string; color: string }> = {
 
 export default function ResultsScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ analysisData?: string; imageBase64?: string; isExample?: string; emptyStomach?: string }>();
+  const params = useLocalSearchParams<{ emptyStomach?: string }>();
   const { profile } = useUser();
+  const { analysisData: storeAnalysisData, reset: resetCapture } = useCaptureStore();
   
   const [analysis, setAnalysis] = useState<any>(null);
   const [portionMultiplier, setPortionMultiplier] = useState(1);
@@ -40,16 +42,15 @@ export default function ResultsScreen() {
   const [loggedMealId, setLoggedMealId] = useState<string | null>(null);
 
   useEffect(() => {
-    if (params.analysisData) {
-      try {
-        const data = JSON.parse(params.analysisData);
-        setAnalysis(data);
-        if (data.current_glucose) setCurrentGlucose(data.current_glucose.toString());
-        if (data.needs_user_input && data.quick_pick_options?.length > 0) setShowQuickPick(true);
-      } catch (e) { console.error('Failed to parse analysis data:', e); }
+    // Read analysis data from Zustand store
+    if (storeAnalysisData) {
+      const data = storeAnalysisData;
+      setAnalysis(data);
+      if (data.current_glucose) setCurrentGlucose(data.current_glucose.toString());
+      if (data.needs_user_input && data.quick_pick_options?.length > 0) setShowQuickPick(true);
     }
     setEmptyStomach(params.emptyStomach === 'true');
-  }, [params.analysisData, params.emptyStomach]);
+  }, [storeAnalysisData, params.emptyStomach]);
 
   const insulinCalc = useMemo<InsulinCalculation | null>(() => {
     if (!analysis || !profile) return null;
@@ -109,11 +110,13 @@ export default function ResultsScreen() {
 
   const handleFeedbackClose = () => {
     setShowFeedbackModal(false);
+    resetCapture();
     router.replace('/(tabs)/home');
   };
 
   const handleFeedbackSuccess = () => {
     // Feedback submitted successfully, navigate home
+    resetCapture();
     router.replace('/(tabs)/home');
   };
 

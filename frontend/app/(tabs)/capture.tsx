@@ -5,34 +5,31 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import { useCaptureStore } from '../../src/store/captureStore';
 
 export default function CaptureTab() {
   const router = useRouter();
   const [showDescriptionInput, setShowDescriptionInput] = useState(false);
   const [description, setDescription] = useState('');
   const [emptyStomach, setEmptyStomach] = useState(false);
+  const { setTextDescription, setEmptyStomach: setStoreEmptyStomach, setIsExample, reset } = useCaptureStore();
 
   const handleCapture = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
-    // Pass description and empty stomach status to camera
-    router.push({
-      pathname: '/camera',
-      params: { 
-        description: description || undefined,
-        emptyStomach: emptyStomach ? 'true' : 'false'
-      }
-    });
+    // Store description and empty stomach in Zustand
+    reset();
+    setTextDescription(description || '');
+    setStoreEmptyStomach(emptyStomach);
+    setIsExample(false);
+    router.push('/camera');
   };
 
   const handleExample = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    router.push({
-      pathname: '/analysis',
-      params: { 
-        isExample: 'true',
-        emptyStomach: emptyStomach ? 'true' : 'false'
-      }
-    });
+    reset();
+    setStoreEmptyStomach(emptyStomach);
+    setIsExample(true);
+    router.push('/analysis');
   };
 
   const toggleDescription = () => {

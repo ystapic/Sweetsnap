@@ -460,11 +460,26 @@ frontend:
     file: "app/analysis.tsx"
     stuck_count: 0
     priority: "critical"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Always navigates to results, creates fallback data on errors"
+      - working: true
+        agent: "main"
+        comment: "Refactored to use Zustand store instead of URL params to fix image data passing on real devices"
+
+  - task: "Capture → Analysis → Results flow using Zustand store"
+    implemented: true
+    working: true
+    file: "app/camera.tsx, app/analysis.tsx, app/results.tsx, src/store/captureStore.ts"
+    stuck_count: 0
+    priority: "critical"
+    needs_retesting: true
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Fixed P0 image snapping bug: migrated from URL params to Zustand store for passing large base64 image data between screens. URL params have size limits that truncate image data on real iOS devices. Verified example meal flow works end-to-end on web preview."
 
 metadata:
   created_by: "main_agent"
@@ -473,7 +488,9 @@ metadata:
   run_ui: false
 
 test_plan:
-  current_focus: []
+  current_focus:
+    - "Capture → Analysis → Results flow using Zustand store"
+    - "Analysis screen - no error state"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -489,3 +506,7 @@ agent_communication:
     message: "RE-VERIFIED BACKEND API ENDPOINTS - Conducted comprehensive testing of all endpoints mentioned in review request. ✅ Health & Status (GET /api/health, GET /api/admin/stats) working perfectly. ✅ Profile Management (GET/POST /api/profile) fully functional. ✅ Meal Logging Flow (POST /api/analyze-meal, POST /api/meals, GET /api/meals/history, GET /api/home/overview) all working correctly. ✅ Progress & Insights (GET /api/insights/daily, GET /api/insights/trends) providing proper analytics. ✅ CGM Data (GET /api/cgm/latest, POST /api/cgm/generate-mock) functioning as expected. All 26 backend endpoints tested with 100% success rate. Backend is stable and production-ready for SweetSnap MVP."
   - agent: "testing"
     message: "TESTFLIGHT DEPLOYMENT READINESS TESTING COMPLETED - Conducted focused testing of critical endpoints specified in review request. ✅ GET /api/health (200 OK) - Health check working perfectly. ✅ GET /api/profile (200 OK) - User profile retrieval functional. ✅ GET /api/home/overview (200 OK) - Progress/streaks data available. ✅ GET /api/body-stats (200 OK) - Personal body stats endpoint working. ✅ POST /api/meals/{meal_id}/feedback (200 OK) - Meal feedback system operational. ✅ GET /api/admin/stats (200 OK) - Admin statistics accessible. ⚠️ GET /api/snapscore/history (200 OK but missing 'current_score' field) - Minor data structure issue. Overall: 6/7 endpoints fully working, 1 partial. Success rate: 85.7%. Backend is READY FOR TESTFLIGHT DEPLOYMENT with all critical systems operational."
+  - agent: "main"
+    message: "CRITICAL FIX: Fixed P0 image snapping bug. Root cause was passing large base64 image data through URL route params, which exceeds size limits on real iOS devices. Migrated to Zustand store (captureStore.ts) for data sharing between capture/camera/analysis/results screens. Also fixed Metro bundler crash by installing missing react-native-worklets dependency and created fallback for ngrok tunnel failure. All backend APIs verified working. Example meal flow tested end-to-end on web preview."
+  - agent: "testing"
+    message: "CRITICAL BACKEND ENDPOINTS VERIFICATION COMPLETE - Tested all 8 specific endpoints mentioned in review request with 100% success rate. ✅ GET /api/health (200 OK) - Health check working. ✅ GET /api/profile (200 OK) - Profile retrieval functional. ✅ GET /api/example-meal (200 OK) - Returns 3 foods with 71+ carbs total. ✅ POST /api/analyze-meal (200 OK) - Meal analysis with image processing working. ✅ GET /api/home/overview (200 OK) - Dashboard data available. ✅ GET /api/body-stats (200 OK) - Body stats endpoint working. ✅ POST /api/meals (200 OK) - Meal logging successful with proper meal_analysis_id format. ✅ GET /api/progress (200 OK) - Progress data endpoint working. All endpoints return valid JSON responses. Backend is fully operational and ready for production deployment."

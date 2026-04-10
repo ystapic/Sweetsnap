@@ -1,11 +1,12 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { View, Text, StyleSheet, Dimensions, Image } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import Animated, { FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import axios from 'axios';
+import { useCaptureStore } from '../src/store/captureStore';
 
 const { width } = Dimensions.get('window');
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
@@ -19,7 +20,7 @@ const ANALYSIS_STEPS = [
 
 export default function AnalysisScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ imageBase64?: string; isExample?: string; textDescription?: string; emptyStomach?: string }>();
+  const { imageBase64, textDescription, emptyStomach, isExample, setAnalysisData } = useCaptureStore();
   const [currentStep, setCurrentStep] = useState(0);
   const pulseScale = useSharedValue(1);
   const hasStarted = useRef(false);
@@ -42,14 +43,14 @@ export default function AnalysisScreen() {
 
       let result;
 
-      if (params.isExample === 'true') {
+      if (isExample) {
         const response = await axios.get(`${API_URL}/api/example-meal`);
         result = response.data;
-      } else if (params.imageBase64) {
+      } else if (imageBase64) {
         try {
           const response = await axios.post(`${API_URL}/api/analyze-meal`, {
-            image_base64: params.imageBase64,
-            text_description: params.textDescription || null,
+            image_base64: imageBase64,
+            text_description: textDescription || null,
             current_glucose: null,
           }, { timeout: 30000 });
           result = response.data;
@@ -62,29 +63,30 @@ export default function AnalysisScreen() {
       }
 
       // Add empty stomach info to result
-      result.empty_stomach = params.emptyStomach === 'true';
+      result.empty_stomach = emptyStomach;
 
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+      // Store analysis data in Zustand (avoids URL param size limits)
+      setAnalysisData(result);
 
       router.replace({
         pathname: '/results',
         params: {
-          analysisData: JSON.stringify(result),
-          imageBase64: params.imageBase64 || '',
-          isExample: params.isExample || 'false',
-          emptyStomach: params.emptyStomach || 'false',
+          emptyStomach: emptyStomach ? 'true' : 'false',
         },
       });
     } catch (err: any) {
       console.error('Analysis error:', err);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+      
+      const fallback = createFallbackResult();
+      setAnalysisData(fallback);
+      
       router.replace({
         pathname: '/results',
         params: {
-          analysisData: JSON.stringify(createFallbackResult()),
-          imageBase64: params.imageBase64 || '',
-          isExample: 'false',
-          emptyStomach: params.emptyStomach || 'false',
+          emptyStomach: emptyStomach ? 'true' : 'false',
         },
       });
     }
@@ -125,18 +127,18 @@ export default function AnalysisScreen() {
             <View key={index} style={[styles.progressDot, index <= currentStep && styles.progressDotActive, index === currentStep && { backgroundColor: ANALYSIS_STEPS[currentStep].color }]} />
           ))}
         </View>
-        {params.imageBase64 && (
+        {imageBase64 && (
           <Animated.View entering={FadeIn.delay(200)} style={styles.imagePreview}>
-            <Image source={{ uri: `data:image/jpeg;base64,${params.imageBase64}` }} style={styles.previewImage} resizeMode="cover" />
+            <Image source={{ uri: `data:image/jpeg;base64,${imageBase64}` }} style={styles.previewImage} resizeMode="cover" />
           </Animated.View>
         )}
-        {params.isExample === 'true' && (
+        {isExample && (
           <Animated.View entering={FadeIn.delay(200)} style={styles.exampleBadge}>
             <Ionicons name="restaurant" size={20} color="#6C63FF" />
             <Text style={styles.exampleText}>Example Meal</Text>
           </Animated.View>
         )}
-        {params.emptyStomach === 'true' && (
+        {emptyStomach && (
           <Animated.View entering={FadeIn.delay(300)} style={styles.stomachBadge}>
             <Ionicons name="timer" size={16} color="#FF9800" />
             <Text style={styles.stomachText}>Empty stomach</Text>
