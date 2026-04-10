@@ -32,10 +32,15 @@ def get_supabase() -> Client:
 # ========================
 
 async def signup_user(email: str, password: str) -> dict:
-    """Create a new user via Supabase Auth."""
+    """Create a new user via Supabase Auth (admin API, auto-confirms email)."""
     sb = get_supabase()
     try:
-        result = sb.auth.sign_up({"email": email, "password": password})
+        # Use admin API to create user with confirmed email
+        result = sb.auth.admin.create_user({
+            "email": email,
+            "password": password,
+            "email_confirm": True  # Auto-confirm for app signup
+        })
         if result.user:
             return {"user_id": str(result.user.id), "email": result.user.email, "success": True}
         return {"success": False, "error": "Signup failed"}
