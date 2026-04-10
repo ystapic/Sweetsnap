@@ -597,6 +597,9 @@ class UserProfile(BaseModel):
     updated_at: datetime = Field(default_factory=datetime.utcnow)
 
 class UserProfileCreate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[str] = None
+    diabetes_type: Optional[str] = "type1"
     insulin_to_carb_ratio: float
     correction_factor: float
     target_glucose: float

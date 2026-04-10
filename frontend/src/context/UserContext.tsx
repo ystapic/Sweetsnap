@@ -6,12 +6,17 @@ const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
 
 export interface UserProfile {
   id?: string;
+  name?: string;
+  email?: string;
+  diabetes_type?: string;
   insulin_to_carb_ratio: number;
   correction_factor: number;
   target_glucose: number;
   max_bolus: number;
   active_insulin_duration: number;
   insulin_type: string;
+  glp1_enabled?: boolean;
+  insulin_pump?: boolean;
 }
 
 interface UserContextType {

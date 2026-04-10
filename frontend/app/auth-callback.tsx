@@ -45,14 +45,32 @@ export default function AuthCallbackScreen() {
           session_id: sessionId,
         });
 
-        const { session_token } = response.data;
+        const { session_token, ...userData } = response.data;
         await AsyncStorage.setItem('session_token', session_token);
         await AsyncStorage.setItem('isDemoMode', 'false');
+        
+        // Save user data for AuthContext
+        const userObj = {
+          user_id: userData.user_id || userData.id || '',
+          email: userData.email || '',
+          name: userData.name || userData.full_name || '',
+          picture: userData.picture || '',
+        };
+        await AsyncStorage.setItem('supabase_user', JSON.stringify(userObj));
 
-        // Clean URL and navigate to onboarding/home
+        // Clean URL
         if (typeof window !== 'undefined') {
           window.history.replaceState({}, '', window.location.pathname);
         }
+
+        // Check if existing user with profile → skip onboarding
+        try {
+          const profileRes = await axios.get(`${API_URL}/api/profile`);
+          if (profileRes.data && profileRes.data.insulin_to_carb_ratio) {
+            router.replace('/(tabs)/home');
+            return;
+          }
+        } catch {}
 
         router.replace('/onboarding');
       } else {
