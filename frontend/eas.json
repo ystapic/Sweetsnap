@@ -32,9 +32,9 @@
   "submit": {
     "production": {
       "ios": {
-        "appleId": "YOUR_APPLE_ID@email.com",
-        "ascAppId": "YOUR_APP_STORE_CONNECT_APP_ID",
-        "appleTeamId": "YOUR_TEAM_ID"
+        "appleId": "yahya@stapic.info",
+        "ascAppId": "6758913283",
+        "appleTeamId": "KPN26HRD7A"
       },
       "android": {
         "serviceAccountKeyPath": "./google-services.json",
