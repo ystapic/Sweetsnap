@@ -1,0 +1,48 @@
+# EAS Build ignore file
+# This file specifies which files should be excluded from the EAS Build upload
+
+# Node modules (will be reinstalled on server)
+node_modules/
+
+# Git files
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Build artifacts
+dist/
+build/
+*.o
+*.a
+*.dylib
+
+# Temporary files
+tmp/
+temp/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Documentation
+README.md
+CHANGELOG.md
+docs/
+
+# Test files (optional - remove if tests are needed for build)
+__tests__/
+*.test.js
+*.test.ts
+
+# NPM cache
+.npm/
+
+# Yarn cache
+.yarn/
