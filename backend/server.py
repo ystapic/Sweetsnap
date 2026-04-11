@@ -13,9 +13,8 @@ import base64
 import json
 import re
 import random
-
-# Import emergent integrations
-from emergentintegrations.llm.chat import LlmChat, UserMessage, ImageContent
+import google.genai as genai
+from google.genai import types
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -25,8 +24,10 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# LLM API Key
-EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
+# Configure Gemini API
+GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
+if GEMINI_API_KEY:
+    genai.configure(api_key=GEMINI_API_KEY)
 
 # Create the main app
 app = FastAPI(title="Sweet Snap API v2")
@@ -981,10 +982,14 @@ def clean_base64_image(image_base64: str) -> str:
         return None
 
 async def analyze_food_image_safe(image_base64: str, text_description: str = None) -> dict:
-    """Safely analyze food image with fallbacks."""
+    """Safely analyze food image with Gemini Vision API."""
     cleaned_base64 = clean_base64_image(image_base64)
     if not cleaned_base64:
         return create_fallback_result("unknown", "The image couldn't be processed.")
+    
+    if not GEMINI_API_KEY:
+        logger.error("Gemini API key not configured")
+        return create_fallback_result("unknown", "AI service not configured")
     
     try:
         system_prompt = """You are a food recognition expert for a diabetes management app.
@@ -1006,18 +1011,24 @@ Common carb references: Apple (medium): 20-25g, Banana: 25-30g, Rice (1 cup): 40
         if text_description:
             system_prompt += f"\n\nUser also described the food as: {text_description}"
 
-        chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=str(uuid.uuid4()), system_message=system_prompt)
-        chat.with_model("openai", "gpt-4o")
+        # Use Gemini Vision API
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        model = client.models.get("models/gemini-2.0-flash")
         
-        image_content = ImageContent(image_base64=cleaned_base64)
-        user_message = UserMessage(
-            text="Identify all food items in this image. Categorize each and estimate carbohydrates. Always respond with valid JSON.",
-            file_contents=[image_content]
+        user_prompt = "Identify all food items in this image. Categorize each and estimate carbohydrates. Always respond with valid JSON."
+        
+        # Send request with image
+        response = model.generate_content(
+            [
+                system_prompt,
+                types.Part.from_text(user_prompt),
+                types.Part.from_data(data=base64.b64decode(cleaned_base64), mime_type="image/jpeg")
+            ]
         )
         
-        response = await chat.send_message(user_message)
-        response_text = response.strip()
+        response_text = response.text.strip()
         
+        # Extract JSON from response
         if "```json" in response_text:
             response_text = response_text.split("```json")[1].split("```")[0]
         elif "```" in response_text:
@@ -1055,8 +1066,8 @@ Common carb references: Apple (medium): 20-25g, Banana: 25-30g, Rice (1 cup): 40
         return result
         
     except Exception as e:
-        logger.error(f"AI analysis error: {e}")
-        return create_fallback_result("unknown", "Analysis temporarily unavailable.")
+        logger.error(f"Gemini analysis error: {e}")
+        return create_fallback_result("unknown", f"Analysis failed: {str(e)}")
 
 
 # ========================
@@ -1800,16 +1811,29 @@ async def chat(request: ChatRequest):
     chat_history = await db.chat_messages.find({"session_id": session_id}).sort("timestamp", 1).to_list(20)
     
     try:
-        chat_client = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=session_id, system_message=system_message)
-        chat_client.with_model("openai", "gpt-4o")
+        # Use Gemini directly for chat
+        client = genai.Client(api_key=GEMINI_API_KEY)
+        model = client.models.get("models/gemini-2.0-flash")
         
-        # Add history to context (send previous messages to maintain conversation)
+        # Build messages for context
+        messages = [{"role": "user", "parts": system_message}]  # System prompt as first message
+        
+        # Add recent chat history
         for msg in chat_history[-6:]:  # Last 6 messages for context
-            if msg["role"] == "user":
-                # Just rebuild context, don't send
-                pass
+            messages.append({
+                "role": msg.get("role", "user"),
+                "parts": msg.get("content", "")
+            })
         
-        response = await chat_client.send_message(UserMessage(text=request.message))
+        # Add current user message
+        messages.append({
+            "role": "user",
+            "parts": request.message
+        })
+        
+        # Get response from Gemini
+        response = model.generate_content(messages[-1]["parts"])
+        response_text = response.text
         
         # Save messages
         await db.chat_messages.insert_one({
@@ -1821,7 +1845,7 @@ async def chat(request: ChatRequest):
         await db.chat_messages.insert_one({
             "session_id": session_id,
             "role": "assistant",
-            "content": response,
+            "content": response_text,
             "timestamp": datetime.utcnow()
         })
         
