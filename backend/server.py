@@ -1,7 +1,6 @@
 from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
@@ -15,19 +14,26 @@ import re
 import random
 import google.genai as genai
 from google.genai import types
+from supabase import create_client, Client
+from supabase_client import SupabaseDB
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# Supabase connection
+SUPABASE_URL = os.environ.get('SUPABASE_URL', '')
+SUPABASE_KEY = os.environ.get('SUPABASE_ANON_KEY', '')
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise ValueError("SUPABASE_URL and SUPABASE_ANON_KEY environment variables required")
+
+supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 # Configure Gemini API
 GEMINI_API_KEY = os.environ.get('GEMINI_API_KEY', '')
 if GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
+else:
+    raise ValueError("GEMINI_API_KEY environment variable required")
 
 # Create the main app
 app = FastAPI(title="Sweet Snap API v2")
@@ -1093,29 +1099,14 @@ async def get_food_categories():
 
 @api_router.post("/profile")
 async def create_or_update_profile(profile: UserProfileCreate):
-    existing = await db.profiles.find_one({})
-    profile_dict = profile.model_dump()
-    profile_dict["updated_at"] = datetime.utcnow()
-    
-    if existing:
-        profile_dict["id"] = existing.get("id", str(uuid.uuid4()))
-        profile_dict["created_at"] = existing.get("created_at", datetime.utcnow())
-        await db.profiles.replace_one({"id": profile_dict["id"]}, profile_dict)
-    else:
-        profile_dict["id"] = str(uuid.uuid4())
-        profile_dict["created_at"] = datetime.utcnow()
-        await db.profiles.insert_one(profile_dict)
-    
-    profile_dict.pop("_id", None)
-    return profile_dict
+    await SupabaseDB.insert_profile(profile.model_dump())
+    updated = await SupabaseDB.get_profile()
+    return updated or profile.model_dump()
 
 @api_router.get("/profile")
 async def get_profile():
-    profile = await db.profiles.find_one({})
-    if profile:
-        profile.pop("_id", None)
-        return profile
-    return None
+    profile = await SupabaseDB.get_profile()
+    return profile
 
 
 # ========================
@@ -1124,7 +1115,7 @@ async def get_profile():
 
 @api_router.post("/analyze-meal")
 async def analyze_meal(request: MealAnalysisRequest):
-    profile = await db.profiles.find_one({})
+    profile = await SupabaseDB.get_profile()
     analysis = await analyze_food_image_safe(request.image_base64, request.text_description)
     
     # Build context flags
@@ -1254,9 +1245,8 @@ async def calculate_insulin_endpoint(request: InsulinCalculationRequest):
 async def log_meal(meal: MealLogCreate):
     meal_dict = meal.model_dump()
     meal_dict["id"] = str(uuid.uuid4())
-    meal_dict["confirmed_at"] = datetime.utcnow()
-    await db.meals.insert_one(meal_dict)
-    meal_dict.pop("_id", None)
+    meal_dict["confirmed_at"] = datetime.utcnow().isoformat()
+    await SupabaseDB.insert_meal(meal_dict)
     return meal_dict
 
 # Alias for log-meal
@@ -1268,15 +1258,15 @@ async def log_meal_alias(meal: MealLogCreate):
 @api_router.delete("/meals/{meal_id}")
 async def delete_meal(meal_id: str):
     """Delete a meal entry."""
-    result = await db.meals.delete_one({"id": meal_id})
-    if result.deleted_count == 0:
+    success = await SupabaseDB.delete_meal(meal_id)
+    if not success:
         raise HTTPException(status_code=404, detail="Meal not found")
     return {"status": "success", "message": "Meal deleted"}
 
 @api_router.get("/meals")
 async def get_meals(limit: int = 50):
-    meals = await db.meals.find().sort("confirmed_at", -1).limit(limit).to_list(limit)
-    return [{k: v for k, v in m.items() if k != "_id"} for m in meals]
+    meals = await SupabaseDB.get_meals(limit=limit)
+    return meals
 
 @api_router.get("/meals/history")
 async def get_meals_history_alt(limit: int = 50, offset: int = 0):
